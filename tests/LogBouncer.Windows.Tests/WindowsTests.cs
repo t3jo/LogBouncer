@@ -132,7 +132,9 @@ public sealed class WindowsTests : IDisposable
         return security;
     }
 
-    private static string Access(DirectoryInfo folder) => folder.GetAccessControl(AccessControlSections.Access).GetSecurityDescriptorSddlForm(AccessControlSections.Access);
+    /// <summary>Whom the folder lets in. Not its text form: Windows can add the mark "AI" to that, which changes nobody's rights.</summary>
+    private static string[] Access(DirectoryInfo folder) => [.. folder.GetAccessControl(AccessControlSections.Access).GetAccessRules(true, true, typeof(SecurityIdentifier)).Cast<FileSystemAccessRule>()
+        .Select(r => $"{r.AccessControlType} {r.IdentityReference} {r.FileSystemRights} {r.InheritanceFlags} {r.PropagationFlags} {r.IsInherited}")];
 
     [Fact]
     public void A_folder_with_trusted_content_is_closed()
