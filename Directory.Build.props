@@ -1,0 +1,14 @@
+<Project>
+  <PropertyGroup>
+    <Version>0.5.1-beta</Version>
+    <Product>LogBouncer</Product>
+    <Company>LogBouncer</Company>
+    <Copyright>Copyright © 2026 Tejo</Copyright>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- packages.lock.json: every build uses exactly these packages, checked by their hash. -->
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+  </PropertyGroup>
+</Project>

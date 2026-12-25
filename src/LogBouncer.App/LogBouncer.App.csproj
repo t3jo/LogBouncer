@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <!-- What the publish profile builds. Declared here too, so that packages.lock.json covers what it needs. -->
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <PublishSingleFile>true</PublishSingleFile>
+    <RootNamespace>LogBouncer.App</RootNamespace>
+    <!-- What Windows shows when it asks for administrator rights. -->
+    <AssemblyTitle>LogBouncer</AssemblyTitle>
+    <!-- Add a language here once there is a Texts.<language>.resx in Core and App. -->
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <NeutralLanguage>en</NeutralLanguage>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <!-- Only administrators may use the service's pipe. A debug build runs without those rights, to try the
+         app with "demo". To smoke-test a release build without them, publish it with -p:WithoutAdminRights=true to another folder. -->
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationManifest Condition="'$(Configuration)' == 'Debug' or '$(WithoutAdminRights)' == 'true'">app.debug.manifest</ApplicationManifest>
+    <!-- Application.ThemeMode (built-in Fluent theme) is still "for evaluation" in .NET 10. -->
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="LogBouncer.App.Tests" />
+    <!-- WPF projects drop System.IO from the implicit usings. -->
+    <Using Include="System.IO" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Title-bar and taskbar icon; ApplicationIcon only sets the exe's file icon. -->
+    <Resource Include="Assets\app.ico" />
+    <!-- Shown on the Settings page. The exe can be passed on alone. -->
+    <EmbeddedResource Include="..\..\LICENSE.txt" LogicalName="License.txt" Visible="false" />
+    <EmbeddedResource Include="..\..\THIRD-PARTY-NOTICES.txt" LogicalName="Notices.txt" Visible="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LogBouncer.Core\LogBouncer.Core.csproj" />
+    <ProjectReference Include="..\LogBouncer.Windows\LogBouncer.Windows.csproj" />
+  </ItemGroup>
+</Project>

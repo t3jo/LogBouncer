@@ -1,0 +1,36 @@
+<Window x:Class="LogBouncer.App.Views.BanDialog"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="d"
+             xmlns:ctl="clr-namespace:LogBouncer.App.Controls"
+             xmlns:l="clr-namespace:LogBouncer.App.Services"
+             xmlns:vm="clr-namespace:LogBouncer.App.ViewModels"
+             d:DataContext="{d:DesignInstance Type=vm:BanDialogViewModel}"
+        Title="{l:Text Ban_Title}" Width="480" SizeToContent="Height" ResizeMode="NoResize" UseLayoutRounding="True" ShowInTaskbar="False" WindowStartupLocation="CenterOwner">
+    <StackPanel Margin="24,20,24,18">
+        <TextBlock Text="{l:Text Ban_Title}" Style="{StaticResource DialogTitle}" />
+        <TextBlock Text="{l:Text Ban_Intro}" Style="{StaticResource Secondary}" Margin="0,4,0,16" />
+        <TextBlock Text="{l:Text Ban_Ip}" Style="{StaticResource FieldLabel}" />
+        <TextBox x:Name="IpBox" Text="{Binding Ip, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="{l:Text Ban_Ip}" />
+        <TextBlock Text="{Binding Hint}" Style="{StaticResource Caption}" Margin="0,4,0,0" MinHeight="32" />
+        <TextBlock Text="{l:Text Ban_Length}" Style="{StaticResource FieldLabel}" Margin="0,4,0,4" />
+        <WrapPanel>
+            <ComboBox ItemsSource="{Binding Lengths}" SelectedItem="{Binding Length}" MinWidth="140" Margin="0,0,8,0" AutomationProperties.Name="{l:Text Ban_Length}" />
+            <StackPanel Orientation="Horizontal" Visibility="{Binding IsOther, Converter={StaticResource Visible}}">
+                <ctl:IntegerUpDown Value="{Binding Amount}" Minimum="1" Maximum="525600" Width="160" Margin="0,0,8,0" AutomationProperties.Name="{l:Text Ban_Length}" />
+                <ComboBox ItemsSource="{Binding Units}" SelectedItem="{Binding Unit}" MinWidth="100" AutomationProperties.Name="{l:Text Ban_Unit}" />
+            </StackPanel>
+        </WrapPanel>
+        <TextBlock Text="{Binding LengthHint}" Style="{StaticResource Caption}" Margin="0,4,0,0" MinHeight="16" />
+        <TextBlock Text="{l:Text Ban_Note}" Style="{StaticResource FieldLabel}" Margin="0,8,0,4" />
+        <TextBox Text="{Binding Note, UpdateSourceTrigger=PropertyChanged}" MaxLength="200" AutomationProperties.Name="{l:Text Ban_Note}" />
+        <Border Style="{StaticResource Callout}" Tag="Error" Margin="0,16,0,0" Visibility="{Binding Error, Converter={StaticResource Visible}}">
+            <TextBlock x:Name="ErrorText" Text="{Binding Error}" TextWrapping="Wrap" />
+        </Border>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button Content="{l:Text Ban_Do}" Command="{Binding BanCommand}" MinWidth="96" Style="{StaticResource AccentButtonStyle}" IsDefault="True" />
+            <Button Content="{l:Text Common_Cancel}" MinWidth="96" Margin="8,0,0,0" IsCancel="True" />
+        </StackPanel>
+    </StackPanel>
+</Window>

@@ -1,0 +1,118 @@
+<UserControl x:Class="LogBouncer.App.Views.BansPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="d"
+             xmlns:ctl="clr-namespace:LogBouncer.App.Controls"
+             xmlns:l="clr-namespace:LogBouncer.App.Services"
+             xmlns:vm="clr-namespace:LogBouncer.App.ViewModels"
+             d:DataContext="{d:DesignInstance Type=vm:BansViewModel}">
+    <UserControl.Resources>
+        <!-- One per row; its items reach the page's view model through the row's Tag. -->
+        <ContextMenu x:Key="RowMenu" x:Shared="False" DataContext="{Binding PlacementTarget.Tag, RelativeSource={RelativeSource Self}}">
+            <MenuItem Header="{l:Text Bans_CopyIp}" Command="{Binding CopyIpCommand}" />
+            <MenuItem Header="{l:Text Bans_Copy}" Command="{Binding CopyCommand}" />
+            <Separator />
+            <MenuItem Header="{l:Text Bans_NeverBan}" Command="{Binding NeverBanCommand}" />
+            <MenuItem Header="{l:Text Bans_Lift}" Command="{Binding UnbanCommand}" Visibility="{Binding IsObserved, Converter={StaticResource Collapsed}}" />
+            <MenuItem Header="{l:Text Bans_Ban}" Command="{Binding BanCommand}" Visibility="{Binding IsObserved, Converter={StaticResource Visible}}" />
+        </ContextMenu>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <DockPanel Margin="0,0,0,12">
+            <Button Command="{Binding BanCommand}" AutomationProperties.Name="{l:Text Bans_Ban}" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="16,0,0,0" Style="{StaticResource AccentButtonStyle}">
+                <StackPanel Style="{StaticResource ButtonContent}">
+                    <ctl:VectorIcon Data="{StaticResource Icon16.Ban}" Style="{StaticResource ToolbarIcon}" />
+                    <TextBlock Text="{l:Text Bans_Ban}" />
+                </StackPanel>
+            </Button>
+            <StackPanel>
+                <TextBlock Text="{Binding Title}" Style="{StaticResource PageTitle}" />
+                <TextBlock Text="{Binding Intro}" Style="{StaticResource Secondary}" />
+            </StackPanel>
+        </DockPanel>
+        <WrapPanel Grid.Row="1" Margin="0,0,0,8">
+            <Grid Width="280" Margin="0,0,8,0">
+                <TextBox x:Name="FilterBox" Text="{Binding Filter, UpdateSourceTrigger=PropertyChanged, Delay=200}" AutomationProperties.Name="{l:Text Bans_Filter}" />
+                <TextBlock Text="{l:Text Bans_FilterHint}" Style="{StaticResource Placeholder}" Visibility="{Binding Text, ElementName=FilterBox, Converter={StaticResource Collapsed}}" />
+            </Grid>
+            <ComboBox ItemsSource="{Binding Periods}" SelectedItem="{Binding Period}" MinWidth="150" Margin="0,0,12,0" AutomationProperties.Name="{l:Text Bans_Period}" />
+            <TextBlock x:Name="CountText" Text="{Binding CountText}" Style="{StaticResource Secondary}" VerticalAlignment="Center" />
+        </WrapPanel>
+        <Border Grid.Row="2" Style="{StaticResource Card}" Padding="4">
+            <Grid>
+                <DataGrid ItemsSource="{Binding Items}" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" HeadersVisibility="Column" GridLinesVisibility="None" CanUserReorderColumns="False" CanUserResizeRows="False" EnableRowVirtualization="True" x:Name="BanList" SelectedItem="{Binding Selected}" LoadingRow="OnLoadingRow" AutomationProperties.Name="{Binding Title}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="{l:Text Column_Ip}" Binding="{Binding Ip}" Width="165" ElementStyle="{StaticResource MonoCell}" MinWidth="165" />
+                        <DataGridTemplateColumn Header="{l:Text Column_From}" Width="155" MinWidth="155" SortMemberPath="FromUtc">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding FromUtc, Converter={StaticResource Time}}" VerticalAlignment="Center" Margin="4,0" TextTrimming="CharacterEllipsis" ToolTip="{Binding FromUtc, Converter={StaticResource Utc}}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTemplateColumn Header="{l:Text Column_Until}" Width="155" MinWidth="155" SortMemberPath="UntilUtc">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding UntilUtc, Converter={StaticResource Time}}" VerticalAlignment="Center" Margin="4,0" TextTrimming="CharacterEllipsis" ToolTip="{Binding UntilUtc, Converter={StaticResource Utc}}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTextColumn Header="{l:Text Column_Length}" Binding="{Binding LengthText}" Width="85" CanUserSort="False" ElementStyle="{StaticResource Cell}" MinWidth="85" />
+                        <DataGridTextColumn Header="{l:Text Column_Rule}" Binding="{Binding Rule}" Width="130" ElementStyle="{StaticResource Cell}" MinWidth="130" />
+                        <DataGridTextColumn Header="{l:Text Column_SiteOrLog}" Binding="{Binding Site}" Width="115" ElementStyle="{StaticResource Cell}" MinWidth="115" />
+                        <DataGridTextColumn Header="{l:Text Column_Request}" Binding="{Binding Evidence}" Width="*" ElementStyle="{StaticResource MonoCell}" MinWidth="180" />
+                    </DataGrid.Columns>
+                </DataGrid>
+                <TextBlock Text="{Binding EmptyText}" Style="{StaticResource EmptyText}" Visibility="{Binding EmptyText, Converter={StaticResource Visible}}" />
+            </Grid>
+        </Border>
+        <StackPanel Grid.Row="3" Margin="0,8,0,0">
+            <Border Style="{StaticResource Card}" Padding="12,8" Margin="0,0,0,8" Visibility="{Binding Selected, Converter={StaticResource Visible}}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource Secondary}" Text="{Binding Selected.Group}" Visibility="{Binding Selected.Group, Converter={StaticResource Visible}}" />
+                    <TextBox x:Name="EvidenceBox" Text="{Binding Selected.Evidence, Mode=OneWay}" Style="{StaticResource SelectableText}" FontFamily="{StaticResource MonoFont}" FontSize="12"
+                             AutomationProperties.Name="{l:Text Column_Request}" />
+                </StackPanel>
+            </Border>
+            <WrapPanel>
+                <Button Command="{Binding UnbanCommand}" AutomationProperties.Name="{l:Text Bans_Lift}" Margin="0,0,8,0" Visibility="{Binding IsObserved, Converter={StaticResource Collapsed}}">
+                    <StackPanel Style="{StaticResource ButtonContent}">
+                        <ctl:VectorIcon Data="{StaticResource Icon16.Unban}" Style="{StaticResource ToolbarIcon}" />
+                        <TextBlock Text="{l:Text Bans_Lift}" />
+                    </StackPanel>
+                </Button>
+                <Button Command="{Binding NeverBanCommand}" AutomationProperties.Name="{l:Text Bans_NeverBan}" Margin="0,0,8,0">
+                    <StackPanel Style="{StaticResource ButtonContent}">
+                        <ctl:VectorIcon Data="{StaticResource Icon16.Protect}" Style="{StaticResource ToolbarIcon}" />
+                        <TextBlock Text="{l:Text Bans_NeverBan}" />
+                    </StackPanel>
+                </Button>
+                <Button Command="{Binding CopyCommand}" AutomationProperties.Name="{l:Text Bans_Copy}" Margin="0,0,8,0">
+                    <StackPanel Style="{StaticResource ButtonContent}">
+                        <ctl:VectorIcon Data="{StaticResource Icon16.Copy}" Style="{StaticResource ToolbarIcon}" />
+                        <TextBlock Text="{l:Text Bans_Copy}" />
+                    </StackPanel>
+                </Button>
+                <Button Command="{Binding CopyMaskedCommand}" AutomationProperties.Name="{l:Text Bans_CopyMasked}" Margin="0,0,8,0" ToolTip="{l:Text Bans_CopyMaskedHint}">
+                    <StackPanel Style="{StaticResource ButtonContent}">
+                        <ctl:VectorIcon Data="{StaticResource Icon16.Copy}" Style="{StaticResource ToolbarIcon}" />
+                        <TextBlock Text="{l:Text Bans_CopyMasked}" />
+                    </StackPanel>
+                </Button>
+                <Button Command="{Binding UnbanAllCommand}" AutomationProperties.Name="{l:Text Bans_LiftAll}" Visibility="{Binding IsObserved, Converter={StaticResource Collapsed}}">
+                    <StackPanel Style="{StaticResource ButtonContent}">
+                        <ctl:VectorIcon Data="{StaticResource Icon16.Unban}" Style="{StaticResource ToolbarIcon}" />
+                        <TextBlock Text="{l:Text Bans_LiftAll}" />
+                    </StackPanel>
+                </Button>
+            </WrapPanel>
+        </StackPanel>
+    </Grid>
+</UserControl>

@@ -1,0 +1,83 @@
+{
+  // Automated probing for software and files that IIS sites usually don't have.
+  "version": 1,
+  "rules": [
+    {
+      "id": "scan-secrets",
+      "group": "scanner",
+      "description": "Looks for passwords, keys and source code left on the server",
+      "match": { "any": [
+        { "field": "uri", "regex": "/\\.(?:env|git|svn|hg|aws|ssh|vscode|idea|DS_Store|htpasswd|htaccess|npmrc)(?:[/._-]|$)" },
+        { "field": "uri", "regex": "/(?:id_rsa|id_ed25519|credentials|secrets\\.json|appsettings(?:\\.\\w+)?\\.json|web\\.config(?:\\.\\w+)?|database\\.yml|wp-config[^/]*)$" },
+        { "field": "uri", "regex": "/(?:trace|elmah)\\.axd(?:/|$)" }
+      ] },
+      "trigger": { "count": 2, "window": "10m" },
+      "ban": { "startAt": "24h" }
+    },
+    {
+      // Not lower: old links make normal visitors ask for 3 or 4 of these.
+      "id": "scan-php",
+      "group": "scanner",
+      "description": "Asks for PHP, WordPress or phpMyAdmin. Turn this off if one of your sites uses PHP",
+      "match": { "any": [
+        { "field": "extension", "in": [ ".php", ".php5", ".php7", ".phtml", ".phar" ] },
+        { "field": "uri", "contains": [ ".php/", "/wp-admin", "/wp-content", "/wp-includes", "/wp-json", "phpmyadmin" ] }
+      ] },
+      "trigger": { "count": 5, "window": "10m" }
+    },
+    {
+      "id": "scan-devices",
+      "group": "scanner",
+      "description": "Looks for other vulnerable products, routers and admin consoles",
+      "match": { "field": "uri", "contains": [
+        "/cgi-bin/", "/boaform", "/HNAP1", "/GponForm", "/solr/", "/actuator", "/vendor/phpunit", "/jenkins", "/manager/html",
+        "/struts", "/_ignition", "/geoserver", "/druid/", "/autodiscover/autodiscover.json", "/owa/auth/", "/ecp/", "/_layouts/15/",
+        "/aspnet_client/system_web/", "/remote/login", "/dana-na/", "/vpn/index", "/+CSCOE+/"
+      ] },
+      "trigger": { "count": 3, "window": "10m" }
+    },
+    {
+      "id": "scan-webshells",
+      "group": "scanner",
+      "description": "Asks for well-known web shell names",
+      "match": { "field": "uri", "regex": "/(?:cmd|shell|webshell|c99|r57|aspxspy|chopper|wso|b374k|antsword|godzilla|behinder)\\.(?:aspx?|ashx|asmx|jspx?|php)$" },
+      "trigger": { "count": 1, "window": "10m" },
+      "ban": { "startAt": "24h" }
+    },
+    {
+      "id": "scan-tools",
+      "group": "scanner",
+      "description": "Names itself as an attack tool in the user agent",
+      "match": { "field": "userAgent", "contains": [
+        "sqlmap", "nikto", "nmap scripting", "masscan", "zgrab", "nuclei", "gobuster", "dirbuster", "feroxbuster", "ffuf", "wpscan",
+        "acunetix", "nessus", "openvas", "w3af", "havij", "l9explore", "l9tcpid", "jorgee", "commix", "whatweb"
+      ] },
+      "trigger": { "count": 1, "window": "10m" },
+      "ban": { "startAt": "24h" }
+    },
+    {
+      "id": "scan-404",
+      "group": "scanner",
+      "description": "30 missing pages (not images or icons) within 10 minutes that are at least 60% of its requests",
+      "match": { "all": [
+        { "field": "status", "equals": 404 },
+        // Browsers and phones ask every site for these by themselves.
+        { "not": { "field": "uri", "startsWith": [ "/.well-known/", "/apple-touch-icon", "/favicon.ico", "/robots.txt" ] } },
+        { "not": { "field": "extension", "in": [ ".png", ".jpg", ".jpeg", ".gif", ".svg", ".ico", ".webp", ".css", ".js", ".map", ".woff", ".woff2" ] } }
+      ] },
+      "trigger": { "count": 30, "window": "10m", "ratio": 0.6 }
+    },
+    {
+      "id": "scan-404-paths",
+      "group": "scanner",
+      "description": "40 different missing paths (not images or icons) within 5 minutes",
+      "match": { "all": [
+        { "field": "status", "equals": 404 },
+        // Browsers and phones ask every site for these by themselves.
+        { "not": { "field": "uri", "startsWith": [ "/.well-known/", "/apple-touch-icon", "/favicon.ico", "/robots.txt" ] } },
+        { "not": { "field": "extension", "in": [ ".png", ".jpg", ".jpeg", ".gif", ".svg", ".ico", ".webp", ".css", ".js", ".map", ".woff", ".woff2" ] } }
+      ] },
+      "trigger": { "count": 40, "window": "5m", "distinct": "uri" }
+    }
+  ]
+}

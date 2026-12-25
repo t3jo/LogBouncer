@@ -1,0 +1,38 @@
+name: Bug
+description: Something doesn't work as it should
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This page is public.** Don't paste real log lines, event log entries, addresses, server names or settings files.
+        Use made-up examples with addresses such as 203.0.113.7. Security problems: please use "Report a vulnerability" on the Security page instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can it be repeated?
+      description: Steps, and made-up log lines if it is about a rule.
+  - type: input
+    id: version
+    attributes:
+      label: Version of LogBouncer
+      description: "\"logbouncer status\" shows it."
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Version of Windows
+      placeholder: Windows Server 2022
+  - type: checkboxes
+    id: nodata
+    attributes:
+      label: No real data
+      options:
+        - label: This report holds no real addresses, names, log lines or settings.
+          required: true

@@ -1,0 +1,25 @@
+{
+  // Too many requests. About twice what a busy normal visitor sends. Kiosks and partners can send more: put them on the
+  // never-ban list, or set limits that fit your sites.
+  "version": 1,
+  "rules": [
+    {
+      "id": "flood-burst",
+      "group": "flood",
+      "description": "400 requests in a minute, without static files",
+      "match": { "not": { "field": "extension", "in": [
+        ".js", ".css", ".map", ".png", ".jpg", ".jpeg", ".gif", ".svg", ".ico", ".webp", ".avif", ".woff", ".woff2", ".ttf", ".eot", ".mp4", ".axd"
+      ] } },
+      "trigger": { "count": 400, "window": "1m" }
+    },
+    {
+      "id": "flood-sustained",
+      "group": "flood",
+      "description": "6000 requests in an hour, without static files",
+      "match": { "not": { "field": "extension", "in": [
+        ".js", ".css", ".map", ".png", ".jpg", ".jpeg", ".gif", ".svg", ".ico", ".webp", ".avif", ".woff", ".woff2", ".ttf", ".eot", ".mp4", ".axd"
+      ] } },
+      "trigger": { "count": 6000, "window": "1h" }
+    }
+  ]
+}

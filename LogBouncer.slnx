@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/LogBouncer.App/LogBouncer.App.csproj" />
+    <Project Path="src/LogBouncer.Cli/LogBouncer.Cli.csproj" />
+    <Project Path="src/LogBouncer.Core/LogBouncer.Core.csproj" />
+    <Project Path="src/LogBouncer.Service/LogBouncer.Service.csproj" />
+    <Project Path="src/LogBouncer.Windows/LogBouncer.Windows.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/LogBouncer.App.Tests/LogBouncer.App.Tests.csproj" />
+    <Project Path="tests/LogBouncer.Cli.Tests/LogBouncer.Cli.Tests.csproj" />
+    <Project Path="tests/LogBouncer.Core.Tests/LogBouncer.Core.Tests.csproj" />
+    <Project Path="tests/LogBouncer.Windows.Tests/LogBouncer.Windows.Tests.csproj" />
+  </Folder>
+</Solution>

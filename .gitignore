@@ -1,0 +1,11 @@
+bin/
+obj/
+.vs/
+*.user
+TestResults/
+publish/
+
+# Real server logs hold customer IPs and tokens. They never go into this repo (see CONTRIBUTING.md).
+*.log
+*.log.gz
+samples/private/

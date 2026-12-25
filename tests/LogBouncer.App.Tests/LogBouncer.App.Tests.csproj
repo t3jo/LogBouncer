@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <IsPackable>false</IsPackable>
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+    <Using Include="System.IO" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Made-up event logs, the same as in the tests of Core. -->
+    <Compile Include="..\LogBouncer.Core.Tests\TestEvents.cs" Link="TestEvents.cs" />
+    <Compile Include="..\LogBouncer.Core.Tests\TestLog.cs" Link="TestLog.cs" />
+    <Compile Include="..\LogBouncer.Core.Tests\TempFolder.cs" Link="TempFolder.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\LogBouncer.App\LogBouncer.App.csproj" />
+  </ItemGroup>
+</Project>

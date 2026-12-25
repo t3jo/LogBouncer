@@ -1,0 +1,54 @@
+{
+  // Attack code in the path or query string. IIS doesn't log POST bodies, so attacks in form fields are not seen.
+  "version": 1,
+  "rules": [
+    {
+      "id": "inject-sql",
+      "group": "injection",
+      "description": "SQL injection",
+      "match": { "any": [
+        { "field": "url", "contains": [ "information_schema", "xp_cmdshell", "sysobjects", "sys.objects", "utl_inaddr", "extractvalue(", "updatexml(", "pg_sleep(", "dbms_pipe" ] },
+        { "field": "url", "regex": "union(?:\\s|/\\*[^*]*\\*/)+(?:all(?:\\s|/\\*[^*]*\\*/)+)?select\\b" },
+        { "field": "url", "regex": "waitfor\\s+delay\\s|benchmark\\s*\\(\\s*\\d|\\bsleep\\s*\\(\\s*\\d{1,2}\\s*\\)" },
+        { "field": "url", "regex": "['\")]\\s*(?:or|and)\\s+['\"(]*\\w+['\")]*\\s*(?:=|like)\\s*['\"(]*\\w" },
+        { "field": "url", "regex": ";\\s*(?:drop|alter|truncate)\\s+(?:table|database)\\b|;\\s*exec(?:ute)?[\\s(]" }
+      ] },
+      "trigger": { "count": 2, "window": "10m" },
+      "ban": { "startAt": "24h" }
+    },
+    {
+      "id": "inject-traversal",
+      "group": "injection",
+      "description": "Path traversal and system files",
+      "match": { "any": [
+        { "field": "url", "regex": "(?:\\.\\.[/\\\\]+){2,}" },
+        { "field": "url", "regex": "/etc/(?:passwd|shadow|hosts)\\b|\\b(?:win|boot|system)\\.ini\\b|[/\\\\]windows[/\\\\]system32" }
+      ] },
+      "trigger": { "count": 2, "window": "10m" },
+      "ban": { "startAt": "24h" }
+    },
+    {
+      "id": "inject-command",
+      "group": "injection",
+      "description": "Command and template injection",
+      "match": { "any": [
+        { "field": "url", "contains": [ "cmd.exe", "powershell", "/bin/sh", "/bin/bash", "certutil", "${jndi:", "php://input", "allow_url_include", "auto_prepend_file" ] },
+        { "field": "url", "regex": "[;|&`]\\s*(?:wget|curl|nslookup|ping|whoami)(?:\\s|\\$)" },
+        { "field": "userAgent", "contains": [ "${jndi:", "() { :" ] }
+      ] },
+      "trigger": { "count": 1, "window": "10m" },
+      "ban": { "startAt": "24h" }
+    },
+    {
+      "id": "inject-script",
+      "group": "injection",
+      "description": "Cross-site scripting",
+      "match": { "any": [
+        { "field": "url", "regex": "<\\s*(?:script|svg|iframe|object|embed)\\b" },
+        { "field": "url", "regex": "<[^>]+\\bon(?:error|load|click|mouseover|focus|toggle)\\s*=" },
+        { "field": "query", "regex": "(?:^|[=\"'])\\s*javascript:" }
+      ] },
+      "trigger": { "count": 2, "window": "10m" }
+    }
+  ]
+}

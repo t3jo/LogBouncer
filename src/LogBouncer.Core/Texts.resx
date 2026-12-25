@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Done_Banned" xml:space="preserve"><value>{0} is banned for {1}.</value></data>
+  <data name="Done_Banned64" xml:space="preserve"><value>{0} is banned for {1}: all addresses in this range, because one IPv6 customer can use any of them.</value></data>
+  <data name="Done_Enforced" xml:space="preserve"><value>{0} bans from now on.</value></data>
+  <data name="Done_NotBanned" xml:space="preserve"><value>{0} was not banned. Its counters were reset.</value></data>
+  <data name="Done_NothingChanged" xml:space="preserve"><value>Nothing had to be changed.</value></data>
+  <data name="Done_Observed" xml:space="preserve"><value>{0} only observes now. Bans it already made stay until they are over.</value></data>
+  <data name="Done_Paused" xml:space="preserve"><value>New bans are paused. Bans that run already stay until they are over.</value></data>
+  <data name="Done_Resumed" xml:space="preserve"><value>New bans are on again for the rules in "enforce".</value></data>
+  <data name="Done_RuleFileDeleted" xml:space="preserve"><value>{0} was deleted.</value></data>
+  <data name="Done_RuleFileDeletedObserving" xml:space="preserve"><value>{0} was deleted. These rules only observe from now on, because they changed: {1}</value></data>
+  <data name="Done_RuleFileSaved" xml:space="preserve"><value>{0} was saved.</value></data>
+  <data name="Done_RuleFileSavedObserving" xml:space="preserve"><value>{0} was saved. These rules only observe from now on, because they are new or changed: {1}</value></data>
+  <data name="Done_Saved" xml:space="preserve"><value>Saved.</value></data>
+  <data name="Done_Unbanned" xml:space="preserve"><value>{0} is no longer banned.</value></data>
+  <data name="Done_UnbannedAll" xml:space="preserve"><value>Bans lifted: {0}</value></data>
+  <data name="Error_BanActiveAdmin" xml:space="preserve"><value>{0} was not banned: an administrator is connected from there.</value></data>
+  <data name="Error_BanCantCheck" xml:space="preserve"><value>{0} was not banned, because it can't be checked now whether it is protected: {1}</value></data>
+  <data name="Error_BanLength" xml:space="preserve"><value>A ban by hand can last from 1 minute to 365 days.</value></data>
+  <data name="Error_BanNamesPending" xml:space="preserve"><value>{0} was not banned: the DNS names of the never-ban list are still being looked up. Try again in a moment.</value></data>
+  <data name="Error_BanNeverBan" xml:space="preserve"><value>{0} was not banned: it is on the never-ban list, or in a range that is always protected.</value></data>
+  <data name="Error_BanOwnAddress" xml:space="preserve"><value>{0} was not banned: it is the server's own address.</value></data>
+  <data name="Error_CantDelete" xml:space="preserve"><value>{0} could not be deleted: {1}</value></data>
+  <data name="Error_CantSave" xml:space="preserve"><value>{0} could not be saved: {1}</value></data>
+  <data name="Error_Changed" xml:space="preserve"><value>{0} was changed meanwhile, so nothing was saved. Load it again and repeat your change.</value></data>
+  <data name="Error_FirewallLater" xml:space="preserve"><value>Saved, but the firewall can't be updated yet: {0}</value></data>
+  <data name="Error_NoSuchFile" xml:space="preserve"><value>There is no rule file {0}.</value></data>
+  <data name="Error_NoSuchRule" xml:space="preserve"><value>There is no active rule "{0}".</value></data>
+  <data name="Error_NotAnIp" xml:space="preserve"><value>That is not an IP address.</value></data>
+  <data name="Error_RuleFileInvalid" xml:space="preserve"><value>The rules have errors, so nothing was saved: {0}</value></data>
+  <data name="Error_RuleFileName" xml:space="preserve"><value>"{0}" can't be used as a file name. Use letters, digits, dots, dashes and underscores, ending in .json.</value></data>
+  <data name="Error_RuleFileTooLarge" xml:space="preserve"><value>The rule file is too large.</value></data>
+  <data name="Error_RuleModeEdit" xml:space="preserve"><value>"mode" in {0} could not be changed to "observe", so nothing was saved. Change it by hand.</value></data>
+  <data name="Error_SettingsEdit" xml:space="preserve"><value>settings.json could not be changed without losing something, so nothing was saved. Change it by hand.</value></data>
+  <data name="Error_SettingsInvalid" xml:space="preserve"><value>settings.json has errors, so nothing was saved. Correct it by hand first: {0}</value></data>
+  <data name="Error_SettingsValue" xml:space="preserve"><value>Nothing was saved. {0}</value></data>
+  <data name="Error_UnknownCommand" xml:space="preserve"><value>Unknown command.</value></data>
+  <data name="Error_Version" xml:space="preserve"><value>The app or the command line and the service are different versions. Install all of them from the same package.</value></data>
+  <data name="EventField_account" xml:space="preserve"><value>user name as typed. Good for trigger.distinct. It is never shown or stored</value></data>
+  <data name="EventField_event" xml:space="preserve"><value>number of the Windows event</value></data>
+  <data name="EventField_logonType" xml:space="preserve"><value>3 for the network, 10 for Remote Desktop, and other types of Windows</value></data>
+  <data name="EventField_process" xml:space="preserve"><value>file name of the program that asked Windows to check the password, such as w3wp.exe</value></data>
+  <data name="EventField_reason" xml:space="preserve"><value>unknown-user, wrong-password, bad-credentials (one of the two), locked, disabled, expired or other</value></data>
+  <data name="Evidence_LogonNetwork" xml:space="preserve"><value>Windows logon over the network: {0}</value></data>
+  <data name="Evidence_LogonOther" xml:space="preserve"><value>Windows logon of type {0}: {1}</value></data>
+  <data name="Evidence_LogonRemote" xml:space="preserve"><value>Windows logon by Remote Desktop: {0}</value></data>
+  <data name="Evidence_Rdp" xml:space="preserve"><value>Remote Desktop: wrong user name or password</value></data>
+  <data name="Evidence_Smb" xml:space="preserve"><value>File sharing (SMB) sign-in: {0}</value></data>
+  <data name="Evidence_Sql" xml:space="preserve"><value>SQL Server login failed</value></data>
+  <data name="Evidence_Ssh" xml:space="preserve"><value>SSH sign-in: {0}</value></data>
+  <data name="Example_Agent" xml:space="preserve"><value>Attack tool in the user agent</value></data>
+  <data name="Example_AgentText" xml:space="preserve"><value>Names itself as an attack tool</value></data>
+  <data name="Example_Login" xml:space="preserve"><value>Many logins from one address</value></data>
+  <data name="Example_LoginText" xml:space="preserve"><value>Many POSTs to the login page. Set it for your own login URL</value></data>
+  <data name="Example_Logons" xml:space="preserve"><value>Failed Windows logons, many user names</value></data>
+  <data name="Example_LogonsText" xml:space="preserve"><value>Failed Windows logons with 10 different unknown user names</value></data>
+  <data name="Example_NotFound" xml:space="preserve"><value>Many missing pages</value></data>
+  <data name="Example_NotFoundText" xml:space="preserve"><value>30 missing pages within 10 minutes that are at least half of its requests</value></data>
+  <data name="Example_Site" xml:space="preserve"><value>Only one site, many different pages</value></data>
+  <data name="Example_SiteText" xml:space="preserve"><value>100 different pages under /admin on one site. Set the site and the path</value></data>
+  <data name="Example_Trap" xml:space="preserve"><value>A page nobody should open</value></data>
+  <data name="Example_TrapText" xml:space="preserve"><value>A page that no link leads to, so only robots open it</value></data>
+  <data name="Field_bytesReceived" xml:space="preserve"><value>request size</value></data>
+  <data name="Field_bytesSent" xml:space="preserve"><value>response size</value></data>
+  <data name="Field_extension" xml:space="preserve"><value>file extension in lower case with its dot, such as .aspx</value></data>
+  <data name="Field_host" xml:space="preserve"><value>host name asked for</value></data>
+  <data name="Field_method" xml:space="preserve"><value>GET, POST and so on</value></data>
+  <data name="Field_port" xml:space="preserve"><value>server port</value></data>
+  <data name="Field_query" xml:space="preserve"><value>query string, percent-decoded</value></data>
+  <data name="Field_query.raw" xml:space="preserve"><value>query string as logged</value></data>
+  <data name="Field_referer" xml:space="preserve"><value>referrer</value></data>
+  <data name="Field_site" xml:space="preserve"><value>site folder, such as W3SVC1</value></data>
+  <data name="Field_status" xml:space="preserve"><value>HTTP status</value></data>
+  <data name="Field_substatus" xml:space="preserve"><value>IIS substatus, the 2 in 401.2</value></data>
+  <data name="Field_timeTaken" xml:space="preserve"><value>milliseconds</value></data>
+  <data name="Field_uri" xml:space="preserve"><value>path, percent-decoded</value></data>
+  <data name="Field_uri.length" xml:space="preserve"><value>length of the path as logged</value></data>
+  <data name="Field_uri.raw" xml:space="preserve"><value>path as logged</value></data>
+  <data name="Field_url" xml:space="preserve"><value>path?query, percent-decoded</value></data>
+  <data name="Field_url.length" xml:space="preserve"><value>length of path?query as logged</value></data>
+  <data name="Field_url.raw" xml:space="preserve"><value>path?query as logged</value></data>
+  <data name="Field_userAgent" xml:space="preserve"><value>user agent, with spaces restored</value></data>
+  <data name="Field_username" xml:space="preserve"><value>signed-in user</value></data>
+  <data name="Field_win32Status" xml:space="preserve"><value>Windows error code</value></data>
+  <data name="Iis_CentralBinary" xml:space="preserve"><value>IIS writes one binary log for all sites, which can't be read. Choose one W3C log file per site in IIS Manager, Logging.</value></data>
+  <data name="Iis_Missing" xml:space="preserve"><value>IIS isn't installed, or its configuration can't be found. Give the log folders in settings.json (logFolders).</value></data>
+  <data name="Iis_NoLogging" xml:space="preserve"><value>IIS writes no logs, so attacks can't be seen: its part "HTTP Logging" isn't installed. Add it in Server Manager, Web Server (IIS), Health and Diagnostics.</value></data>
+  <data name="Iis_Shared" xml:space="preserve"><value>IIS uses a shared configuration. Its sites can't be found: give the log folders in settings.json (logFolders).</value></data>
+  <data name="Iis_SiteEtwOnly" xml:space="preserve"><value>{0} logs only to ETW. Choose "Log file only" or "Both" in IIS Manager, Logging.</value></data>
+  <data name="Iis_SiteFormat" xml:space="preserve"><value>{0} logs in {1} format. Choose W3C in IIS Manager, Logging.</value></data>
+  <data name="Iis_SiteNoLog" xml:space="preserve"><value>{0} writes no log, so attacks on it can't be seen. Turn it on in IIS Manager, Logging.</value></data>
+  <data name="Operator_all" xml:space="preserve"><value>a list of conditions that must all match</value></data>
+  <data name="Operator_any" xml:space="preserve"><value>a list of conditions of which one must match, or as many as "atLeast" says</value></data>
+  <data name="Operator_contains" xml:space="preserve"><value>has this text somewhere in it. A list: one of them</value></data>
+  <data name="Operator_equals" xml:space="preserve"><value>is exactly this. Upper and lower case count as the same, here and everywhere</value></data>
+  <data name="Operator_in" xml:space="preserve"><value>is one of a list</value></data>
+  <data name="Operator_not" xml:space="preserve"><value>a condition that must not match</value></data>
+  <data name="Operator_range" xml:space="preserve"><value>a number from "min" to "max". One of them is enough</value></data>
+  <data name="Operator_regex" xml:space="preserve"><value>matches this regular expression. No lookahead, lookbehind or backreferences. Write each \ twice</value></data>
+  <data name="Operator_startsWith" xml:space="preserve"><value>begins with this text. A list: with one of them</value></data>
+  <data name="Pause_ByAdministrator" xml:space="preserve"><value>by an administrator</value></data>
+  <data name="Pause_Emergency" xml:space="preserve"><value>Remove-AllBans.ps1 was run</value></data>
+  <data name="Plain" xml:space="preserve"><value>{0}</value></data>
+  <data name="Problem_Addresses" xml:space="preserve"><value>The server's own addresses can't be read, so nothing is banned: {0}</value></data>
+  <data name="Problem_Admins" xml:space="preserve"><value>Connected administrators can't be found out, so new bans wait: {0}</value></data>
+  <data name="Problem_Behind" xml:space="preserve"><value>Behind: older requests are still being read.</value></data>
+  <data name="Problem_BrakeFull" xml:space="preserve"><value>The emergency brake is on after many bans in a short time: nobody is banned. Check "logbouncer bans", then "logbouncer resume".</value></data>
+  <data name="Problem_BrakeKeepExploits" xml:space="preserve"><value>The emergency brake is on after many bans in a short time: only exploit and injection rules ban. Check "logbouncer bans", then "logbouncer resume".</value></data>
+  <data name="Problem_ColumnsMissing" xml:space="preserve"><value>{0} doesn't log {1}. Rules that use it are blind there. Turn it on in IIS Manager, Logging, Select Fields.</value></data>
+  <data name="Problem_Connections" xml:space="preserve"><value>Open connections of banned IPs can't be closed. New ones are blocked: {0}</value></data>
+  <data name="Problem_EventLog" xml:space="preserve"><value>The event log {0} can't be read: {1}</value></data>
+  <data name="Problem_EventLogLost" xml:space="preserve"><value>Events of {0} were overwritten or cleared before they were read, so failed sign-ins may be missing. A larger log helps.</value></data>
+  <data name="Problem_EventLogMissing" xml:space="preserve"><value>The event log {0} doesn't exist here, so these rules can't ban anybody: {1}</value></data>
+  <data name="Problem_EventLogOff" xml:space="preserve"><value>The event log {0} is switched off, so these rules can't ban anybody: {1}</value></data>
+  <data name="Problem_Firewall" xml:space="preserve"><value>The firewall can't be updated: {0}</value></data>
+  <data name="Problem_FirewallOff" xml:space="preserve"><value>Windows Firewall is off for the profile {0}, so bans have no effect there. If another firewall applies its rules, test that and set "otherFirewall": true in settings.json.</value></data>
+  <data name="Problem_FirewallState" xml:space="preserve"><value>The firewall's state can't be read: {0}</value></data>
+  <data name="Problem_GroupPolicy" xml:space="preserve"><value>Group Policy controls the firewall and may ignore local rules, so bans may have no effect.</value></data>
+  <data name="Problem_IisConfiguration" xml:space="preserve"><value>The IIS configuration can't be read: {0}</value></data>
+  <data name="Problem_LastGood" xml:space="preserve"><value>Because of that, the last good settings are active.</value></data>
+  <data name="Problem_Leaks" xml:space="preserve"><value>Banned IPs still get requests through. An IPv6 connection that was open before the ban can go on until it closes. If this lasts, the bans may not work: test with Test-OpenConnection.ps1.</value></data>
+  <data name="Problem_LogFolderMissing" xml:space="preserve"><value>The log folder {0} doesn't exist.</value></data>
+  <data name="Problem_NameLastKnown" xml:space="preserve"><value>settings.json, neverBan: {0} can't be looked up. Its last known addresses stay protected.</value></data>
+  <data name="Problem_NameUnknown" xml:space="preserve"><value>settings.json, neverBan: {0} can't be found, so it protects nobody yet.</value></data>
+  <data name="Problem_NoSites" xml:space="preserve"><value>No web site with a log was found.</value></data>
+  <data name="Problem_Paused" xml:space="preserve"><value>New bans are paused. "logbouncer resume" turns them on.</value></data>
+  <data name="Problem_ReadFailed" xml:space="preserve"><value>Reading the logs failed: {0}</value></data>
+  <data name="Problem_Site" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Problem_SiteUnusable" xml:space="preserve"><value>{0}: the log can't be used. It must be in W3C format with the fields time, c-ip and cs-uri-stem.</value></data>
+  <data name="Property_ban.startAt" xml:space="preserve"><value>shortest first ban, such as 24h. Without it: 1h</value></data>
+  <data name="Property_description" xml:space="preserve"><value>what the rule finds, for the lists</value></data>
+  <data name="Property_enabled" xml:space="preserve"><value>false switches the rule off</value></data>
+  <data name="Property_group" xml:space="preserve"><value>exploit, scanner, injection, login, flood or a name of your own</value></data>
+  <data name="Property_id" xml:space="preserve"><value>the rule's name. With the name of a built-in rule it replaces that one</value></data>
+  <data name="Property_match" xml:space="preserve"><value>the condition a request must meet</value></data>
+  <data name="Property_mode" xml:space="preserve"><value>always "observe" here. Let the rule ban with the switch on the Rules page</value></data>
+  <data name="Property_sites" xml:space="preserve"><value>site folders such as W3SVC1, for IIS rules. Without it: all sites</value></data>
+  <data name="Property_source" xml:space="preserve"><value>"iis" for the IIS logs (without it, too), or a source of the Windows Event Log: rdp, windows-logon, smb, sql, ssh</value></data>
+  <data name="Property_trigger.count" xml:space="preserve"><value>how many matching requests of one address</value></data>
+  <data name="Property_trigger.distinct" xml:space="preserve"><value>counts different values of this field instead of requests</value></data>
+  <data name="Property_trigger.ratio" xml:space="preserve"><value>and at least this share of all its requests, from 0 to 1</value></data>
+  <data name="Property_trigger.window" xml:space="preserve"><value>within this time: 30s, 5m, 1h, up to 1d</value></data>
+  <data name="Reason_bad-credentials" xml:space="preserve"><value>wrong user name or password</value></data>
+  <data name="Reason_disabled" xml:space="preserve"><value>account disabled</value></data>
+  <data name="Reason_expired" xml:space="preserve"><value>account or password expired</value></data>
+  <data name="Reason_locked" xml:space="preserve"><value>account locked</value></data>
+  <data name="Reason_other" xml:space="preserve"><value>another reason</value></data>
+  <data name="Reason_unknown-user" xml:space="preserve"><value>unknown user</value></data>
+  <data name="Reason_wrong-password" xml:space="preserve"><value>wrong password</value></data>
+  <data name="Reference_Fields" xml:space="preserve"><value>Fields of IIS logs</value></data>
+  <data name="Reference_Operators" xml:space="preserve"><value>Operators</value></data>
+  <data name="Reference_Properties" xml:space="preserve"><value>Parts of a rule</value></data>
+  <data name="Reference_rdp" xml:space="preserve"><value>Fields of "rdp": Remote Desktop, wrong user or password</value></data>
+  <data name="Reference_smb" xml:space="preserve"><value>Fields of "smb": file sharing, failed sign-ins</value></data>
+  <data name="Reference_sql" xml:space="preserve"><value>Fields of "sql": SQL Server, failed logins</value></data>
+  <data name="Reference_ssh" xml:space="preserve"><value>Fields of "ssh": OpenSSH, wrong user or password</value></data>
+  <data name="Reference_windows-logon" xml:space="preserve"><value>Fields of "windows-logon": failed Windows logons</value></data>
+  <data name="RuleFile_AtLeast" xml:space="preserve"><value>{0}: atLeast must be 1 to {1}.</value></data>
+  <data name="RuleFile_AtLeastAlone" xml:space="preserve"><value>{0}: "atLeast" only works with "any".</value></data>
+  <data name="RuleFile_ClientIp" xml:space="preserve"><value>{0}: rules can't use the client IP. Put addresses to skip on the never-ban list.</value></data>
+  <data name="RuleFile_Count" xml:space="preserve"><value>trigger.count must be 1 to {0}.</value></data>
+  <data name="RuleFile_CustomizeComment" xml:space="preserve"><value>This rule replaces the built-in rule {0}. Delete the file to get the built-in one back.</value></data>
+  <data name="RuleFile_Empty" xml:space="preserve"><value>{0} is empty.</value></data>
+  <data name="RuleFile_EmptyRule" xml:space="preserve"><value>The rule is empty.</value></data>
+  <data name="RuleFile_EmptyValue" xml:space="preserve"><value>{0}: {1} has an empty value.</value></data>
+  <data name="RuleFile_EscapedQuantifier" xml:space="preserve"><value>{0}: the regex has an escaped quantifier such as \{{3,\}}. It matches those characters literally. Write {{3,}} to repeat.</value></data>
+  <data name="RuleFile_FieldInGroup" xml:space="preserve"><value>{0}: "field" doesn't belong beside "{1}".</value></data>
+  <data name="RuleFile_Id" xml:space="preserve"><value>"id" is required: up to 64 letters, digits, dots, dashes or underscores.</value></data>
+  <data name="RuleFile_Json" xml:space="preserve"><value>This isn't valid JSON. {0}</value></data>
+  <data name="RuleFile_Mode" xml:space="preserve"><value>"mode" must be "observe" or "enforce".</value></data>
+  <data name="RuleFile_NeedsBoolean" xml:space="preserve"><value>{0} must be true or false, without quotation marks.</value></data>
+  <data name="RuleFile_NeedsList" xml:space="preserve"><value>{0} must be a list in square brackets.</value></data>
+  <data name="RuleFile_NeedsNumber" xml:space="preserve"><value>{0} must be a number such as 0.6, without quotation marks.</value></data>
+  <data name="RuleFile_NeedsObject" xml:space="preserve"><value>{0} must be a part in curly brackets.</value></data>
+  <data name="RuleFile_NeedsOperator" xml:space="preserve"><value>{0}: needs one of {1}.</value></data>
+  <data name="RuleFile_NeedsText" xml:space="preserve"><value>{0} must be a text in quotation marks.</value></data>
+  <data name="RuleFile_NeedsValues" xml:space="preserve"><value>{0} must be a text, a whole number, or a list of them.</value></data>
+  <data name="RuleFile_NeedsWhole" xml:space="preserve"><value>{0} must be a whole number, without quotation marks.</value></data>
+  <data name="RuleFile_NoField" xml:space="preserve"><value>{0}: "field" is missing.</value></data>
+  <data name="RuleFile_NoFiles" xml:space="preserve"><value>The folder has no .json files.</value></data>
+  <data name="RuleFile_NoMatch" xml:space="preserve"><value>"match" is required.</value></data>
+  <data name="RuleFile_NoRules" xml:space="preserve"><value>The file has no "rules".</value></data>
+  <data name="RuleFile_NoSites" xml:space="preserve"><value>"sites" is empty. Leave it out to mean every site.</value></data>
+  <data name="RuleFile_NoTrigger" xml:space="preserve"><value>"trigger" is required, for example { "count": 5, "window": "5m" }.</value></data>
+  <data name="RuleFile_PercentCode" xml:space="preserve"><value>{0}: "{1}" is already percent-decoded, so a code like %2E won't be found in it. Use the decoded character, or the field "{1}.raw".</value></data>
+  <data name="RuleFile_Problem" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="RuleFile_ProblemLine" xml:space="preserve"><value>{0}, line {1}: {2}</value></data>
+  <data name="RuleFile_RangeEmpty" xml:space="preserve"><value>{0}: range needs min, max or both.</value></data>
+  <data name="RuleFile_RangeOrder" xml:space="preserve"><value>{0}: range has min above max.</value></data>
+  <data name="RuleFile_Ratio" xml:space="preserve"><value>trigger.ratio must be above 0 and at most 1.</value></data>
+  <data name="RuleFile_RatioCount" xml:space="preserve"><value>With trigger.ratio, trigger.count can be at most {0}.</value></data>
+  <data name="RuleFile_RatioOrDistinct" xml:space="preserve"><value>Use trigger.distinct or trigger.ratio, not both.</value></data>
+  <data name="RuleFile_Reason" xml:space="preserve"><value>{0}: "{1}" is not a reason. Possible: {2}.</value></data>
+  <data name="RuleFile_RegexInvalid" xml:space="preserve"><value>{0}: the regex is invalid. {1}</value></data>
+  <data name="RuleFile_RegexMatchesAll" xml:space="preserve"><value>{0}: the regex matches empty text, so it matches every request.</value></data>
+  <data name="RuleFile_RegexTooLong" xml:space="preserve"><value>{0}: the regex is longer than {1} characters.</value></data>
+  <data name="RuleFile_RegexUnsupported" xml:space="preserve"><value>{0}: the regex uses lookahead, lookbehind, a backreference or an atomic group, or is too large. These aren't supported, because attackers could use them to stall the app.</value></data>
+  <data name="RuleFile_RuleProblem" xml:space="preserve"><value>{0}, {1}: {2}</value></data>
+  <data name="RuleFile_RuleProblemLine" xml:space="preserve"><value>{0}, line {1}, {2}: {3}</value></data>
+  <data name="RuleFile_SameId" xml:space="preserve"><value>Another rule has the same id, in {0}.</value></data>
+  <data name="RuleFile_SitesOfEvents" xml:space="preserve"><value>"sites" only works with the source "iis".</value></data>
+  <data name="RuleFile_Source" xml:space="preserve"><value>"source" "{0}" is not supported. Possible: {1}.</value></data>
+  <data name="RuleFile_StartAt" xml:space="preserve"><value>ban.startAt must be a time such as 1h, 24h or 7d.</value></data>
+  <data name="RuleFile_TooDeep" xml:space="preserve"><value>{0}: conditions are nested too deeply.</value></data>
+  <data name="RuleFile_TwoOperators" xml:space="preserve"><value>{0}: has {1}. Use one per condition, and combine them with any or all.</value></data>
+  <data name="RuleFile_Unknown" xml:space="preserve"><value>"{0}" is not known here. Possible: {1}.</value></data>
+  <data name="RuleFile_UnknownField" xml:space="preserve"><value>{0}: unknown field "{1}". Known: {2}.</value></data>
+  <data name="RuleFile_Version" xml:space="preserve"><value>Version {0} is not supported. This app reads version 1.</value></data>
+  <data name="RuleFile_Window" xml:space="preserve"><value>trigger.window must be a time up to 1d, such as 30s, 5m or 1h.</value></data>
+  <data name="Scan_EventRules" xml:space="preserve"><value>Rules left out, because they read the Windows Event Log and not IIS logs: {0}</value></data>
+  <data name="Scan_Malformed" xml:space="preserve"><value>Lines that could not be read and were left out: {0}</value></data>
+  <data name="Scan_NotW3c" xml:space="preserve"><value>Skipped {0}: not a web site log in W3C format, or its c-ip, time or cs-uri-stem field is off.</value></data>
+  <data name="Scan_ReadFailed" xml:space="preserve"><value>Could not read all of {0}: {1}</value></data>
+  <data name="Scan_TooLong" xml:space="preserve"><value>Lines that were too long and were left out: {0}</value></data>
+  <data name="Scan_TooManyIps" xml:space="preserve"><value>More than {0} IPs: the lists by IP are incomplete.</value></data>
+  <data name="Service_BrokeOff" xml:space="preserve"><value>The connection to the service broke off.</value></data>
+  <data name="Service_Impostor" xml:space="preserve"><value>Another program is answering in the service's place. Nothing was sent to it.</value></data>
+  <data name="Service_NoAnswer" xml:space="preserve"><value>The service didn't answer in time.</value></data>
+  <data name="Service_NoRights" xml:space="preserve"><value>Only administrators can do this. Open the command prompt with "Run as administrator".</value></data>
+  <data name="Service_NotRunning" xml:space="preserve"><value>The service LogBouncer isn't running.</value></data>
+  <data name="Service_OtherVersion" xml:space="preserve"><value>The service's answer can't be read. Install the app, the command line and the service from the same package.</value></data>
+  <data name="Settings_BrakeBans" xml:space="preserve"><value>settings.json, brake: bans must be 1 to 100000, and exploitBans at least as high.</value></data>
+  <data name="Settings_BrakeMinutes" xml:space="preserve"><value>settings.json, brake: minutes must be 1 to 1440.</value></data>
+  <data name="Settings_CantRead" xml:space="preserve"><value>The settings could not be read: {0}</value></data>
+  <data name="Settings_Empty" xml:space="preserve"><value>settings.json is empty.</value></data>
+  <data name="Settings_EnforceEmpty" xml:space="preserve"><value>settings.json, enforce: a rule id is empty.</value></data>
+  <data name="Settings_EnforceUnknown" xml:space="preserve"><value>settings.json, enforce: there is no active rule "{0}".</value></data>
+  <data name="Settings_EvidenceDays" xml:space="preserve"><value>settings.json: evidenceDays must be 1 to 3650.</value></data>
+  <data name="Settings_Json" xml:space="preserve"><value>settings.json: {0}</value></data>
+  <data name="Settings_JsonLine" xml:space="preserve"><value>settings.json line {0}: {1}</value></data>
+  <data name="Settings_LogFolder" xml:space="preserve"><value>settings.json, logFolders: "{0}" is not a full path.</value></data>
+  <data name="Settings_Missing" xml:space="preserve"><value>settings.json is missing. The last settings stay active until there is a new one.</value></data>
+  <data name="Settings_NeverBan" xml:space="preserve"><value>settings.json, neverBan: "{0}" is not an address, a CIDR range or a full DNS name.</value></data>
+  <data name="Skip_ActiveAdmin" xml:space="preserve"><value>an administrator is connected from there</value></data>
+  <data name="Skip_AlreadyObserved" xml:space="preserve"><value>another rule had already observed it</value></data>
+  <data name="Skip_Brake" xml:space="preserve"><value>emergency brake</value></data>
+  <data name="Skip_NeverBan" xml:space="preserve"><value>never-ban list</value></data>
+  <data name="Skip_OwnAddress" xml:space="preserve"><value>the server's own address</value></data>
+  <data name="Skip_Paused" xml:space="preserve"><value>bans were paused</value></data>
+  <data name="Skip_TooOld" xml:space="preserve"><value>the request was over an hour old</value></data>
+</root>

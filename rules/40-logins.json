@@ -1,0 +1,51 @@
+{
+  // Password guessing. IIS logs don't say whether a login worked, so these count refusals and login attempts.
+  "version": 1,
+  "rules": [
+    {
+      "id": "login-401",
+      "group": "login",
+      "description": "Many 401 answers, without the ones that belong to a normal Windows sign-in",
+      "match": { "all": [
+        { "field": "status", "equals": 401 },
+        // 401.2 and win32 2148074254 are the first steps of every NTLM or Kerberos sign-in.
+        { "not": { "field": "substatus", "equals": 2 } },
+        { "not": { "field": "win32Status", "equals": 2148074254 } }
+      ] },
+      "trigger": { "count": 20, "window": "10m" }
+    },
+    {
+      "id": "login-403",
+      "group": "login",
+      "description": "Many 403 answers, without 403.4 (needs HTTPS) and 403.14 (no directory listing)",
+      "match": { "all": [
+        { "field": "status", "equals": 403 },
+        { "not": { "field": "substatus", "in": [ 4, 14 ] } }
+      ] },
+      "trigger": { "count": 30, "window": "10m" }
+    },
+    {
+      "id": "login-post",
+      "group": "login",
+      "description": "Many POSTs to a login page. Set it for your own login URLs",
+      "match": { "all": [
+        { "field": "method", "equals": "POST" },
+// Login.ashx, webLogin.aspx, /Account/Login/en
+        { "field": "uri", "regex": "/\\w*(?:log-?in|log-?on|sign-?in|authenticate)(?:\\.aspx|\\.ashx)?(?:/[a-z]{2})?/?$" }
+      ] },
+      // Not much lower: apps that try again by themselves, and offices behind one address, send 30 and more.
+      "trigger": { "count": 100, "window": "10m" }
+    },
+    {
+      "id": "login-reset",
+      "group": "login",
+      // High, because an app that tries again by itself can send many of these from one phone. Lower it if yours doesn't.
+      "description": "300 password reset requests in 10 minutes: guessing accounts, or flooding customers with messages",
+      "match": { "all": [
+        { "field": "method", "equals": "POST" },
+        { "field": "uri", "regex": "/(?:forgot|reset|recover)-?password(?:request)?(?:\\.aspx|\\.ashx)?(?:/[a-z]{2})?/?$" }
+      ] },
+      "trigger": { "count": 300, "window": "10m" }
+    }
+  ]
+}

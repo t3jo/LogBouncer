@@ -1,0 +1,39 @@
+# Every icon the app uses: Key = Fluent group name @ sizes. Each size becomes the resource "Icon<size>.Key" in
+# Themes/Icons.xaml. Group names are the folder names under assets/ in
+# https://github.com/microsoft/fluentui-system-icons. Regenerate after editing (a download into a cache folder outside the repo):
+#   python -I scripts/icons/svg_to_xaml.py <cache folder> --fetch
+
+# status line, pills, callouts and dialogs
+Info = Info @ 16 20
+Success = Checkmark Circle @ 16 20
+Warning = Warning @ 16 20
+Error = Dismiss Circle @ 16 20
+
+# pages
+Overview = Home @ 20
+Bans = Shield Prohibited @ 20
+Observed = Eye @ 20
+Rules = Clipboard Task List LTR @ 20
+Tester = Beaker @ 16 20
+NeverBan = Shield Checkmark @ 20
+Settings = Settings @ 20
+
+# commands
+Add = Add @ 16
+Remove = Delete @ 16
+Copy = Copy @ 16
+Refresh = Arrow Clockwise @ 16
+Pause = Pause @ 16
+Resume = Play @ 16
+Ban = Prohibited @ 16
+Unban = Lock Open @ 16
+Protect = Shield Checkmark @ 16
+Search = Search @ 16
+Folder = Folder Open @ 16
+Stop = Stop @ 16
+Save = Save @ 16
+Undo = Arrow Undo @ 16
+Edit = Edit @ 16
+NewFile = Document Add @ 16
+Close = Dismiss @ 16
+ChevronDown = Chevron Down @ 16

@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <!-- What the publish profile builds. Declared here too, so that packages.lock.json covers what it needs. -->
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <PublishSingleFile>true</PublishSingleFile>
+    <RootNamespace>LogBouncer.Cli</RootNamespace>
+    <AssemblyName>logbouncer</AssemblyName>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="LogBouncer.Cli.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LogBouncer.Core\LogBouncer.Core.csproj" />
+    <ProjectReference Include="..\LogBouncer.Windows\LogBouncer.Windows.csproj" />
+  </ItemGroup>
+</Project>

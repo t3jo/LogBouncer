@@ -1,0 +1,430 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Ban_Days" xml:space="preserve"><value>days</value></data>
+  <data name="Ban_Do" xml:space="preserve"><value>Ban</value></data>
+  <data name="Ban_Done" xml:space="preserve"><value>{0} is banned for {1}.</value></data>
+  <data name="Ban_Hours" xml:space="preserve"><value>hours</value></data>
+  <data name="Ban_Intro" xml:space="preserve"><value>Blocks all connections from this address to the server. Protected addresses are refused.</value></data>
+  <data name="Ban_Ip" xml:space="preserve"><value>IP address</value></data>
+  <data name="Ban_Length" xml:space="preserve"><value>Length</value></data>
+  <data name="Ban_LengthLimits" xml:space="preserve"><value>From 1 minute to 365 days.</value></data>
+  <data name="Ban_Minutes" xml:space="preserve"><value>minutes</value></data>
+  <data name="Ban_NotAnIp" xml:space="preserve"><value>That is not a complete IP address.</value></data>
+  <data name="Ban_Note" xml:space="preserve"><value>Note (optional), shown in the list of bans</value></data>
+  <data name="Ban_OtherLength" xml:space="preserve"><value>Other length</value></data>
+  <data name="Ban_Range" xml:space="preserve"><value>Bans {0}, because one IPv6 customer can use any address in it.</value></data>
+  <data name="Ban_Title" xml:space="preserve"><value>Ban an address</value></data>
+  <data name="Ban_Unit" xml:space="preserve"><value>Unit</value></data>
+  <data name="Bans_Ban" xml:space="preserve"><value>Ban an address</value></data>
+  <data name="Bans_Copied" xml:space="preserve"><value>The details were copied.</value></data>
+  <data name="Bans_CopiedMasked_Many" xml:space="preserve"><value>{0} entries were copied without their addresses.</value></data>
+  <data name="Bans_CopiedMasked_One" xml:space="preserve"><value>{0} entry was copied without its address.</value></data>
+  <data name="Bans_Copy" xml:space="preserve"><value>Copy details</value></data>
+  <data name="Bans_CopyBan" xml:space="preserve"><value>{0}
+Banned by: {1}
+From {2} to {3} UTC
+Site or log: {4}
+What led to it, or a note: {5}</value></data>
+  <data name="Bans_CopyHeader" xml:space="preserve"><value>IP|From (UTC)|Until (UTC)|Rule|Site or log|What led to it</value></data>
+  <data name="Bans_CopyIp" xml:space="preserve"><value>Copy address</value></data>
+  <data name="Bans_CopyMasked" xml:space="preserve"><value>Copy list, masked</value></data>
+  <data name="Bans_CopyMaskedHint" xml:space="preserve"><value>Copies the list as it is filtered, without IP addresses and identifying parts of paths. For sharing.</value></data>
+  <data name="Bans_CopyObserved" xml:space="preserve"><value>{0}
+Would have been banned by: {1}
+From {2} to {3} UTC
+Site or log: {4}
+What led to it: {5}</value></data>
+  <data name="Bans_Count_Many" xml:space="preserve"><value>{0} entries</value></data>
+  <data name="Bans_Count_One" xml:space="preserve"><value>{0} entry</value></data>
+  <data name="Bans_CountOf" xml:space="preserve"><value>{0} of {1}</value></data>
+  <data name="Bans_Empty" xml:space="preserve"><value>Nobody was banned in this period.</value></data>
+  <data name="Bans_EmptyNow" xml:space="preserve"><value>Nobody is banned.</value></data>
+  <data name="Bans_Filter" xml:space="preserve"><value>Filter</value></data>
+  <data name="Bans_FilterHint" xml:space="preserve"><value>Filter by IP address, rule, site or request</value></data>
+  <data name="Bans_Intro" xml:space="preserve"><value>Who is blocked in the firewall, and which request led to it.</value></data>
+  <data name="Bans_Lift" xml:space="preserve"><value>Lift ban</value></data>
+  <data name="Bans_LiftAll" xml:space="preserve"><value>Lift all bans</value></data>
+  <data name="Bans_LiftAllQuestion_Many" xml:space="preserve"><value>{0} addresses can reach the server again at once. Their records are cleared, so a next ban starts with the shortest length.</value></data>
+  <data name="Bans_LiftAllQuestion_One" xml:space="preserve"><value>{0} address can reach the server again at once. Its record is cleared, so a next ban starts with the shortest length.</value></data>
+  <data name="Bans_LiftAllTitle" xml:space="preserve"><value>Lift all bans?</value></data>
+  <data name="Bans_Lifted" xml:space="preserve"><value>Lifted</value></data>
+  <data name="Bans_NeverBan" xml:space="preserve"><value>Never ban this address</value></data>
+  <data name="Bans_NoMatch" xml:space="preserve"><value>Nothing matches the filter.</value></data>
+  <data name="Bans_Period" xml:space="preserve"><value>Period</value></data>
+  <data name="Caller_Copied" xml:space="preserve"><value>The description was copied.</value></data>
+  <data name="Caller_Copy" xml:space="preserve"><value>Copy</value></data>
+  <data name="Caller_Count" xml:space="preserve"><value>{0}: {1}</value></data>
+  <data name="Caller_Hours" xml:space="preserve"><value>Requests by hour of the day (local time)</value></data>
+  <data name="Caller_Methods" xml:space="preserve"><value>Methods</value></data>
+  <data name="Caller_Nothing" xml:space="preserve"><value>No requests from this address were found in the IIS logs. Failed sign-ins in the event logs aren't searched here.</value></data>
+  <data name="Caller_Paths" xml:space="preserve"><value>Page, without the values that were sent</value></data>
+  <data name="Caller_Sites" xml:space="preserve"><value>Sites</value></data>
+  <data name="Caller_Statuses" xml:space="preserve"><value>Status codes</value></data>
+  <data name="Caller_Summary" xml:space="preserve"><value>{0} requests in {1} different hours, from {2} to {3}</value></data>
+  <data name="Caller_Title" xml:space="preserve"><value>What {0} does</value></data>
+  <data name="Callers_Choose" xml:space="preserve"><value>Other folder</value></data>
+  <data name="Callers_Failed" xml:space="preserve"><value>The logs couldn't be read: {0}</value></data>
+  <data name="Callers_Intro" xml:space="preserve"><value>Looks through the logs for addresses that call all day. Kiosks, partners and payment services do that: find out who they are and protect them before rules ban. The files are only read.</value></data>
+  <data name="Callers_NoAgent" xml:space="preserve"><value>(no user agent)</value></data>
+  <data name="Callers_NoRequests" xml:space="preserve"><value>No requests were found. Check the folder and the period.</value></data>
+  <data name="Callers_NotYet" xml:space="preserve"><value>Not searched yet.</value></data>
+  <data name="Callers_PickFolder" xml:space="preserve"><value>Folder with IIS logs</value></data>
+  <data name="Callers_Progress" xml:space="preserve"><value>{0} requests read, {1} of {2} files done</value></data>
+  <data name="Callers_Protected" xml:space="preserve"><value>Never banned</value></data>
+  <data name="Callers_Result" xml:space="preserve"><value>{0} requests from {1} addresses. Busy callers: {2}</value></data>
+  <data name="Callers_Scan" xml:space="preserve"><value>Search the logs</value></data>
+  <data name="Callers_Show" xml:space="preserve"><value>Who is this?</value></data>
+  <data name="Callers_Starting" xml:space="preserve"><value>Opening the logs...</value></data>
+  <data name="Callers_Stop" xml:space="preserve"><value>Stop</value></data>
+  <data name="Callers_Stopped" xml:space="preserve"><value>Stopped. The logs were only read.</value></data>
+  <data name="Callers_Tab" xml:space="preserve"><value>Busy callers</value></data>
+  <data name="Callers_ThisServer" xml:space="preserve"><value>Logs of this server's sites</value></data>
+  <data name="Callers_UseServer" xml:space="preserve"><value>Use this server's logs</value></data>
+  <data name="Column_Addresses" xml:space="preserve"><value>Addresses</value></data>
+  <data name="Column_Agent" xml:space="preserve"><value>User agent</value></data>
+  <data name="Column_Answers" xml:space="preserve"><value>Answers or reasons</value></data>
+  <data name="Column_Entries" xml:space="preserve"><value>Log entries</value></data>
+  <data name="Column_Entry" xml:space="preserve"><value>Entry</value></data>
+  <data name="Column_Errors" xml:space="preserve"><value>Errors</value></data>
+  <data name="Column_EventLog" xml:space="preserve"><value>Event log</value></data>
+  <data name="Column_Evidence" xml:space="preserve"><value>What led to the first ban</value></data>
+  <data name="Column_Failures" xml:space="preserve"><value>Failed sign-ins</value></data>
+  <data name="Column_FirstBan" xml:space="preserve"><value>First ban</value></data>
+  <data name="Column_Folder" xml:space="preserve"><value>Log folder</value></data>
+  <data name="Column_From" xml:space="preserve"><value>From</value></data>
+  <data name="Column_Hits" xml:space="preserve"><value>Matches</value></data>
+  <data name="Column_Hours" xml:space="preserve"><value>Hours</value></data>
+  <data name="Column_Ip" xml:space="preserve"><value>IP address</value></data>
+  <data name="Column_Kind" xml:space="preserve"><value>Kind</value></data>
+  <data name="Column_Last" xml:space="preserve"><value>Last</value></data>
+  <data name="Column_LastFailure" xml:space="preserve"><value>Last failed sign-in</value></data>
+  <data name="Column_LastRequest" xml:space="preserve"><value>Last request</value></data>
+  <data name="Column_Length" xml:space="preserve"><value>Length</value></data>
+  <data name="Column_NoAddress" xml:space="preserve"><value>Without address</value></data>
+  <data name="Column_Note" xml:space="preserve"><value>Note</value></data>
+  <data name="Column_Now" xml:space="preserve"><value>Protects now</value></data>
+  <data name="Column_Protected" xml:space="preserve"><value>Protection</value></data>
+  <data name="Column_Request" xml:space="preserve"><value>What led to it</value></data>
+  <data name="Column_Requests" xml:space="preserve"><value>Requests</value></data>
+  <data name="Column_Rule" xml:space="preserve"><value>Rule</value></data>
+  <data name="Column_Rules" xml:space="preserve"><value>Rules</value></data>
+  <data name="Column_Site" xml:space="preserve"><value>Site</value></data>
+  <data name="Column_SiteOrLog" xml:space="preserve"><value>Site or log</value></data>
+  <data name="Column_State" xml:space="preserve"><value>State</value></data>
+  <data name="Column_Stopped" xml:space="preserve"><value>Bans it prevented in 24 hours</value></data>
+  <data name="Column_Times" xml:space="preserve"><value>Times</value></data>
+  <data name="Column_Triggers" xml:space="preserve"><value>Limit reached</value></data>
+  <data name="Column_Until" xml:space="preserve"><value>Until</value></data>
+  <data name="Column_Why" xml:space="preserve"><value>Why not banned</value></data>
+  <data name="Column_WouldBan" xml:space="preserve"><value>Would be banned by</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Common_ClipboardBusy" xml:space="preserve"><value>Another program is using the clipboard. Try again.</value></data>
+  <data name="Common_Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Common_CopiedText" xml:space="preserve"><value>Copied: {0}</value></data>
+  <data name="Common_Dismiss" xml:space="preserve"><value>Dismiss</value></data>
+  <data name="Common_Done" xml:space="preserve"><value>Done.</value></data>
+  <data name="Common_None" xml:space="preserve"><value>None</value></data>
+  <data name="Common_NotDone" xml:space="preserve"><value>That didn't work</value></data>
+  <data name="Common_Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Common_Shared" xml:space="preserve"><value>Shared by many</value></data>
+  <data name="Common_SharedFound_Many" xml:space="preserve"><value>{0} of these addresses are probably shared by many visitors, such as customers of a mobile provider or an office. A ban locks out all of them.</value></data>
+  <data name="Common_SharedFound_One" xml:space="preserve"><value>One of these addresses is probably shared by many visitors, such as customers of a mobile provider or an office. A ban locks out all of them.</value></data>
+  <data name="Common_Utc" xml:space="preserve"><value>{0} UTC</value></data>
+  <data name="Connection_Busy" xml:space="preserve"><value>The service is busy</value></data>
+  <data name="Connection_Busy_Hint" xml:space="preserve"><value>It hasn't answered yet. After its first start or a change of rules it reads the logs, which can take a minute or two.</value></data>
+  <data name="Connection_Busy_Since" xml:space="preserve"><value>It is late with its answer, for example because it is reading a large log. You see what it said at {0}.</value></data>
+  <data name="Connection_NoRights" xml:space="preserve"><value>This needs administrator rights</value></data>
+  <data name="Connection_NoRights_Hint" xml:space="preserve"><value>Close the app and start it with "Run as administrator".</value></data>
+  <data name="Connection_NotRunning" xml:space="preserve"><value>The service isn't running, so nobody new is banned</value></data>
+  <data name="Connection_NotRunning_Hint" xml:space="preserve"><value>Start "LogBouncer" in the Windows app Services. Bans that are in the firewall stay there until the service runs again.</value></data>
+  <data name="Connection_OtherVersion" xml:space="preserve"><value>The app and the service are different versions</value></data>
+  <data name="Connection_OtherVersion_Hint" xml:space="preserve"><value>Run Install.ps1 of the newer version. It updates both and keeps settings and history.</value></data>
+  <data name="Connection_Unreachable" xml:space="preserve"><value>The service can't be reached</value></data>
+  <data name="Connection_Unreachable_Hint" xml:space="preserve"><value>{0} The app keeps trying.</value></data>
+  <data name="Crash_Text" xml:space="preserve"><value>Something went wrong in the app. The service isn't affected and goes on.
+
+{0}</value></data>
+  <data name="Crash_Title" xml:space="preserve"><value>Unexpected error</value></data>
+  <data name="Editor_CantInsert" xml:space="preserve"><value>Correct the text first: a rule can only be added to a file that is valid JSON and has a list "rules".</value></data>
+  <data name="Editor_CloseQuestion" xml:space="preserve"><value>These rule files aren't saved yet: {0}</value></data>
+  <data name="Editor_Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="Editor_DeleteBack" xml:space="preserve"><value>Built-in rules that come back: {0}. They only observe, unless your file left them unchanged.</value></data>
+  <data name="Editor_DeleteGone" xml:space="preserve"><value>Rules that disappear: {0}</value></data>
+  <data name="Editor_DeleteQuestion" xml:space="preserve"><value>The file is deleted on the server. That can't be undone.</value></data>
+  <data name="Editor_DeleteTitle" xml:space="preserve"><value>Delete {0}?</value></data>
+  <data name="Editor_DiscardQuestion" xml:space="preserve"><value>The file was never saved. Its text is lost.</value></data>
+  <data name="Editor_Empty" xml:space="preserve"><value>There are no own rules yet. Make a new file, or choose "Customize" beside a built-in rule.</value></data>
+  <data name="Editor_Example" xml:space="preserve"><value>Example</value></data>
+  <data name="Editor_File" xml:space="preserve"><value>File</value></data>
+  <data name="Editor_Good_Many" xml:space="preserve"><value>No errors. Rules in this file: {0}</value></data>
+  <data name="Editor_Good_One" xml:space="preserve"><value>No errors. One rule in this file</value></data>
+  <data name="Editor_HasErrors" xml:space="preserve"><value>There are errors. Choose one to go to its line.</value></data>
+  <data name="Editor_HasWarnings" xml:space="preserve"><value>It can be saved, but look at the warnings.</value></data>
+  <data name="Editor_Insert" xml:space="preserve"><value>Insert example</value></data>
+  <data name="Editor_Intro" xml:space="preserve"><value>Your own rules as text. A changed rule only observes after saving, until you let it ban in the list.</value></data>
+  <data name="Editor_Line" xml:space="preserve"><value>Line {0}</value></data>
+  <data name="Editor_LineRule" xml:space="preserve"><value>Line {0}, {1}</value></data>
+  <data name="Editor_Name" xml:space="preserve"><value>File name</value></data>
+  <data name="Editor_NameInvalid" xml:space="preserve"><value>Letters, digits, dots, dashes and underscores, ending in .json.</value></data>
+  <data name="Editor_NameTaken" xml:space="preserve"><value>There is a file with this name already.</value></data>
+  <data name="Editor_New" xml:space="preserve"><value>New file</value></data>
+  <data name="Editor_Outdated" xml:space="preserve"><value>Somebody changed or deleted this file since you began, so your text can't be saved over it. Copy what you need, then undo your changes to see the file as it is now.</value></data>
+  <data name="Editor_Problems" xml:space="preserve"><value>Problems</value></data>
+  <data name="Editor_Reference" xml:space="preserve"><value>Fields and operators</value></data>
+  <data name="Editor_Revert" xml:space="preserve"><value>Undo changes</value></data>
+  <data name="Editor_RevertQuestion" xml:space="preserve"><value>Your unsaved text is replaced by the file as it is on the server.</value></data>
+  <data name="Editor_RevertTitle" xml:space="preserve"><value>Undo the changes to {0}?</value></data>
+  <data name="Editor_Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Editor_Tab" xml:space="preserve"><value>Editor</value></data>
+  <data name="Editor_Text" xml:space="preserve"><value>Rules as text</value></data>
+  <data name="Editor_TitleChanged" xml:space="preserve"><value>{0} (not saved)</value></data>
+  <data name="Editor_TitleNew" xml:space="preserve"><value>{0} (new)</value></data>
+  <data name="Editor_Try" xml:space="preserve"><value>Try on logs</value></data>
+  <data name="Editor_WillObserve" xml:space="preserve"><value>After saving, these rules only observe, because they are new or changed: {0}. Try them on logs, then let them ban in the list.</value></data>
+  <data name="EventLog_Error" xml:space="preserve"><value>Can't be read: {0}</value></data>
+  <data name="EventLog_Missing" xml:space="preserve"><value>Not on this server</value></data>
+  <data name="EventLog_Off" xml:space="preserve"><value>Switched off</value></data>
+  <data name="EventLog_Ready" xml:space="preserve"><value>Is read</value></data>
+  <data name="Group_exploit" xml:space="preserve"><value>Exploits</value></data>
+  <data name="Group_flood" xml:space="preserve"><value>Floods</value></data>
+  <data name="Group_injection" xml:space="preserve"><value>Injection</value></data>
+  <data name="Group_login" xml:space="preserve"><value>Logins</value></data>
+  <data name="Group_scanner" xml:space="preserve"><value>Scanners</value></data>
+  <data name="GroupHint_exploit" xml:space="preserve"><value>Attacks on known holes. Normal visitors don't send such requests.</value></data>
+  <data name="GroupHint_flood" xml:space="preserve"><value>Too many requests. Kiosks and partners can reach these limits: check the busy callers first.</value></data>
+  <data name="GroupHint_injection" xml:space="preserve"><value>Commands and queries hidden in addresses.</value></data>
+  <data name="GroupHint_login" xml:space="preserve"><value>Password guessing. An office or school behind one address can reach these limits too.</value></data>
+  <data name="GroupHint_scanner" xml:space="preserve"><value>Robots looking for files and software that aren't yours to give.</value></data>
+  <data name="Impact_Enforce" xml:space="preserve"><value>Ban from now on</value></data>
+  <data name="Impact_Found_Many" xml:space="preserve"><value>{0} addresses would have been banned. Is there anybody among them you know?</value></data>
+  <data name="Impact_Found_One" xml:space="preserve"><value>{0} address would have been banned. Is it somebody you know?</value></data>
+  <data name="Impact_KeepObserving" xml:space="preserve"><value>Keep observing</value></data>
+  <data name="Impact_Nothing" xml:space="preserve"><value>It found nobody yet. That doesn't show whom it will ban, only that there was no case so far.</value></data>
+  <data name="Impact_OnlyProtected" xml:space="preserve"><value>It found only addresses that are protected, so nobody would have been banned.</value></data>
+  <data name="Impact_Protected" xml:space="preserve"><value>Protected</value></data>
+  <data name="Impact_ProtectedCount_Many" xml:space="preserve"><value>{0} more are protected and stay so.</value></data>
+  <data name="Impact_ProtectedCount_One" xml:space="preserve"><value>{0} more is protected and stays so.</value></data>
+  <data name="Impact_SharedSince" xml:space="preserve"><value>Shared addresses are recognised only since {0}.</value></data>
+  <data name="Impact_SharedUnknown" xml:space="preserve"><value>Whether many visitors share an address isn't known yet. That needs IIS logs that hold the browser, cs(User-Agent).</value></data>
+  <data name="Impact_Since" xml:space="preserve"><value>The list is complete since {0}.</value></data>
+  <data name="Impact_SinceShort" xml:space="preserve"><value>The list is complete only since {0}, less than a day. Let the rule observe longer if you can.</value></data>
+  <data name="Impact_TitleEnforce" xml:space="preserve"><value>Let {0} ban?</value></data>
+  <data name="Impact_TitleShow" xml:space="preserve"><value>What {0} found</value></data>
+  <data name="Length_Days_Many" xml:space="preserve"><value>{0} days</value></data>
+  <data name="Length_Days_One" xml:space="preserve"><value>{0} day</value></data>
+  <data name="Length_Hours_Many" xml:space="preserve"><value>{0} hours</value></data>
+  <data name="Length_Hours_One" xml:space="preserve"><value>{0} hour</value></data>
+  <data name="Length_Minutes_Many" xml:space="preserve"><value>{0} minutes</value></data>
+  <data name="Length_Minutes_One" xml:space="preserve"><value>{0} minute</value></data>
+  <data name="Length_Seconds_Many" xml:space="preserve"><value>{0} seconds</value></data>
+  <data name="Length_Seconds_One" xml:space="preserve"><value>{0} second</value></data>
+  <data name="Main_Pages" xml:space="preserve"><value>Pages</value></data>
+  <data name="Message_Done_Resumed" xml:space="preserve"><value>New bans are on again for the rules that ban.</value></data>
+  <data name="Message_Done_RuleFileSavedObserving" xml:space="preserve"><value>{0} was saved. These rules only observe from now on, because they are new or changed: {1}. Try them in the Tester before you let them ban.</value></data>
+  <data name="Message_Done_Saved" xml:space="preserve"><value>Saved. The service uses it already.</value></data>
+  <data name="Message_Problem_BrakeFull" xml:space="preserve"><value>The emergency brake is on after many bans in a short time: nobody new is banned. Look through the latest bans, then resume.</value></data>
+  <data name="Message_Problem_BrakeKeepExploits" xml:space="preserve"><value>The emergency brake is on after many bans in a short time: only exploit and injection rules ban. Look through the latest bans, then resume.</value></data>
+  <data name="Message_Problem_FirewallOff" xml:space="preserve"><value>Windows Firewall is off for the profile {0}, so bans have no effect there. If another firewall applies its rules, test that with Test-OpenConnection.ps1 and say so in Settings.</value></data>
+  <data name="Message_Problem_NameLastKnown" xml:space="preserve"><value>{0} on the never-ban list can't be looked up. Its last known addresses stay protected.</value></data>
+  <data name="Message_Problem_NameUnknown" xml:space="preserve"><value>{0} on the never-ban list can't be found, so it protects nobody yet.</value></data>
+  <data name="Message_Problem_Paused" xml:space="preserve"><value>New bans are paused.</value></data>
+  <data name="Message_Service_NoRights" xml:space="preserve"><value>Only administrators can do this. Close the app and start it with "Run as administrator".</value></data>
+  <data name="Message_Settings_EnforceUnknown" xml:space="preserve"><value>settings.json lists the rule "{0}" as one that bans, but there is no active rule with that name.</value></data>
+  <data name="NeverBan_Add" xml:space="preserve"><value>Add</value></data>
+  <data name="NeverBan_AddQuestion" xml:space="preserve"><value>No rule and nobody by hand can ban it any more, also when an attack comes from there. A ban it has is lifted.</value></data>
+  <data name="NeverBan_AddTitle" xml:space="preserve"><value>Never ban {0}?</value></data>
+  <data name="NeverBan_AddWide" xml:space="preserve"><value>This is a very large range. No rule can ban anybody in it any more, also when an attack comes from there. Add it only if you are sure.</value></data>
+  <data name="NeverBan_AlreadyThere" xml:space="preserve"><value>{0} is on the never-ban list already.</value></data>
+  <data name="NeverBan_Always" xml:space="preserve"><value>Always protected, without an entry: private networks, this server, its gateway and DNS servers, and administrators connected by Remote Desktop.</value></data>
+  <data name="NeverBan_Empty" xml:space="preserve"><value>The list is empty. Add your office, payment provider, kiosks and partners before you let rules ban. The busy callers help to find them.</value></data>
+  <data name="NeverBan_Intro" xml:space="preserve"><value>These are never banned, whatever they do: your office, payment provider, kiosks and partners.</value></data>
+  <data name="NeverBan_Invalid" xml:space="preserve"><value>Not a complete address, CIDR range or full DNS name.</value></data>
+  <data name="NeverBan_KindAddress" xml:space="preserve"><value>Address</value></data>
+  <data name="NeverBan_KindName" xml:space="preserve"><value>DNS name</value></data>
+  <data name="NeverBan_KindRange" xml:space="preserve"><value>Range</value></data>
+  <data name="NeverBan_NameHint" xml:space="preserve"><value>Whoever controls this name decides who is never banned. Use only names that you or a trusted partner manage.</value></data>
+  <data name="NeverBan_NameNow" xml:space="preserve"><value>Now {0}</value></data>
+  <data name="NeverBan_NameUnknown" xml:space="preserve"><value>No address known yet</value></data>
+  <data name="NeverBan_New" xml:space="preserve"><value>Address, range such as 203.0.113.0/24, or DNS name</value></data>
+  <data name="NeverBan_Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="NeverBan_RemoveInUse" xml:space="preserve"><value>Rules can ban it from then on, and that would happen soon. {0}</value></data>
+  <data name="NeverBan_RemoveQuestion" xml:space="preserve"><value>Rules can ban it from then on.</value></data>
+  <data name="NeverBan_RemoveTitle" xml:space="preserve"><value>Remove {0} from the never-ban list?</value></data>
+  <data name="NeverBan_Stopped" xml:space="preserve"><value>Was needed for {0}</value></data>
+  <data name="NeverBan_StoppedOne" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="NeverBan_Tab" xml:space="preserve"><value>The list</value></data>
+  <data name="Number_Decrease" xml:space="preserve"><value>Decrease</value></data>
+  <data name="Number_Increase" xml:space="preserve"><value>Increase</value></data>
+  <data name="Observed_Empty" xml:space="preserve"><value>No rule would have banned anybody in this period.</value></data>
+  <data name="Observed_Intro" xml:space="preserve"><value>Whom rules that only observe would have banned. Nobody here was blocked by them. Check this list before you let a rule ban.</value></data>
+  <data name="Overview_AsOf" xml:space="preserve"><value>What the service said at {0}</value></data>
+  <data name="Overview_BannedNow" xml:space="preserve"><value>Banned now</value></data>
+  <data name="Overview_BansToday" xml:space="preserve"><value>New bans today</value></data>
+  <data name="Overview_EventLogs" xml:space="preserve"><value>Event logs</value></data>
+  <data name="Overview_EventLogsHint" xml:space="preserve"><value>Failed sign-ins since the service started. Those without a sender's address count for nobody.</value></data>
+  <data name="Overview_LatestBans" xml:space="preserve"><value>Latest bans</value></data>
+  <data name="Overview_NoBans" xml:space="preserve"><value>Nobody was banned in the last 7 days.</value></data>
+  <data name="Overview_NoRuleBans" xml:space="preserve"><value>No rule bans yet: all of them only observe. Look at what they found, then switch on the ones you trust on the page Rules.</value></data>
+  <data name="Overview_ObservedHint" xml:space="preserve"><value>Nobody was blocked</value></data>
+  <data name="Overview_ObservedToday" xml:space="preserve"><value>Observed today</value></data>
+  <data name="Overview_OpenNeverBan" xml:space="preserve"><value>Open the list</value></data>
+  <data name="Overview_OpenRules" xml:space="preserve"><value>Open rules</value></data>
+  <data name="Overview_OpenSettings" xml:space="preserve"><value>Open settings</value></data>
+  <data name="Overview_Pause" xml:space="preserve"><value>Pause new bans</value></data>
+  <data name="Overview_PausedSince" xml:space="preserve"><value>New bans are paused since {0}, {1}.</value></data>
+  <data name="Overview_PauseHint" xml:space="preserve"><value>Bans that run already stay until they are over.</value></data>
+  <data name="Overview_Release" xml:space="preserve"><value>Release the brake</value></data>
+  <data name="Overview_ReleaseQuestion" xml:space="preserve"><value>The brake stops new bans when there are many in a short time, because a rule may be wrong. Release it only after you looked through the latest bans. If a rule is wrong, switch it to observe first.</value></data>
+  <data name="Overview_ReleaseTitle" xml:space="preserve"><value>Release the emergency brake?</value></data>
+  <data name="Overview_Requests" xml:space="preserve"><value>Requests read</value></data>
+  <data name="Overview_Resume" xml:space="preserve"><value>Resume</value></data>
+  <data name="Overview_RulesBan" xml:space="preserve"><value>Rules that ban: {0}. {1} others only observe.</value></data>
+  <data name="Overview_RunningSince" xml:space="preserve"><value>Version {0}, running since {1}</value></data>
+  <data name="Overview_ShowAll" xml:space="preserve"><value>Show all bans</value></data>
+  <data name="Overview_SinceStart" xml:space="preserve"><value>Since the service started</value></data>
+  <data name="Overview_Sites" xml:space="preserve"><value>Web sites</value></data>
+  <data name="Overview_Skipped" xml:space="preserve"><value>Stopped by a safeguard</value></data>
+  <data name="Overview_SkippedHint" xml:space="preserve"><value>These reached a limit in the last 24 hours and were not banned.</value></data>
+  <data name="Overview_TodayUtc" xml:space="preserve"><value>Since midnight UTC</value></data>
+  <data name="Overview_Waiting_Many" xml:space="preserve"><value>{0} are waiting for a safeguard check</value></data>
+  <data name="Overview_Waiting_One" xml:space="preserve"><value>{0} is waiting for a safeguard check</value></data>
+  <data name="Page_Bans" xml:space="preserve"><value>Bans</value></data>
+  <data name="Page_NeverBan" xml:space="preserve"><value>Never-ban list</value></data>
+  <data name="Page_Observed" xml:space="preserve"><value>Observed</value></data>
+  <data name="Page_Overview" xml:space="preserve"><value>Overview</value></data>
+  <data name="Page_Rules" xml:space="preserve"><value>Rules</value></data>
+  <data name="Page_Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Page_Tester" xml:space="preserve"><value>Tester</value></data>
+  <data name="Period_All" xml:space="preserve"><value>Everything</value></data>
+  <data name="Period_Day" xml:space="preserve"><value>Last 24 hours</value></data>
+  <data name="Period_Month" xml:space="preserve"><value>Last 30 days</value></data>
+  <data name="Period_Now" xml:space="preserve"><value>Running now</value></data>
+  <data name="Period_ObservedNow" xml:space="preserve"><value>Would be banned now</value></data>
+  <data name="Period_Week" xml:space="preserve"><value>Last 7 days</value></data>
+  <data name="Rule_ByHand" xml:space="preserve"><value>By hand</value></data>
+  <data name="Rules_Customize" xml:space="preserve"><value>Customize</value></data>
+  <data name="Rules_Edit" xml:space="preserve"><value>Edit</value></data>
+  <data name="Rules_EventLimit" xml:space="preserve"><value>Limit: {0} failed sign-ins in {1}</value></data>
+  <data name="Rules_EventLimitNames" xml:space="preserve"><value>Limit: {0} different user names in {1}</value></data>
+  <data name="Rules_EventLimitOne" xml:space="preserve"><value>Limit: one failed sign-in</value></data>
+  <data name="Rules_EventLimitRatio" xml:space="preserve"><value>Limit: {0} failed sign-ins in {1}, and at least {2} of all failed sign-ins of the address</value></data>
+  <data name="Rules_Intro" xml:space="preserve"><value>A rule either bans, or only observes: it records whom it would ban and blocks nobody. Let rules ban one group at a time.</value></data>
+  <data name="Rules_Limit" xml:space="preserve"><value>Limit: {0} requests in {1}</value></data>
+  <data name="Rules_LimitAndBan" xml:space="preserve"><value>{0}. First ban: {1}, then longer each time.</value></data>
+  <data name="Rules_LimitDistinct" xml:space="preserve"><value>Limit: {0} different values of {1} in {2}</value></data>
+  <data name="Rules_LimitOne" xml:space="preserve"><value>Limit: one request</value></data>
+  <data name="Rules_LimitRatio" xml:space="preserve"><value>Limit: {0} requests in {1}, and at least {2} of all requests of the address</value></data>
+  <data name="Rules_LogError" xml:space="preserve"><value>Its event log can't be read</value></data>
+  <data name="Rules_LogMissing" xml:space="preserve"><value>Nothing to read on this server</value></data>
+  <data name="Rules_LogOff" xml:space="preserve"><value>Its event log is switched off</value></data>
+  <data name="Rules_Off" xml:space="preserve"><value>Switched off in {0}</value></data>
+  <data name="Rules_Own" xml:space="preserve"><value>Your own, in {0}</value></data>
+  <data name="Rules_Reads" xml:space="preserve"><value>Event log: {0}</value></data>
+  <data name="Rules_Replaced" xml:space="preserve"><value>Changed by you, in {0}</value></data>
+  <data name="Rules_ShowImpact" xml:space="preserve"><value>What it found</value></data>
+  <data name="Rules_StateBans" xml:space="preserve"><value>Bans</value></data>
+  <data name="Rules_StateObserves" xml:space="preserve"><value>Observes</value></data>
+  <data name="Rules_StateOff" xml:space="preserve"><value>Off</value></data>
+  <data name="Rules_Summary" xml:space="preserve"><value>Rules that ban: {0}. Rules that only observe: {1}.</value></data>
+  <data name="Rules_SwitchHint" xml:space="preserve"><value>Let this rule ban, or only observe</value></data>
+  <data name="Rules_Tab" xml:space="preserve"><value>Rules</value></data>
+  <data name="Settings_About" xml:space="preserve"><value>LogBouncer {0}. {1}</value></data>
+  <data name="Settings_App" xml:space="preserve"><value>This app</value></data>
+  <data name="Settings_Brake" xml:space="preserve"><value>Emergency brake</value></data>
+  <data name="Settings_BrakeBans" xml:space="preserve"><value>New bans that trip it</value></data>
+  <data name="Settings_BrakeBansHint" xml:space="preserve"><value>After this many, only exploit and injection rules ban.</value></data>
+  <data name="Settings_BrakeExploit" xml:space="preserve"><value>New bans that stop everything</value></data>
+  <data name="Settings_BrakeExploitHint" xml:space="preserve"><value>After this many, exploit and injection rules stop too.</value></data>
+  <data name="Settings_BrakeIntro" xml:space="preserve"><value>Many bans in a short time more likely mean a wrong rule than an attack. The brake then stops new bans until you resume.</value></data>
+  <data name="Settings_BrakeMinutes" xml:space="preserve"><value>Counted over this many minutes</value></data>
+  <data name="Settings_BrakeMinutesHint" xml:space="preserve"><value>Bans by hand don't count.</value></data>
+  <data name="Settings_BrakeOrder" xml:space="preserve"><value>The second number must be at least as high as the first.</value></data>
+  <data name="Settings_CantSave" xml:space="preserve"><value>Correct settings.json by hand first. Until then the last good settings are active, and nothing can be saved here.</value></data>
+  <data name="Settings_CloseAnyway" xml:space="preserve"><value>Close without saving</value></data>
+  <data name="Settings_CloseQuestion" xml:space="preserve"><value>Your changes in Settings are not saved yet.</value></data>
+  <data name="Settings_CloseTitle" xml:space="preserve"><value>Close without saving?</value></data>
+  <data name="Settings_Evidence" xml:space="preserve"><value>Days to keep evidence</value></data>
+  <data name="Settings_EvidenceHint" xml:space="preserve"><value>Requests that led to a ban are deleted after this time.</value></data>
+  <data name="Settings_File" xml:space="preserve"><value>The service's settings are in</value></data>
+  <data name="Settings_FromIis" xml:space="preserve"><value>From the IIS configuration</value></data>
+  <data name="Settings_License" xml:space="preserve"><value>License</value></data>
+  <data name="Settings_LicenseShort" xml:space="preserve"><value>Free for personal, non-commercial use, and for organizations on one server. An organization needs a license from the copyright holder for every further server.</value></data>
+  <data name="Settings_LicenseText" xml:space="preserve"><value>Read the license</value></data>
+  <data name="Settings_LogFolders" xml:space="preserve"><value>Log folders</value></data>
+  <data name="Settings_Roo" xml:space="preserve"><value>Hello from Australia</value></data>
+  <data name="Settings_Notices" xml:space="preserve"><value>Parts by others</value></data>
+  <data name="Settings_OtherFirewall" xml:space="preserve"><value>Another firewall applies the rules of Windows Firewall</value></data>
+  <data name="Settings_OtherFirewallHint" xml:space="preserve"><value>Turns off the warning about Windows Firewall being off, for example when another security product filters instead. Test it first with Test-OpenConnection.ps1 and a new connection.</value></data>
+  <data name="Settings_Revert" xml:space="preserve"><value>Undo changes</value></data>
+  <data name="Settings_Save" xml:space="preserve"><value>Save</value></data>
+  <data name="Settings_Service" xml:space="preserve"><value>Service</value></data>
+  <data name="Settings_Theme" xml:space="preserve"><value>Appearance</value></data>
+  <data name="Settings_Unsaved" xml:space="preserve"><value>Not saved yet</value></data>
+  <data name="Source_rdp" xml:space="preserve"><value>Remote Desktop</value></data>
+  <data name="Source_smb" xml:space="preserve"><value>File sharing (SMB)</value></data>
+  <data name="Source_sql" xml:space="preserve"><value>SQL Server</value></data>
+  <data name="Source_ssh" xml:space="preserve"><value>OpenSSH</value></data>
+  <data name="Source_windows-logon" xml:space="preserve"><value>Windows logons</value></data>
+  <data name="State_Attention" xml:space="preserve"><value>Needs attention</value></data>
+  <data name="State_Busy" xml:space="preserve"><value>Service is busy</value></data>
+  <data name="State_Connecting" xml:space="preserve"><value>Asking the service...</value></data>
+  <data name="State_NoRights" xml:space="preserve"><value>No permission</value></data>
+  <data name="State_NotRunning" xml:space="preserve"><value>Service isn't running</value></data>
+  <data name="State_OtherVersion" xml:space="preserve"><value>Different version</value></data>
+  <data name="State_Unreachable" xml:space="preserve"><value>Service can't be reached</value></data>
+  <data name="State_Well" xml:space="preserve"><value>All is well</value></data>
+  <data name="Test_Affected" xml:space="preserve"><value>Affected addresses</value></data>
+  <data name="Test_All" xml:space="preserve"><value>All rules</value></data>
+  <data name="Test_ChooseHint" xml:space="preserve"><value>Choose rules, or a whole group. They are tested together, as if all of them could ban.</value></data>
+  <data name="Test_ChooseOne" xml:space="preserve"><value>Choose at least one rule first.</value></data>
+  <data name="Test_Chosen" xml:space="preserve"><value>Several rules</value></data>
+  <data name="Test_ChosenHeader" xml:space="preserve"><value>Rules chosen: {0}</value></data>
+  <data name="Test_ChosenCount" xml:space="preserve"><value>{0} rules</value></data>
+  <data name="Test_CutOff" xml:space="preserve"><value>The list shows {0} of {1} addresses.</value></data>
+  <data name="Test_Draft" xml:space="preserve"><value>{0}, with your unsaved changes</value></data>
+  <data name="Test_EventsEmpty" xml:space="preserve"><value>Empty, so either nobody failed or nothing is recorded: {0}</value></data>
+  <data name="Test_EventsError" xml:space="preserve"><value>{0} couldn't be read: {1}</value></data>
+  <data name="Test_EventsMissing" xml:space="preserve"><value>Not on this server, so not read: {0}</value></data>
+  <data name="Test_EventsNoAddress" xml:space="preserve"><value>Without a sender's address, so they count for nobody. {0}</value></data>
+  <data name="Test_EventsOff" xml:space="preserve"><value>Switched off, so not read: {0}</value></data>
+  <data name="Test_EventsPartly" xml:space="preserve"><value>{0} couldn't be read to the end, so its numbers are too low: {1}</value></data>
+  <data name="Test_EventsReach" xml:space="preserve"><value>These event logs go back only so far: {0}</value></data>
+  <data name="Test_EventsShort" xml:space="preserve"><value>These logs go back only so far, and nothing is known about the time before: {0}</value></data>
+  <data name="Test_EventsSince" xml:space="preserve"><value>{0} since {1}</value></data>
+  <data name="Test_Failing" xml:space="preserve"><value>Fails all day</value></data>
+  <data name="Test_FailingFound_Many" xml:space="preserve"><value>{0} of them fail all day. Offices and programs with an old password do that, and so do patient attackers. Find out who they are before the rule bans.</value></data>
+  <data name="Test_FailingFound_One" xml:space="preserve"><value>One of them fails all day. An office or a program with an old password does that, and so does a patient attacker. Find out who it is before the rule bans.</value></data>
+  <data name="Test_File" xml:space="preserve"><value>{0}</value></data>
+  <data name="Test_Found" xml:space="preserve"><value>What each rule found</value></data>
+  <data name="Test_EventRules" xml:space="preserve"><value>{0} reads the event logs of this server, but a folder with IIS logs is chosen. Click "Use this server's logs" first.</value></data>
+  <data name="Test_Gone" xml:space="preserve"><value>There is no rule to test: {0}</value></data>
+  <data name="Test_HasErrors" xml:space="preserve"><value>Correct the file in the editor first. {0}</value></data>
+  <data name="Test_Intro" xml:space="preserve"><value>Runs rules over logs that exist already and shows whom they would have banned. The logs are only read and nobody is blocked.</value></data>
+  <data name="Test_Nobody" xml:space="preserve"><value>Nobody would have been banned by what was read. That doesn't show that a rule is harmless, only that it found nothing here.</value></data>
+  <data name="Test_NoEvents" xml:space="preserve"><value>No event log could be read, so nothing is known about failed sign-ins.</value></data>
+  <data name="Test_NoRequests" xml:space="preserve"><value>No web requests were found.</value></data>
+  <data name="Test_NotRead" xml:space="preserve"><value>Not read</value></data>
+  <data name="Test_NotYet" xml:space="preserve"><value>Not tested yet.</value></data>
+  <data name="Test_Progress" xml:space="preserve"><value>{0} failed sign-ins read, {1} of {2} event logs done</value></data>
+  <data name="Test_Protected" xml:space="preserve"><value>Never banned: {0}</value></data>
+  <data name="Test_ReadEvents" xml:space="preserve"><value>Failed sign-ins read. {0}.</value></data>
+  <data name="Test_ReadRequests" xml:space="preserve"><value>Requests read: {0}, from {1} addresses, since {2}.</value></data>
+  <data name="Test_Result" xml:space="preserve"><value>Addresses that would have been banned: {0}.</value></data>
+  <data name="Test_Rule" xml:space="preserve"><value>Rule {0}</value></data>
+  <data name="Test_RulesBroken" xml:space="preserve"><value>The rule files have errors, so nothing was read. Correct them under Rules first.</value></data>
+  <data name="Test_SharedUnknown" xml:space="preserve"><value>Whether many visitors share an address isn't known. That needs IIS logs that hold the browser, cs(User-Agent), and at least one rule that reads them.</value></data>
+  <data name="Test_Start" xml:space="preserve"><value>Start the test</value></data>
+  <data name="Test_Steady" xml:space="preserve"><value>Calls all day</value></data>
+  <data name="Test_SteadyFound_Many" xml:space="preserve"><value>{0} of them call all day, as kiosks, partners and payment services do. Find out who they are before the rule bans.</value></data>
+  <data name="Test_SteadyFound_One" xml:space="preserve"><value>One of them calls all day, as kiosks, partners and payment services do. Find out who it is before the rule bans.</value></data>
+  <data name="Test_Subject" xml:space="preserve"><value>What to test</value></data>
+  <data name="Test_Tested" xml:space="preserve"><value>{0}, {1}, tested {2}</value></data>
+  <data name="Test_ThisServer" xml:space="preserve"><value>Logs of this server: IIS and event logs</value></data>
+  <data name="Theme_Dark" xml:space="preserve"><value>Dark</value></data>
+  <data name="Theme_Light" xml:space="preserve"><value>Light</value></data>
+  <data name="Theme_System" xml:space="preserve"><value>Same as Windows</value></data>
+</root>

@@ -1,0 +1,121 @@
+LogBouncer License, version 1
+
+Copyright (c) 2026 Tejo
+
+
+In short (the numbered sections below are what counts):
+
+- Personal, non-commercial use is free, on as many servers as you like.
+- An organization may use it free of charge on one server, also commercially.
+- An organization that uses it on more than one server needs a license from
+  the copyright holder for the others.
+- You may read and change the source, pass it on free of charge under this
+  license, and contribute to the original project. You may not sell it.
+- There is no warranty.
+
+
+1. Words
+
+"The software" is LogBouncer: the programs, the scripts, the rules, the
+documentation and the source code, all of it or parts of it, changed or not.
+
+"The copyright holder" is the person named above.
+
+"Personal use" is non-commercial use by a natural person for private purposes,
+not for a business, a profession or an organization.
+
+"An organization" is everybody else: a company, a public body, an association
+or other legal entity, and also a person who uses the software for a business
+or a profession. Entities that control each other, or are controlled by the
+same owner, are one organization together.
+
+"A server" is one installation of Windows, physical or virtual, on which the
+service of the software is installed. Test servers count too. Moving the
+software to another installation of Windows doesn't make a second server, if it
+is removed from the first one within 30 days. Computers that only run the
+command line program or hold the source code don't count.
+
+
+2. Personal use
+
+You may install and use the software for personal use, free of charge, on any
+number of servers.
+
+
+3. Use by organizations
+
+An organization may install and use the software free of charge on one server,
+for any purpose, commercial purposes included.
+
+For each further server the organization needs a written license from the
+copyright holder before the software is installed there.
+
+If you install or run the software for somebody else, the server counts for
+the organization whose server it is.
+
+
+4. Source code and copies
+
+You may read, copy and change the software for the use that sections 2 and 3
+allow. You may pass on copies, changed or not, if
+
+a) you ask no money for them,
+b) this license and the notices about third parties stay with them,
+c) they name the original project and its creator, and
+d) changed copies say clearly that they were changed, and by whom.
+
+Whoever receives a copy gets the rights in this license, and no others.
+
+You may not sell or rent out the software, or make it part of a product or
+service that you offer for money, without a written license from the copyright
+holder. Being paid for installing or looking after the software on a
+customer's server is allowed.
+
+
+5. Contributions
+
+Changes are welcome in the original project.
+
+If you offer a change to the project, you confirm that you may do so, and you
+allow the copyright holder to use, change and pass on your change without
+limits, under this license and under any other, also for money and in a
+commercial version of the software. You keep your
+own rights in it.
+
+
+6. Parts by others
+
+Parts of the software come from others and have licenses of their own. They
+are listed in THIRD-PARTY-NOTICES.txt. This license doesn't limit your rights
+under those.
+
+
+7. Everything else
+
+All rights that aren't given here stay with the copyright holder. This license
+gives no right to use names or marks, except to say truthfully where the
+software comes from. Rights that the law gives you, and that a license can't
+take away, stay as they are.
+
+
+8. When the license ends
+
+Your rights under this license end when you break it. They come back if you
+put it right within 30 days after you first learn of it.
+
+
+9. No warranty
+
+The software changes the firewall. It can block people you want to let in, and
+it can miss attacks. It doesn't replace updates, backups or other protection.
+
+As far as the law allows, the software is provided as it is, without any
+warranty, and the copyright holder isn't liable for any damage that comes from
+using it or from not being able to use it. Liability that the law doesn't
+allow to be excluded isn't excluded.
+
+
+10. More servers
+
+To get a license for more servers, or for anything else that isn't allowed
+here, ask the copyright holder through the project's page on GitHub.

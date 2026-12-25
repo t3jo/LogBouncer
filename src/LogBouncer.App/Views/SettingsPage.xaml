@@ -1,0 +1,98 @@
+<UserControl x:Class="LogBouncer.App.Views.SettingsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="d"
+             xmlns:ctl="clr-namespace:LogBouncer.App.Controls"
+             xmlns:l="clr-namespace:LogBouncer.App.Services"
+             xmlns:vm="clr-namespace:LogBouncer.App.ViewModels"
+             d:DataContext="{d:DesignInstance Type=vm:SettingsViewModel}">
+    <DockPanel>
+        <TextBlock DockPanel.Dock="Top" Text="{Binding Title}" Style="{StaticResource PageTitle}" Margin="0,0,0,12" />
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+            <StackPanel Margin="0,0,8,0" MaxWidth="760" HorizontalAlignment="Left">
+                <ItemsControl ItemsSource="{Binding Problems}" Focusable="False">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource Callout}" Tag="Warning" Margin="0,0,0,8">
+                                <DockPanel>
+                                    <ctl:VectorIcon DockPanel.Dock="Left" Style="{StaticResource CalloutIcon}" Tag="Warning" />
+                                    <TextBlock Text="{Binding}" TextWrapping="Wrap" />
+                                </DockPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <TextBlock Text="{l:Text Settings_CantSave}" TextWrapping="Wrap" Margin="0,0,0,8" Visibility="{Binding Problems.Count, Converter={StaticResource Visible}}" />
+                <Border Style="{StaticResource Card}" Margin="0,0,0,12" IsEnabled="{Binding CanEdit}" Visibility="{Binding HasData, Converter={StaticResource Visible}}">
+                    <StackPanel>
+                        <TextBlock Text="{l:Text Settings_Brake}" Style="{StaticResource SectionTitle}" />
+                        <TextBlock Text="{l:Text Settings_BrakeIntro}" Style="{StaticResource Secondary}" Margin="0,2,0,12" />
+                        <TextBlock Text="{l:Text Settings_BrakeBans}" Margin="0,0,0,2" />
+                        <TextBlock Text="{l:Text Settings_BrakeBansHint}" Style="{StaticResource Caption}" Margin="0,0,0,6" />
+                        <ctl:IntegerUpDown Value="{Binding BrakeBans}" Minimum="1" Maximum="100000" Width="190" HorizontalAlignment="Left" Margin="0,0,0,14" AutomationProperties.Name="{l:Text Settings_BrakeBans}" />
+                        <TextBlock Text="{l:Text Settings_BrakeExploit}" Margin="0,0,0,2" />
+                        <TextBlock Text="{l:Text Settings_BrakeExploitHint}" Style="{StaticResource Caption}" Margin="0,0,0,6" />
+                        <ctl:IntegerUpDown Value="{Binding BrakeExploitBans}" Minimum="1" Maximum="100000" Width="190" HorizontalAlignment="Left" Margin="0,0,0,14" AutomationProperties.Name="{l:Text Settings_BrakeExploit}" />
+                        <TextBlock Text="{l:Text Settings_BrakeMinutes}" Margin="0,0,0,2" />
+                        <TextBlock Text="{l:Text Settings_BrakeMinutesHint}" Style="{StaticResource Caption}" Margin="0,0,0,6" />
+                        <ctl:IntegerUpDown Value="{Binding BrakeMinutes}" Minimum="1" Maximum="1440" Width="190" HorizontalAlignment="Left" Margin="0" AutomationProperties.Name="{l:Text Settings_BrakeMinutes}" />
+                        <TextBlock Text="{Binding BrakeHint}" TextWrapping="Wrap" Foreground="{DynamicResource SystemFillColorCriticalBrush}" Margin="0,8,0,0" Visibility="{Binding BrakeHint, Converter={StaticResource Visible}}" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="0,0,0,12" IsEnabled="{Binding CanEdit}" Visibility="{Binding HasData, Converter={StaticResource Visible}}">
+                    <StackPanel>
+                        <TextBlock Text="{l:Text Settings_Service}" Style="{StaticResource SectionTitle}" Margin="0,0,0,12" />
+                        <TextBlock Text="{l:Text Settings_Evidence}" Margin="0,0,0,2" />
+                        <TextBlock Text="{l:Text Settings_EvidenceHint}" Style="{StaticResource Caption}" Margin="0,0,0,6" />
+                        <ctl:IntegerUpDown Value="{Binding EvidenceDays}" Minimum="1" Maximum="3650" Width="190" HorizontalAlignment="Left" Margin="0,0,0,14" AutomationProperties.Name="{l:Text Settings_Evidence}" />
+                        <CheckBox IsChecked="{Binding OtherFirewall}" Content="{l:Text Settings_OtherFirewall}" />
+                        <TextBlock Text="{l:Text Settings_OtherFirewallHint}" Style="{StaticResource Caption}" Margin="0,2,0,14" />
+                        <TextBlock Text="{l:Text Settings_LogFolders}" />
+                        <TextBox Text="{Binding LogFolders, Mode=OneWay}" Style="{StaticResource SelectableText}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" AutomationProperties.Name="{l:Text Settings_LogFolders}" />
+                    </StackPanel>
+                </Border>
+                <WrapPanel Margin="0,0,0,16" Visibility="{Binding HasData, Converter={StaticResource Visible}}">
+                    <Button Command="{Binding SaveCommand}" AutomationProperties.Name="{l:Text Settings_Save}" Style="{StaticResource AccentButtonStyle}" Margin="0,0,8,0">
+                        <StackPanel Style="{StaticResource ButtonContent}">
+                            <ctl:VectorIcon Data="{StaticResource Icon16.Save}" Style="{StaticResource ToolbarIcon}" />
+                            <TextBlock Text="{l:Text Settings_Save}" />
+                        </StackPanel>
+                    </Button>
+                    <Button Command="{Binding RevertCommand}" AutomationProperties.Name="{l:Text Settings_Revert}" Margin="0,0,12,0">
+                        <StackPanel Style="{StaticResource ButtonContent}">
+                            <ctl:VectorIcon Data="{StaticResource Icon16.Undo}" Style="{StaticResource ToolbarIcon}" />
+                            <TextBlock Text="{l:Text Settings_Revert}" />
+                        </StackPanel>
+                    </Button>
+                    <TextBlock Text="{l:Text Settings_Unsaved}" VerticalAlignment="Center" Visibility="{Binding IsChanged, Converter={StaticResource Visible}}" />
+                </WrapPanel>
+                <Border Style="{StaticResource Card}">
+                    <Grid>
+                        <Image x:Name="AppIcon" Width="72" Height="72" RenderOptions.BitmapScalingMode="HighQuality" HorizontalAlignment="Right" VerticalAlignment="Top" ToolTip="{l:Text Settings_Roo}" AutomationProperties.Name="LogBouncer" />
+                        <StackPanel>
+                            <TextBlock Text="{l:Text Settings_App}" Style="{StaticResource SectionTitle}" Margin="0,0,0,12" />
+                            <TextBlock Text="{l:Text Settings_Theme}" Margin="0,0,0,6" />
+                            <ComboBox ItemsSource="{Binding Themes}" SelectedItem="{Binding Theme}" MinWidth="190" HorizontalAlignment="Left" AutomationProperties.Name="{l:Text Settings_Theme}" />
+                            <TextBlock Text="{l:Text Settings_File}" Margin="0,14,0,2" Visibility="{Binding HasData, Converter={StaticResource Visible}}" />
+                            <TextBox Text="{Binding FilePath, Mode=OneWay}" Visibility="{Binding HasData, Converter={StaticResource Visible}}" Style="{StaticResource SelectableText}" Foreground="{DynamicResource TextFillColorSecondaryBrush}" AutomationProperties.Name="{l:Text Settings_File}" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="0,12,0,0">
+                    <StackPanel>
+                        <TextBlock Text="{l:Text Settings_License}" Style="{StaticResource SectionTitle}" />
+                        <TextBlock Text="{Binding About}" Style="{StaticResource Secondary}" Margin="0,2,0,12" />
+                        <TextBlock Text="{l:Text Settings_LicenseShort}" TextWrapping="Wrap" Margin="0,0,0,12" />
+                        <Expander Header="{l:Text Settings_LicenseText}" Margin="0,0,0,8">
+                            <TextBox Text="{Binding LicenseText, Mode=OneWay}" Style="{StaticResource CodeBox}" Height="320" AutomationProperties.Name="{l:Text Settings_LicenseText}" />
+                        </Expander>
+                        <Expander Header="{l:Text Settings_Notices}">
+                            <TextBox Text="{Binding NoticesText, Mode=OneWay}" Style="{StaticResource CodeBox}" Height="320" AutomationProperties.Name="{l:Text Settings_Notices}" />
+                        </Expander>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>

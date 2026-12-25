@@ -1,0 +1,81 @@
+{
+  // Password guessing that never reaches IIS, from the Windows Event Log. Each rule reads one log, so an attempt that Windows
+  // writes to two logs isn't counted twice. The limits are first guesses: watch what they find on your server before they ban.
+  "version": 1,
+  "rules": [
+    {
+      "id": "rdp-guess",
+      "group": "login",
+      "description": "Many failed Remote Desktop sign-ins",
+      "source": "rdp",
+      "match": { "field": "event", "equals": 140 },
+      "trigger": { "count": 20, "window": "10m" }
+    },
+    {
+      "id": "logon-guess",
+      "group": "login",
+      "description": "Many failed Windows logons over the network or by Remote Desktop",
+      "source": "windows-logon",
+      "match": { "all": [
+        // With Network Level Authentication, Remote Desktop is type 3 as well.
+        { "field": "logonType", "in": [ 3, 10 ] },
+        // After a lockout, guessing goes on with "locked".
+        { "field": "reason", "in": [ "unknown-user", "wrong-password", "bad-credentials", "locked" ] }
+      ] },
+      // Higher than for people alone: a program with an old password tries again by itself.
+      "trigger": { "count": 30, "window": "10m" }
+    },
+    {
+      "id": "logon-names",
+      "group": "login",
+      "description": "Failed Windows logons with 10 different unknown user names",
+      "source": "windows-logon",
+      "match": { "all": [
+        { "field": "logonType", "in": [ 3, 10 ] },
+        { "field": "reason", "in": [ "unknown-user", "bad-credentials" ] }
+      ] },
+      "trigger": { "count": 10, "window": "1h", "distinct": "account" }
+    },
+    {
+      "id": "smb-guess",
+      "group": "login",
+      "description": "Many failed sign-ins to file sharing (SMB)",
+      "source": "smb",
+      // Other reasons are often settings that don't fit together, not guessing.
+      "match": { "field": "reason", "in": [ "unknown-user", "wrong-password", "bad-credentials", "locked" ] },
+      "trigger": { "count": 30, "window": "10m" }
+    },
+    {
+      "id": "sql-guess",
+      "group": "login",
+      "description": "Many failed SQL Server logins",
+      "source": "sql",
+      "match": { "field": "event", "equals": 18456 },
+      "trigger": { "count": 30, "window": "10m" }
+    },
+    {
+      "id": "sql-names",
+      "group": "login",
+      "description": "Failed SQL Server logins with 10 different names",
+      "source": "sql",
+      "match": { "field": "event", "equals": 18456 },
+      "trigger": { "count": 10, "window": "1h", "distinct": "account" }
+    },
+    {
+      "id": "ssh-guess",
+      "group": "login",
+      "description": "Many failed SSH sign-ins",
+      "source": "ssh",
+      "match": { "field": "event", "equals": 4 },
+      "trigger": { "count": 20, "window": "10m" }
+    },
+    {
+      "id": "ssh-names",
+      "group": "login",
+      "description": "Failed SSH sign-ins with 10 different unknown user names",
+      "source": "ssh",
+      "match": { "field": "reason", "equals": "unknown-user" },
+      "trigger": { "count": 10, "window": "1h", "distinct": "account" }
+    }
+  ]
+}
