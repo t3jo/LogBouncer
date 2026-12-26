@@ -182,6 +182,10 @@ public sealed class WindowsTests : IDisposable
     [Fact]
     public async Task Requests_are_answered_also_after_a_client_sent_rubbish()
     {
+        // A client that waits to connect keeps a thread of the pool. Here the server shares the pool with 8 of them,
+        // and on a machine with few cores they would leave it none. The real service is a process of its own.
+        ThreadPool.GetMinThreads(out var workers, out var ports);
+        Assert.True(ThreadPool.SetMinThreads(Math.Max(workers, 32), ports));
         var name = PipeName();
         using var stop = new CancellationTokenSource();
         var run = Server(name).RunAsync(stop.Token);
