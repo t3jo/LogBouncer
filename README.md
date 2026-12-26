@@ -10,6 +10,15 @@ It can't replace patching. A log entry exists only after the request ran, so an 
 
 **It is a beta,** tried on Windows Server 2022. Before rules ban on a server with real visitors, read [Going live](docs/GOING-LIVE.md). What changed: [CHANGELOG.md](CHANGELOG.md). Security problems: [SECURITY.md](SECURITY.md).
 
+## What it looks like
+![The Overview page: all is well, how many addresses are banned, and the latest bans with the rule and the request that led to each](docs/images/overview.png)
+
+| Rules: each one bans or only observes | Tester: whom rules would have banned |
+|---|---|
+| [![The Rules page: a list of rules, each with a switch between "Observes" and "Bans"](docs/images/rules.png)](docs/images/rules.png) | [![The Tester page: the result of all rules over the last 24 hours, with warnings about shared addresses and steady callers](docs/images/tester.png)](docs/images/tester.png) |
+
+All addresses and requests in these pictures are made up.
+
 ## Install the service
 For Windows Server 2019 to 2025. Get `LogBouncer-<version>.zip` from the project's releases on GitHub, or build it (see below). The programs aren't signed yet: compare the zip's SHA-256 with the one on the release page, `(Get-FileHash .\LogBouncer-<version>.zip).Hash`. Copy it to the server, extract it, and in PowerShell with "Run as administrator":
 ```
