@@ -271,6 +271,24 @@ public sealed class PageTests
         Assert.Equal("", Show(0, since, Entry("203.0.113.7", false, false)).SharedText);
     });
 
+    /// <summary>Without the note, an address without a mark looks like that of one visitor.</summary>
+    [Fact]
+    public Task What_a_rule_found_says_when_marks_can_be_missing() => Run(async h =>
+    {
+        await h.Monitor.RefreshAsync();
+        var since = DateTime.UtcNow.AddDays(-9);
+        string Show(double hoursAgo, params bool[] shared) => new ImpactDialogViewModel(h.Services, FakeService.Rule("a"), new RuleImpact("a", since, shared.Length, 0,
+            [.. shared.Select((s, i) => new ImpactEntry($"203.0.113.{i}", since, since, 1, "W3SVC1", "GET /a.php -> 404", false, s))], shared.Count(s => s), since, DateTime.UtcNow.AddHours(-hoursAgo)), true).SharedText;
+
+        var note = T.Get("Impact_SharedMissing", "|").Split('|')[1];
+        Assert.EndsWith(note, Show(1, false));
+        Assert.StartsWith(T.Get("Common_SharedFound_One"), Show(23, true, false));
+        Assert.EndsWith(note, Show(23, true, false));
+        Assert.Equal("", Show(25, false)); // a day is counted
+        Assert.Equal(T.Get("Common_SharedFound_One"), Show(1, true)); // none lacks it
+        Assert.Equal("", Show(1)); // no address
+    });
+
     [Fact]
     public Task A_rule_that_found_nobody_isnt_called_safe() => Run(async h =>
     {

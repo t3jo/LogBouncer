@@ -74,6 +74,36 @@ public sealed class DefaultRulesTests
     [InlineData("/img/product_7.png")]
     public void Missing_files_that_browsers_ask_for_are_not_scanning(string uri) => Assert.Empty(Matching(TestLog.Event(uri: uri, status: 404)));
 
+    /// <summary>IIS takes the marker out of the logged path, so a refused request looks like any other. Only its status tells.</summary>
+    [Theory]
+    [InlineData("/", "-")]
+    [InlineData("/ok.aspx", "a=1")]
+    [InlineData("/nothing.txt", "-")]
+    [InlineData("/ok.aspx/y", "-")]
+    public void A_refused_session_marker_is_found_by_its_status_and_by_one_rule_only(string uri, string query) =>
+        Assert.Equal(["session-marker"], Matching(TestLog.Event(uri: uri, query: query, status: 431)));
+
+    [Theory]
+    [InlineData(200)]
+    [InlineData(400)]
+    [InlineData(403)]
+    [InlineData(404)]
+    [InlineData(413)]
+    [InlineData(414)]
+    public void Other_answers_are_not_a_refused_session_marker(int status) =>
+        Assert.DoesNotContain("session-marker", Matching(TestLog.Event(uri: "/ok.aspx", status: status)));
+
+    /// <summary>A visitor chooses all of these, or the application does.</summary>
+    [Fact]
+    public void The_number_431_elsewhere_is_not_a_refused_session_marker()
+    {
+        Assert.Empty(Matching(TestLog.Event(uri: "/431", query: "status=431", agent: "431", referer: "431")));
+        Assert.DoesNotContain("session-marker", Matching(TestLog.Event(uri: "/ok.aspx", status: 404, substatus: 431, win32: 431)));
+    }
+
+    [Fact]
+    public void One_refused_session_marker_is_enough() => Assert.Equal(1, LimitReached(1, i => TestLog.Event(i, uri: "/ok.aspx", status: 431)));
+
     /// <summary>How often so many requests of one address reach the limit of any rule.</summary>
     private static int LimitReached(int requests, Func<int, IisLogEvent> request)
     {

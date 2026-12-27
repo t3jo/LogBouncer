@@ -7,6 +7,7 @@
   doesn't change IIS. It makes the event log "LogBouncer-Test" for made-up events and removes it, and tries one sign-in on
   this PC with a made-up user name and a wrong password. What other event logs hold is never written down. Build first, without administrator rights:
     dotnet build LogBouncer.slnx; scripts\Build-Package.ps1
+  It doesn't start when the code is newer than the package, because it would test an old version.
 #>
 #Requires -RunAsAdministrator
 $ErrorActionPreference = 'Stop'
@@ -53,6 +54,13 @@ function Invoke-Pipe([hashtable]$request) {
     finally { $pipe.Dispose() }
 }
 function Get-RuleFile([string]$name) { @((Invoke-Pipe @{ command = 'GetRules' }).rules.files) | Where-Object { $_.name -eq $name } }
+function Find-NewerCode {
+    # A file that changed after the package was built, or null. By time and not by commit, so that it also sees what isn't committed.
+    $built = (@('LogBouncer.Service.exe', 'logbouncer.exe') | ForEach-Object { (Get-Item (Join-Path $package $_)).LastWriteTimeUtc } | Sort-Object)[0]
+    $files = @(Get-ChildItem (Join-Path $root 'src'), (Join-Path $root 'rules') -Recurse -File | Where-Object { $_.FullName -notmatch '\\(bin|obj)\\' })
+    $files += Get-Item (Join-Path $root 'Directory.Build.props'), (Join-Path $root 'scripts\Remove-AllBans.ps1')
+    $files | Where-Object { $_.LastWriteTimeUtc -gt $built } | Sort-Object LastWriteTimeUtc -Descending | Select-Object -First 1
+}
 function Wait-Until([scriptblock]$condition, [int]$seconds = 40) {
     $end = (Get-Date).AddSeconds($seconds)
     while ((Get-Date) -lt $end) { if (& $condition) { return $true }; Start-Sleep -Milliseconds 500 }
@@ -70,6 +78,14 @@ function Add-Request([string]$ip, [string]$uri) {
     $file = Join-Path $logs "u_ex$($now.ToString('yyMMdd')).log"
     if (-not (Test-Path $file)) { [IO.File]::WriteAllText($file, "#Fields: date time s-ip cs-method cs-uri-stem cs-uri-query s-port cs-username c-ip cs(User-Agent) cs(Referer) sc-status sc-substatus sc-win32-status time-taken`r`n") }
     [IO.File]::AppendAllText($file, "$($now.ToString('yyyy-MM-dd HH:mm:ss')) 10.0.0.5 GET $uri - 443 - $ip test - 404 0 2 1`r`n")
+}
+
+# Written to the results as well, or those of an earlier run could be taken for these.
+$reason = if (-not (Test-Path "$package\LogBouncer.Service.exe") -or -not (Test-Path "$package\logbouncer.exe")) { 'there is no package' }
+    elseif ($newer = Find-NewerCode) { "the package is older than $($newer.FullName.Substring($root.Length + 1))" }
+if ($reason) {
+    Write-Result "NOT RUN: $reason. Build first, without administrator rights: dotnet build LogBouncer.slnx; scripts\Build-Package.ps1"
+    exit 1
 }
 
 try {

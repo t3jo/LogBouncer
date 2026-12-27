@@ -518,7 +518,7 @@ public sealed class ServiceChangeTests
         var events = (await Send(new ControlRequest { Command = ControlCommand.Status })).Status!.EventSources;
         Assert.Equal(("rdp", FakeEventLogs.RdpLog, Following.EventLogState.Ready, 1L, 0L), (events[0].Source, events[0].Log, events[0].State, events[0].Events, events[0].NoAddress));
         Assert.Equal(("ssh", Following.EventLogState.Missing, null), (events[4].Source, events[4].State, events[4].LastEventUtc));
-        Assert.Equal((OwnRule.Replace("\"enforce\"", "\"observe\""), 31), (rules.Files[0].Text, rules.Rules.Count));
+        Assert.Equal((OwnRule.Replace("\"enforce\"", "\"observe\""), 32), (rules.Files[0].Text, rules.Rules.Count));
         var inner = (await Send(new ControlRequest { Command = ControlCommand.SaveRuleFile, FileName = "bad.json", FileText = "{ }" })).Error!;
         Assert.Equal(("Error_RuleFileInvalid", "RuleFile_ProblemLine", "RuleFile_NoRules"), (inner.Code, inner.Inner!.Code, inner.Inner.Inner!.Code));
         Assert.Null((await Send(new ControlRequest { Command = ControlCommand.SetEnforced, Rule = "trap", Enforce = false })).Error);
@@ -527,6 +527,7 @@ public sealed class ServiceChangeTests
         h.Run(TimeSpan.FromHours(4));
         var impact = (await Send(new ControlRequest { Command = ControlCommand.RuleImpact, Rule = "scan-secrets" })).Impact!;
         Assert.Equal((1L, TestLog.Start, "203.0.113.90", true), (impact.SharedIps, impact.SharedSinceUtc!.Value.Date.AddHours(10), impact.Entries[0].Ip, impact.Entries[0].Shared));
+        Assert.NotNull(impact.SharedCountsSinceUtc);
         Assert.Null((await Send(new ControlRequest { Command = ControlCommand.DeleteRuleFile, FileName = "shop.json", Revision = (await Send(new ControlRequest { Command = ControlCommand.GetRules })).Rules!.Files[0].Revision })).Error);
         Assert.NotNull((await Send(new ControlRequest { Command = ControlCommand.SaveSettings })).Error);
     }

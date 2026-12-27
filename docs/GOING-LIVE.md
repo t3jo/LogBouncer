@@ -115,7 +115,7 @@ For failed sign-ins the web log says nothing. There, one address that fails all 
 
 ## 5. Let rules ban, one group at a time
 **For each group**
-1. Page Rules, "What it found" beside each rule. "The list is complete since" must be at least as long ago as the table says
+1. Page Rules, "What it found" beside each rule. "The list is complete since" must be at least as long ago as the table says. If the page says that marks can be missing, because the service started less than a day ago, wait or try the rule in the Tester as well
 2. Switch the rule on. The app shows the list once more and asks
 3. It bans for new requests only. What it found before bans nobody. From now on its new finds are on the page Bans, not in "What it found"
 4. Look at the page Bans after 1 hour, in the evening, and then daily
@@ -123,7 +123,7 @@ For failed sign-ins the web log says nothing. There, one address that fails all 
 
 | | Group | Rules | "What it found" must show | Observed at least | Wait before the next |
 |---|---|---|---|---|---|
-| 1 | Exploits | `nemesiis-strong`, `nemesiis-weak`, `iis-path-bypass`, `iis2bleed`, `toolshell` | Strangers only | 1 week | 2 days |
+| 1 | Exploits | `nemesiis-strong`, `nemesiis-weak`, `iis-path-bypass`, `iis2bleed`, `toolshell`, `session-marker` | Strangers only | 1 week | 2 days |
 | 2 | Sign-ins in the Event Log | `logon-guess`, `logon-names`, `rdp-guess`, `smb-guess`, `sql-guess`, `sql-names`, `ssh-guess`, `ssh-names` | No office, no program with an old password. Your own address is on the never-ban list | 3 days without another program that bans | 3 days, one of them a Monday |
 | 3 | Injection | `inject-sql`, `inject-traversal`, `inject-command`, `inject-script` | No search or form of your own sites, no editor who writes HTML | 1 week | 3 days |
 | 4 | Scanners | `scan-webshells`, `scan-tools`, `scan-secrets`, `scan-devices`, `scan-php`, `scan-404`, `scan-404-paths` | No page of yours that asks for missing files, no monitoring | 1 week | 3 days |
@@ -138,6 +138,7 @@ Group 2 comes early, because nothing else bans password guessing. If you keep an
 
 | Rule | Why |
 |---|---|
+| `session-marker` | It finds something only after the change in section 7. The status 431 can have other causes, such as an application that refuses large cookies, and an old link can hold a marker |
 | `scan-php` | Turn it off if one of your sites uses PHP. Old links can make normal visitors ask for a few of these pages |
 | `login-post` | IIS doesn't log whether a sign-in worked, so it counts tries. An office behind one address, or an app that tries again by itself, can send many |
 | `flood-burst`, `flood-sustained` | Partners, kiosks and monitoring can reach the limits. Put them on the never-ban list first |
@@ -180,9 +181,42 @@ You can't reach the server yourself? Console, `Remove-AllBans.ps1`, as practised
 1. Run `Install.ps1` from the older zip. Settings, bans and history stay
 2. It works as long as the database has the same format. All versions so far have format 1. A later format would be named in the release notes; an older version then refuses to start, so make a copy of `C:\ProgramData\LogBouncer` while the service is stopped, before that update
 
+## 7. Optional: let IIS refuse session markers
+ASP.NET can carry a session in the address, as in `/(S(...))/page.aspx`. Attacks such as NemesIIS (CVE-2026-142748) use such markers, and IIS usually leaves them out of its log. Request Filtering, a part of IIS, can refuse these requests before ASP.NET runs. The log then says 431, and the rule `session-marker` finds that.
+
+This doesn't replace the Windows and .NET updates. LogBouncer never changes IIS, so you do this by hand, one site at a time.
+
+**Not for sites that need such markers.** Look for `cookieless` in every `web.config` of the site. `UseUri` and `AutoDetect` need them, and so can `UseDeviceProfile`. Old links with a marker stop working as well.
+
+**The limit refuses visitors at once, also while the rule only observes.** Setting it restarts the site's application, and sessions kept in memory are lost, so choose a quiet time.
+
+**Do**
+```powershell
+$appcmd  = "$env:windir\System32\inetsrv\appcmd.exe"
+$site    = 'Default Web Site'      # the name of your site
+$section = '-section:system.webServer/security/requestFiltering'
+
+& $appcmd add backup 'before-marker-limit'
+& $appcmd set config $site $section "/+requestLimits.headerLimits.[header='AspFilterSessionId',sizeLimit='1']" /commit:apphost
+& $appcmd list config $site $section      # must show the limit
+```
+Then compare two requests. The first must answer as always, the second with 431:
+```powershell
+curl.exe -s -o NUL -w '%{http_code}' 'https://www.example.com/'
+curl.exe -s -o NUL -w '%{http_code}' 'https://www.example.com/(X(1))/'
+```
+
+**Go back,** with the same three variables. Expect another restart:
+```powershell
+& $appcmd set config $site $section "/-requestLimits.headerLimits.[header='AspFilterSessionId']" /commit:apphost
+```
+
+**What it leaves open:** markers that IIS doesn't recognise, such as `/(x(1))/` with a small letter, and attacks without a marker. It was measured on Windows Server 2022 only.
+
 ## Known limits
 - A search engine isn't recognised and could be banned like anybody else. Known ones can go on the never-ban list
 - **It reacts, it doesn't prevent.** A ban comes 1 to 2 minutes after a web request, and seconds after a failed sign-in
+- **IIS doesn't log everything.** With ASP.NET installed, it can leave a session marker such as `/(X(...))/` out of the path in its log. What stands inside is then invisible to every rule, and `iis-path-bypass` and `nemesiis-weak` can miss an attack that uses it. Windows updates protect against these attacks, a log tool can't. Section 7 shows how IIS can refuse most of these markers
 - An open IPv6 connection of a banned address can go on until it ends. New ones are blocked
 - Bans don't end while the service is stopped
 - **File sharing (SMB):** tested mostly with made-up events

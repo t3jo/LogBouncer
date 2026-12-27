@@ -82,7 +82,7 @@
       "logbouncer.windows": {
         "type": "Project",
         "dependencies": {
-          "LogBouncer.Core": "[0.5.1-beta, )"
+          "LogBouncer.Core": "[0.5.2-beta, )"
         }
       }
     },

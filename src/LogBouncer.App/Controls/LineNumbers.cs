@@ -18,6 +18,8 @@ public sealed class LineNumbers : FrameworkElement
     public TextBox? Target { get => (TextBox?)GetValue(TargetProperty); set => SetValue(TargetProperty, value); }
     public Brush Foreground { get => (Brush)GetValue(ForegroundProperty); set => SetValue(ForegroundProperty, value); }
 
+    private bool _waits;
+
     private void Follow(TextBox? before, TextBox? now)
     {
         before?.RemoveHandler(ScrollViewer.ScrollChangedEvent, (ScrollChangedEventHandler)OnChanged);
@@ -27,9 +29,33 @@ public sealed class LineNumbers : FrameworkElement
 
     private void OnChanged(object sender, ScrollChangedEventArgs e) => InvalidateVisual();
 
+    /// <summary>
+    /// The numbers can get their place before the text has its new one, such as when the height changes while the box is scrolled
+    /// down. Then the box has no lines yet, and asking for one fails, again with every try. So this waits for the layout, once.
+    /// </summary>
+    private void DrawAfterLayout()
+    {
+        if (_waits) return;
+        _waits = true;
+        LayoutUpdated += OnLayoutUpdated;
+    }
+
+    private void OnLayoutUpdated(object? sender, EventArgs e)
+    {
+        LayoutUpdated -= OnLayoutUpdated;
+        InvalidateVisual();
+    }
+
     protected override void OnRender(DrawingContext dc)
     {
-        if (Target is not { IsLoaded: true } box || box.GetFirstVisibleLineIndex() is not (>= 0 and var first)) return;
+        if (Target is not { IsLoaded: true } box) return;
+        if (box.LineCount <= 0)
+        {
+            DrawAfterLayout();
+            return;
+        }
+        _waits = false;
+        if (box.GetFirstVisibleLineIndex() is not (>= 0 and var first)) return;
         dc.PushClip(new RectangleGeometry(new Rect(RenderSize)));
         var face = new Typeface(box.FontFamily, box.FontStyle, box.FontWeight, box.FontStretch);
         for (var line = first; line <= box.GetLastVisibleLineIndex(); line++)

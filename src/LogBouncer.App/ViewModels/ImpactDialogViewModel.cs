@@ -2,6 +2,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using LogBouncer.App.Services;
 using LogBouncer.Core.Control;
+using LogBouncer.Core.Detection;
 
 namespace LogBouncer.App.ViewModels;
 
@@ -37,8 +38,15 @@ public sealed partial class ImpactDialogViewModel : ObservableObject
             : (StatusKind.Info, T.Get("Impact_Nothing"));
         Since = T.Get(watched < TimeSpan.FromDays(1) ? "Impact_SinceShort" : "Impact_Since", since);
         ProtectedText = impact.ProtectedIps > 0 && affected > 0 ? T.Count("Impact_ProtectedCount", impact.ProtectedIps) : "";
+        // Visitors are counted over a day, and a start of the service begins anew. When all addresses have the mark, none can lack it.
+        var countsFull = impact.SharedCountsSinceUtc?.AddHours(TrafficCounter.Hours);
         SharedText = affected == 0 ? "" : impact.SharedSinceUtc is not { } sharedSince ? T.Get("Impact_SharedUnknown")
-            : string.Join(" ", new[] { impact.SharedIps > 0 ? T.Count("Common_SharedFound", impact.SharedIps) : "", sharedSince > impact.CompleteSinceUtc ? T.Get("Impact_SharedSince", T.Time(sharedSince)) : "" }.Where(s => s.Length > 0));
+            : string.Join(" ", new[]
+            {
+                impact.SharedIps > 0 ? T.Count("Common_SharedFound", impact.SharedIps) : "",
+                sharedSince > impact.CompleteSinceUtc ? T.Get("Impact_SharedSince", T.Time(sharedSince)) : "",
+                countsFull > DateTime.UtcNow && impact.SharedIps < affected ? T.Get("Impact_SharedMissing", T.Time(countsFull.Value)) : "",
+            }.Where(s => s.Length > 0));
         ListText = impact.Ips > Rows.Count ? T.Get("Bans_CountOf", T.Number(Rows.Count), T.Number(impact.Ips)) : "";
     }
 
@@ -54,7 +62,7 @@ public sealed partial class ImpactDialogViewModel : ObservableObject
     public string Since { get; }
     public string ProtectedText { get; }
 
-    /// <summary>Addresses that many visitors seem to share, and from when on they are recognised if that is later than the list.</summary>
+    /// <summary>Addresses that many visitors seem to share, from when on they are recognised if that is later than the list, and until when marks can be missing.</summary>
     public string SharedText { get; }
     public string ListText { get; }
     public IReadOnlyList<ImpactRow> Rows { get; }

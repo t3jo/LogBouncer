@@ -208,6 +208,7 @@ What led to it: {5}</value></data>
   <data name="Impact_Protected" xml:space="preserve"><value>Protected</value></data>
   <data name="Impact_ProtectedCount_Many" xml:space="preserve"><value>{0} more are protected and stay so.</value></data>
   <data name="Impact_ProtectedCount_One" xml:space="preserve"><value>{0} more is protected and stays so.</value></data>
+  <data name="Impact_SharedMissing" xml:space="preserve"><value>Until {0}, shared addresses can lack their mark here, because the service counts visitors anew after each start. The Tester finds them.</value></data>
   <data name="Impact_SharedSince" xml:space="preserve"><value>Shared addresses are recognised only since {0}.</value></data>
   <data name="Impact_SharedUnknown" xml:space="preserve"><value>Whether many visitors share an address isn't known yet. That needs IIS logs that hold the browser, cs(User-Agent).</value></data>
   <data name="Impact_Since" xml:space="preserve"><value>The list is complete since {0}.</value></data>

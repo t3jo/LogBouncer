@@ -159,8 +159,8 @@
       "logbouncer": {
         "type": "Project",
         "dependencies": {
-          "LogBouncer.Core": "[0.5.1-beta, )",
-          "LogBouncer.Windows": "[0.5.1-beta, )"
+          "LogBouncer.Core": "[0.5.2-beta, )",
+          "LogBouncer.Windows": "[0.5.2-beta, )"
         }
       },
       "logbouncer.core": {
@@ -173,7 +173,7 @@
       "logbouncer.windows": {
         "type": "Project",
         "dependencies": {
-          "LogBouncer.Core": "[0.5.1-beta, )",
+          "LogBouncer.Core": "[0.5.2-beta, )",
           "System.Diagnostics.EventLog": "[10.0.16, )"
         }
       }

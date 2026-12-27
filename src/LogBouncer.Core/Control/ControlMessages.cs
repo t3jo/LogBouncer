@@ -165,7 +165,8 @@ public sealed record RulesView(IReadOnlyList<RuleView> Rules, IReadOnlyList<Rule
 /// <param name="ProtectedIps">How many of them a safeguard protects now.</param>
 /// <param name="SharedIps">How many of those that aren't protected many people seem to share.</param>
 /// <param name="SharedSinceUtc">Since when the service recognises such addresses. Null: it can't yet, because no IIS log held the browser.</param>
-public sealed record RuleImpact(string Rule, DateTime CompleteSinceUtc, long Ips, long ProtectedIps, IReadOnlyList<ImpactEntry> Entries, long SharedIps = 0, DateTime? SharedSinceUtc = null);
+/// <param name="SharedCountsSinceUtc">Since when it counts visitors. For a day after that an address can lack its mark, because what was counted before is lost.</param>
+public sealed record RuleImpact(string Rule, DateTime CompleteSinceUtc, long Ips, long ProtectedIps, IReadOnlyList<ImpactEntry> Entries, long SharedIps = 0, DateTime? SharedSinceUtc = null, DateTime? SharedCountsSinceUtc = null);
 
 /// <param name="Count">How often it reached the rule's limit.</param>
 /// <param name="Protected">On the never-ban list now, or one of the server's own addresses.</param>
@@ -191,7 +192,7 @@ public sealed record BanList(long Total, IReadOnlyList<BanEntry> Bans)
 /// <summary>One request and one response per connection, each as a length (4 bytes, little endian) and UTF-8 JSON.</summary>
 public static class ControlProtocol
 {
-    public const int Version = 4;
+    public const int Version = 5;
     public const string PipeName = "LogBouncer";
     public const int MaxRequest = 1024 * 1024;
     public const int MaxResponse = 32 * 1024 * 1024;

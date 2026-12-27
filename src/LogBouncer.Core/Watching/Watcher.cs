@@ -65,6 +65,7 @@ public sealed class Watcher : IDisposable
     private RuleEngine _engine;
     private LogFollower _follower;
     private SharedAddresses _shared;
+    private DateTime _sharedCountsSinceUtc;
     private EventFollower _events;
     private SiteList _sites = new([], []);
     private DateTimeOffset? _settingsRead, _sitesRead, _healthRead, _sharedSaved;
@@ -244,8 +245,10 @@ public sealed class Watcher : IDisposable
         return (bans, new RuleEngine(rules), follower, events);
     }
 
+    /// <summary>Only the marks are saved. The counters of the last day begin empty.</summary>
     private SharedAddresses LoadShared()
     {
+        _sharedCountsSinceUtc = Now;
         var shared = new SharedAddresses();
         shared.Load(_store.GetState(SharedKey));
         return shared;
@@ -511,7 +514,7 @@ public sealed class Watcher : IDisposable
         var entries = observed.Select(o => new ImpactEntry(o.Ip.ToString(), o.FirstUtc, o.LastUtc, o.Count, o.Site, o.Evidence, _bans.IsProtected(o.Ip), _shared.IsShared(o.Ip)))
             .OrderByDescending(e => e is { Shared: true, Protected: false }).ToArray(); // first, or a long list would hide them
         return new RuleImpact(rule.Id, _history.CompleteSinceUtc(rule.Id), entries.Length, entries.Count(e => e.Protected), [.. entries.Take(Math.Clamp(top, 1, 10_000))],
-            entries.Count(e => e is { Shared: true, Protected: false }), _shared.SinceUtc);
+            entries.Count(e => e is { Shared: true, Protected: false }), _shared.SinceUtc, _sharedCountsSinceUtc);
     }
 
     private BanList Bans(ControlRequest request)

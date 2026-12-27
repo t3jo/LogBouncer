@@ -192,6 +192,7 @@ public sealed class EventSourceTests
     [InlineData("iis-path-bypass", "610B56597576A002")]
     [InlineData("iis2bleed", "F6F34D20872A1A3D")]
     [InlineData("toolshell", "A173352A254EA810")]
+    [InlineData("session-marker", "6EB7805A16CFE589")] // new in 0.5.2-beta
     [InlineData("scan-secrets", "C564D2BC5F8DA545")]
     [InlineData("scan-php", "F5E868E2A1D3F5BE")] // changed in 0.4.0-beta.9: limit 5 instead of 3
     [InlineData("scan-devices", "D685CFD01A82E917")]

@@ -2,6 +2,11 @@
 
 Versions stay beta for now: everything works, but it ran on few servers so far.
 
+## 0.5.2-beta
+- **New rule `session-marker`:** finds requests that IIS refused with 431 because of a session marker in the path. It needs a limit that you set in IIS yourself: section 7 of [the going-live guide](docs/GOING-LIVE.md). Like every new rule it only observes
+- **"What it found" says when "Shared by many" can be missing:** for a day after each start of the service, because it counts visitors anew
+- **Fixed:** the rule editor could crash and show the same error again and again, when a long text was scrolled down and the list of errors appeared or went away
+
 ## 0.5.1-beta
 The first public version.
 

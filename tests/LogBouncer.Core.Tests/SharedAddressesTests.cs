@@ -173,6 +173,37 @@ public sealed class SharedAddressesTests
         Assert.Equal((1L, 0L), (Impact(h).ProtectedIps, Impact(h).SharedIps));
     }
 
+    /// <summary>The counters aren't saved, so a mark can be missing for a day. The answer must say so.</summary>
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void A_restart_can_lose_a_mark_and_the_answer_says_since_when_it_counts(bool restart)
+    {
+        using var h = new WatcherHarness();
+        // 12 visits over 4 hours with one browser: enough together, but not in either half.
+        IEnumerable<string> Visits(int from) => Enumerable.Range(0, 6).Select(i => TestLog.Line(from + i * 1100, ip: Provider));
+        h.Append(Visits(0));
+        h.Run(TimeSpan.FromHours(2));
+        h.Run(TimeSpan.FromMinutes(11));
+        var counts = h.Time.GetUtcNow().UtcDateTime;
+        if (restart) h.Restart();
+        h.Run();
+        h.Append([.. Visits(8000), TestLog.Line(13600, ip: Provider, uri: "/cmd.aspx", status: 404)]);
+        h.Run(TimeSpan.FromHours(2));
+
+        var impact = Impact(h, "scan-webshells");
+        Assert.Equal(!restart, impact.Entries.Single().Shared);
+        Assert.True(new LogScanner(RuleLoader.LoadDefaults().Rules, new ScanOptions()).Scan(h.Folder.Path("W3SVC1")).WouldBan.Single().Shared);
+        Assert.Equal(restart, impact.SharedCountsSinceUtc >= counts);
+
+        // A changed rule reads the logs again, but keeps these counters.
+        Assert.Null(h.Watcher.Answer(new ControlRequest { Command = ControlCommand.SaveRuleFile, FileName = "own.json", FileText = """
+            { "version": 1, "rules": [ { "id": "own", "group": "own", "match": { "field": "uri", "equals": "/own" }, "trigger": { "count": 5, "window": "1h" } } ] }
+            """ }).Error);
+        h.Run();
+        Assert.Equal(impact.SharedCountsSinceUtc, Impact(h, "scan-webshells").SharedCountsSinceUtc);
+    }
+
     [Fact]
     public void Without_the_browser_in_the_logs_it_is_not_known()
     {
