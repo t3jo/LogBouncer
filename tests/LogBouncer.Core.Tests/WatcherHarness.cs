@@ -54,9 +54,22 @@ internal sealed class FakeNames : INameLookup
     public readonly Dictionary<string, string[]> Dns = [];
     public TaskCompletionSource? Blocks;
 
+    /// <summary>What Windows remembers. It answers before <see cref="Dns"/> until it is forgotten.</summary>
+    public readonly Dictionary<string, string[]> Cache = [];
+    public Exception? ForgetFails;
+
+    public Task ForgetAsync(CancellationToken cancellationToken)
+    {
+        if (ForgetFails is not null) return Task.FromException(ForgetFails);
+        Cache.Clear();
+        return Task.CompletedTask;
+    }
+
     public async Task<IReadOnlyList<IPAddress>> LookupAsync(string name, CancellationToken cancellationToken)
     {
+        var cached = Cache.GetValueOrDefault(name);
         if (Blocks is not null) await Blocks.Task;
+        if (cached is not null) return [.. cached.Select(IPAddress.Parse)];
         return Dns.TryGetValue(name, out var found) ? [.. found.Select(IPAddress.Parse)] : throw new System.Net.Sockets.SocketException(11001);
     }
 }
@@ -89,6 +102,7 @@ internal sealed class WatcherHarness : IDisposable
     public int BatchSize = 50_000;
     public int EventBatchSize = 5_000;
     public int AddressesPerRule = 1000;
+    public Func<WatcherHarness, ServiceEvents>? Report;
     private Watcher? _watcher;
 
     public WatcherHarness(string? settings = null, params string[] sites)
@@ -101,7 +115,7 @@ internal sealed class WatcherHarness : IDisposable
     public string Data => Folder.Path("data");
 
     public Watcher Watcher => _watcher ??= new Watcher(new WatcherOptions(Data) { BatchSize = BatchSize, EventBatchSize = EventBatchSize, AddressesPerRule = AddressesPerRule },
-        new MachineServices(Firewall, Connections, Machine, Machine, Machine, Names, Events), Time, NullLoggerFactory.Instance);
+        new MachineServices(Firewall, Connections, Machine, Machine, Machine, Names, Events), Time, NullLoggerFactory.Instance, Report?.Invoke(this));
 
     public void Settings(string json) => File.WriteAllText(Path.Combine(Data, SettingsSource.FileName), json);
 

@@ -230,6 +230,7 @@ What led to it: {5}</value></data>
   <data name="Message_Problem_BrakeFull" xml:space="preserve"><value>The emergency brake is on after many bans in a short time: nobody new is banned. Look through the latest bans, then resume.</value></data>
   <data name="Message_Problem_BrakeKeepExploits" xml:space="preserve"><value>The emergency brake is on after many bans in a short time: only exploit and injection rules ban. Look through the latest bans, then resume.</value></data>
   <data name="Message_Problem_FirewallOff" xml:space="preserve"><value>Windows Firewall is off for the profile {0}, so bans have no effect there. If another firewall applies its rules, test that with Test-OpenConnection.ps1 and say so in Settings.</value></data>
+  <data name="Message_Problem_DnsCache" xml:space="preserve"><value>The DNS cache of Windows can't be cleared, so names on the never-ban list may still have old addresses. The log says why.</value></data>
   <data name="Message_Problem_NameLastKnown" xml:space="preserve"><value>{0} on the never-ban list can't be looked up. Its last known addresses stay protected.</value></data>
   <data name="Message_Problem_NameUnknown" xml:space="preserve"><value>{0} on the never-ban list can't be found, so it protects nobody yet.</value></data>
   <data name="Message_Problem_Paused" xml:space="preserve"><value>New bans are paused.</value></data>
@@ -247,6 +248,8 @@ What led to it: {5}</value></data>
   <data name="NeverBan_KindAddress" xml:space="preserve"><value>Address</value></data>
   <data name="NeverBan_KindName" xml:space="preserve"><value>DNS name</value></data>
   <data name="NeverBan_KindRange" xml:space="preserve"><value>Range</value></data>
+  <data name="NeverBan_LookUp" xml:space="preserve"><value>Look up names again</value></data>
+  <data name="NeverBan_LookUpHint" xml:space="preserve"><value>For a DNS name that has moved to another address. Clears the DNS cache of Windows and asks for all names on the list again.</value></data>
   <data name="NeverBan_NameHint" xml:space="preserve"><value>Whoever controls this name decides who is never banned. Use only names that you or a trusted partner manage.</value></data>
   <data name="NeverBan_NameNow" xml:space="preserve"><value>Now {0}</value></data>
   <data name="NeverBan_NameUnknown" xml:space="preserve"><value>No address known yet</value></data>

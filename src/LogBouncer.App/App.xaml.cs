@@ -46,6 +46,7 @@ public partial class App : Application
 #endif
         var viewModel = new MainViewModel(new AppServices(client, new DialogService(), new ClipboardService(), new FilePickerService(), settings, eventLogs));
         ThemeService.Apply(options.Theme ?? viewModel.Settings.Theme);
+        ThemeService.FollowWindows();
         viewModel.SettingsPage.ThemeChanged += (_, _) => ThemeService.Apply(viewModel.Settings.Theme);
         var window = new MainWindow(viewModel);
         MainWindow = window;

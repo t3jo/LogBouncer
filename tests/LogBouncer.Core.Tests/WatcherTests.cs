@@ -383,6 +383,78 @@ public sealed class WatcherTests
         Assert.Equal([Attacker], h.Firewall.Blocked);
     }
 
+    private static readonly ControlRequest LookUp = new() { Command = ControlCommand.LookUpNames };
+
+    [Fact]
+    public async Task A_name_that_moved_is_found_at_once_when_somebody_asks()
+    {
+        using var h = new WatcherHarness(Named);
+        h.Names.Dns["office.example.com"] = ["203.0.113.8"];
+        h.Names.Cache["office.example.com"] = [Attacker];
+        h.Run();
+        await h.Watcher.NamesLookup;
+        h.Append(Attack());
+        h.Run(TimeSpan.FromMinutes(6)); // looking up again isn't enough while Windows remembers the old address
+        await h.Watcher.NamesLookup;
+        h.Run();
+        Assert.Equal([Attacker], Assert.Single(h.Status().ProtectedNames).Addresses);
+        Assert.Empty(h.Firewall.Rules);
+
+        Assert.Equal("Done_LookingUp", h.Watcher.Answer(LookUp).Message!.Code);
+        await h.Watcher.NamesLookup;
+        h.Append(Attack(400), Attack(401, "203.0.113.8"));
+        h.Run();
+        Assert.Equal(["203.0.113.8"], Assert.Single(h.Status().ProtectedNames).Addresses);
+        Assert.Equal([Attacker], h.Firewall.Blocked);
+    }
+
+    [Fact]
+    public async Task Asking_during_a_lookup_starts_another_one_after_it()
+    {
+        using var h = new WatcherHarness(Named);
+        h.Names.Dns["office.example.com"] = ["203.0.113.8"];
+        h.Names.Cache["office.example.com"] = [Attacker];
+        h.Names.Blocks = new TaskCompletionSource();
+        h.Run();
+        h.Watcher.Answer(LookUp);
+        h.Names.Blocks.SetResult();
+        await h.Watcher.NamesLookup; // may have the old address
+        h.Run();
+        await h.Watcher.NamesLookup;
+        h.Run();
+        Assert.Equal(["203.0.113.8"], Assert.Single(h.Status().ProtectedNames).Addresses);
+    }
+
+    [Fact]
+    public async Task A_dns_cache_that_cant_be_cleared_is_said_and_the_names_are_looked_up()
+    {
+        using var h = new WatcherHarness(Named);
+        h.Names.Dns["office.example.com"] = [Attacker];
+        h.Names.ForgetFails = new InvalidOperationException("no");
+        h.Run();
+        await h.Watcher.NamesLookup;
+        h.Run();
+        h.Names.Dns["office.example.com"] = ["203.0.113.8"];
+        h.Watcher.Answer(LookUp);
+        await h.Watcher.NamesLookup;
+        h.Run();
+        Assert.Equal(["203.0.113.8"], Assert.Single(h.Status().ProtectedNames).Addresses);
+        Assert.Contains(h.Status().Problems, p => p.Code == "Problem_DnsCache");
+        h.Names.ForgetFails = null;
+        h.Watcher.Answer(LookUp);
+        await h.Watcher.NamesLookup;
+        h.Run();
+        Assert.DoesNotContain(h.Status().Problems, p => p.Code == "Problem_DnsCache");
+    }
+
+    [Fact]
+    public void Without_names_there_is_nothing_to_look_up()
+    {
+        using var h = new WatcherHarness();
+        h.Run();
+        Assert.Equal("Done_NothingChanged", h.Watcher.Answer(LookUp).Message!.Code);
+    }
+
     [Fact]
     public async Task Last_known_addresses_stay_when_dns_fails_also_after_a_restart()
     {

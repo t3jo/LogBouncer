@@ -64,8 +64,7 @@ public sealed partial class NeverBanViewModel : PageViewModel
         AlwaysText = string.Join(", ", NeverBanList.Defaults.Select(n => n.ToString()).Concat(view.AlwaysProtected));
         Problems.ReplaceAll(view.Problems.Select(T.Of));
         ShowItems();
-        AddCommand.NotifyCanExecuteChanged();
-        RemoveCommand.NotifyCanExecuteChanged();
+        CommandsChanged();
         return true;
     }
 
@@ -73,9 +72,15 @@ public sealed partial class NeverBanViewModel : PageViewModel
 
     protected override void OnStateChanged()
     {
+        CommandsChanged();
+        Callers.StateChanged();
+    }
+
+    private void CommandsChanged()
+    {
         AddCommand.NotifyCanExecuteChanged();
         RemoveCommand.NotifyCanExecuteChanged();
-        Callers.StateChanged();
+        LookUpCommand.NotifyCanExecuteChanged();
     }
 
     private void ShowItems()
@@ -107,6 +112,7 @@ public sealed partial class NeverBanViewModel : PageViewModel
     private bool CanChange => Monitor.IsConnected && _view is { CanSave: true };
     private bool CanAdd => CanChange && IsValid(NewEntry.Trim());
     private bool CanRemove => CanChange && Selected is not null;
+    private bool CanLookUp => Monitor.IsConnected && _view is not null && _view.Settings.NeverBan.Any(e => !NeverBanList.TryParse(e, out _));
 
     [RelayCommand(CanExecute = nameof(CanAdd))]
     private async Task AddAsync()
@@ -128,4 +134,8 @@ public sealed partial class NeverBanViewModel : PageViewModel
         Reload();
         await LoadTask;
     }
+
+    /// <summary>For a name that has moved. The list shows the new address with one of the next answers of the service.</summary>
+    [RelayCommand(CanExecute = nameof(CanLookUp))]
+    private Task LookUpAsync() => Services.DoAsync(new ControlRequest { Command = ControlCommand.LookUpNames });
 }

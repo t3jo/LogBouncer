@@ -126,7 +126,7 @@ public sealed partial class OverviewViewModel(AppServices services) : PageViewMo
         (string Action, IRelayCommand Command)? action = problem.Code switch
         {
             "Problem_Paused" or "Problem_BrakeFull" or "Problem_BrakeKeepExploits" => ("Overview_Resume", ResumeCommand),
-            "Problem_NameLastKnown" or "Problem_NameUnknown" => ("Overview_OpenNeverBan", OpenNeverBanCommand),
+            "Problem_NameLastKnown" or "Problem_NameUnknown" or "Problem_DnsCache" => ("Overview_OpenNeverBan", OpenNeverBanCommand),
             "Problem_FirewallOff" => ("Overview_OpenSettings", OpenSettingsCommand),
             "Settings_EnforceUnknown" or "Problem_EventLogMissing" or "Problem_EventLogOff" => ("Overview_OpenRules", OpenRulesCommand),
             _ when problem.Code.StartsWith("RuleFile_", StringComparison.Ordinal) => ("Overview_OpenRules", OpenRulesCommand),

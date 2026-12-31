@@ -102,6 +102,64 @@ public sealed class RuleEngineTests
         Assert.InRange(engine.TrackedIps, 80, 100);
         Assert.Equal([0], Triggers(engine, TestLog.Event(1001, ip: "10.0.3.249", status: 404)));
     }
+
+    [Fact]
+    public void Ips_whose_time_is_over_are_forgotten()
+    {
+        var engine = Engine("""{ "count": 5, "window": "1h" }""", maxIps: 1_000_000);
+        var most = 0;
+        for (var i = 0; i < 14 * 24 * 60; i++) // one new visitor each minute, for 14 days
+        {
+            Triggers(engine, TestLog.Event(i * 60, ip: $"10.{i / 62500}.{i / 250 % 250}.{i % 250}", status: 404));
+            most = Math.Max(most, engine.TrackedIps);
+        }
+        Assert.InRange(most, 70, 131); // the window, 10 minutes for late lines, and up to an hour until the next round
+    }
+
+    /// <summary>After a restart the event logs are at once at the present, while the web logs can be hours behind.</summary>
+    [Fact]
+    public void A_source_that_is_ahead_does_not_cost_the_others_their_counts()
+    {
+        const string trigger = """{ "count": 3, "window": "1h" }""";
+        var ssh = RuleLoader.Load([("a.json", """{ "rules": [ { "id": "s", "source": "ssh", "match": { "field": "event", "equals": 4 }, "trigger": { "count": 3, "window": "24h" } } ] }""")]).Rules[0];
+        var engine = new RuleEngine([RuleLoaderTests.One(Is404, trigger), ssh]);
+        var hits = new List<RuleHit>();
+        var reached = 0;
+        for (var i = 0; i < 3; i++)
+        {
+            var web = TestLog.Event(i * 1000, status: 404);
+            engine.Process(web, IpKey.From(web.ClientIp), hits);
+            reached += hits.Count(h => h.Triggered);
+            var ahead = TestEvents.Read(EventSources.Ssh, TestEvents.SshFailed("198.51.100.9"), TestLog.Start.AddHours(12 + 5 * i));
+            engine.Process(ahead, IpKey.From(ahead.ClientIp), hits);
+            reached += 10 * hits.Count(h => h.Triggered);
+        }
+        Assert.Equal(11, reached);
+    }
+
+    /// <summary>Forgetting saves memory and must change nothing else. The lines are up to 9 minutes late, as with several sites.</summary>
+    [Theory]
+    [InlineData(1)]
+    [InlineData(2)]
+    [InlineData(3)]
+    public void Forgetting_changes_no_result(int seed)
+    {
+        var random = new Random(seed);
+        string[] uris = ["/", "/a.php", "/.env", "/missing/", "/webLogin.aspx"];
+        var events = Enumerable.Range(0, 20_000).Select(i =>
+        {
+            var uri = uris[random.Next(uris.Length)];
+            return TestLog.Event(i * 13 - random.Next(540), ip: $"203.0.113.{(int)(i / 400) % 40 + random.Next(4)}", uri: uri == "/missing/" ? uri + i : uri,
+                status: uri is "/missing/" or "/.env" ? 404 : 200, method: uri == "/webLogin.aspx" ? "POST" : "GET");
+        }).ToArray();
+        var rules = RuleLoader.LoadDefaults().Rules;
+        var forgets = new RuleEngine(rules);
+        var keeps = new RuleEngine(rules, 200_000, TimeSpan.MaxValue);
+        var expected = Triggers(keeps, events);
+        Assert.Equal(expected, Triggers(forgets, events));
+        Assert.True(expected.Count > 50, $"{expected.Count}");
+        Assert.True(forgets.TrackedIps < keeps.TrackedIps, $"{forgets.TrackedIps} of {keeps.TrackedIps}");
+    }
 }
 
 public sealed class BanLadderTests

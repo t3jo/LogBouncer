@@ -197,7 +197,7 @@ try {
     Assert-That 'All event logs can be read' (@($status.eventSources).Count -eq 5 -and @($status.eventSources | Where-Object { $_.error }).Count -eq 0)
     Assert-That 'No user name is shown' ((ConvertTo-Json $status -Depth 6) -notmatch 'logbouncer-nobody' -and (Invoke-Cli bans --observed).Text -notmatch 'logbouncer-nobody')
     $events = Invoke-Cli events --since 1h
-    Assert-That 'logbouncer events works, without addresses and names' ($events.Code -eq 0 -and $events.Text -match 'windows-logon' -and $events.Text -notmatch '\d+\.\d+\.\d+\.\d+|logbouncer-nobody')
+    Assert-That 'logbouncer events works, without addresses and names' ($events.Code -eq 0 -and $events.Text -match 'windows-logon' -and $events.Text -match 'Accounts added to Administrators +\d' -and $events.Text -notmatch '\d+\.\d+\.\d+\.\d+|logbouncer-nobody')
     Assert-That 'Nobody was blocked' (@(Get-TestRule).Count -eq 0)
 }
 catch {

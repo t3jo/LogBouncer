@@ -8,6 +8,9 @@ namespace LogBouncer.Core.Logs;
 /// <param name="Values">Its values in their order. Entries of older programs have no names, only an order.</param>
 public sealed record RawEvent(long Record, DateTime TimeUtc, int Id, string Provider, IReadOnlyList<KeyValuePair<string, string>> Values)
 {
+    /// <summary>The number (SID) of the account that the entry was written for, from its header, or null. Never shown: only compared with Windows' own accounts.</summary>
+    public string? UserSid { get; init; }
+
     /// <summary>The value with this name, or null when there is none, or more than one: then nobody can say which is right.</summary>
     public string? Get(string name)
     {

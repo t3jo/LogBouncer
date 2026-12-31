@@ -38,7 +38,7 @@ Attackers write most of what LogBouncer reads, and a wrong ban locks out custome
 - **An IIS rule never chooses the address.** It is always `c-ip`. An event rule only names its source, and `EventSources` holds the one place its address comes from. What isn't exactly as expected counts for nobody. Each source has tests with planted addresses
 - **Every ban goes through `BanManager`,** so that every safeguard applies. When a safeguard can't be checked, the ban waits
 - **Never write a firewall rule without addresses.** To Windows Firewall that means everyone
-- **No event counts twice.** It could ban somebody who mistyped
+- **No event counts twice.** It could ban somebody who mistyped. That holds over a restart too
 - `SharedAddresses` is the only place that recognises shared addresses, and its mark never changes a ban
 
 **Rules**
@@ -51,6 +51,7 @@ Attackers write most of what LogBouncer reads, and a wrong ban locks out custome
 - User names from events are never shown, logged or stored: people type passwords there
 - No query values in reports or logs. Use `Evidence.Describe`, and `Printable.Clean` for all text from a log
 - `logbouncer events` and `logbouncer shared` print only numbers and names of rules
+- The numbers of LogBouncer's entries in the Windows Event Log never change their meaning (`The_numbers_never_change`)
 - The app claims nothing without an answer from the service: no zeros, no empty lists, no "all is well"
 
 **Code**

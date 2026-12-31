@@ -12,6 +12,9 @@ public enum ControlCommand
 {
     Status, Bans, Unban, UnbanAll, Pause, Resume,
     Ban, GetSettings, SaveSettings, GetRules, SetEnforced, SaveRuleFile, DeleteRuleFile, RuleImpact,
+
+    /// <summary>Forget stored DNS answers and look up the names of the never-ban list now.</summary>
+    LookUpNames,
 }
 
 /// <summary>What a client asks the service, over the named pipe.</summary>
@@ -192,7 +195,7 @@ public sealed record BanList(long Total, IReadOnlyList<BanEntry> Bans)
 /// <summary>One request and one response per connection, each as a length (4 bytes, little endian) and UTF-8 JSON.</summary>
 public static class ControlProtocol
 {
-    public const int Version = 5;
+    public const int Version = 6;
     public const string PipeName = "LogBouncer";
     public const int MaxRequest = 1024 * 1024;
     public const int MaxResponse = 32 * 1024 * 1024;

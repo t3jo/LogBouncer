@@ -132,6 +132,22 @@ public sealed class Store : IDisposable
             SetState(EventsKey + c.Source, string.Create(CultureInfo.InvariantCulture, $"{c.At.Record} {c.At.TimeUtc.Ticks} {c.Warm.Record} {c.Warm.TimeUtc.Ticks} {c.LastEventUtc?.Ticks ?? 0}"));
     }
 
+    // --- limits of rules with a long window, as state for the same reason
+
+    private const string LimitsKey = "limit:";
+
+    public IReadOnlyList<LimitMark> Limits() =>
+        [.. Query("SELECT key, value FROM state WHERE key LIKE 'limit:%'", r => (Key: r.GetString(0), Value: r.GetString(1))).Select(row =>
+        {
+            var parts = row.Key[LimitsKey.Length..].Split(':', 3); // an IPv6 address has colons of its own
+            return new LimitMark(parts[0], parts[1], Ip(parts[2]), Time(long.Parse(row.Value, NumberStyles.None, CultureInfo.InvariantCulture)));
+        })];
+
+    public void Save(LimitMark mark) => SetTime($"{LimitsKey}{mark.Rule}:{mark.Fingerprint}:{mark.Ip}", mark.TimeUtc);
+
+    public void DeleteLimitsBefore(DateTime timeUtc) =>
+        Execute("DELETE FROM state WHERE key LIKE 'limit:%' AND CAST(value AS INTEGER) < $time", ("$time", timeUtc.Ticks));
+
     // --- bans
 
     /// <summary>Stores a ban and returns it with its id.</summary>

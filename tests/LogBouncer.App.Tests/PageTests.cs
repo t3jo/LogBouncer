@@ -331,6 +331,23 @@ public sealed class PageTests
     });
 
     [Fact]
+    public Task Names_can_be_looked_up_again_when_the_list_has_some() => Run(async h =>
+    {
+        var page = await h.OpenAsync<NeverBanViewModel>(PageId.NeverBan);
+        Assert.False(page.LookUpCommand.CanExecute(null)); // only a range
+        page.NewEntry = "office.example.com";
+        await page.AddCommand.ExecuteAsync(null);
+        Assert.True(page.LookUpCommand.CanExecute(null));
+        h.Service.Status = h.Service.Status with { ProtectedNames = [new ProtectedName("office.example.com", ["203.0.113.8"])] };
+        await page.LookUpCommand.ExecuteAsync(null);
+        Assert.Single(h.Service.Of(ControlCommand.LookUpNames));
+        Assert.Equal(T.Get("NeverBan_NameNow", "203.0.113.8"), page.Items.Single(i => i.Entry == "office.example.com").Detail);
+        h.Service.Down = Unavailable.NotRunning;
+        await h.Monitor.RefreshAsync();
+        Assert.False(page.LookUpCommand.CanExecute(null));
+    });
+
+    [Fact]
     public Task The_license_can_be_read_without_the_service() => Run(async h =>
     {
         h.Service.Down = Unavailable.NotRunning;

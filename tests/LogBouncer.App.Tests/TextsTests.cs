@@ -47,6 +47,15 @@ public sealed partial class TextsTests
         Assert.Empty(found);
     }
 
+    /// <summary>The Fluent theme's own header shows an empty square instead of the arrow on Server 2019.</summary>
+    [Fact]
+    public void Every_table_has_the_header_with_our_arrow()
+    {
+        var tables = Files("*.xaml").SelectMany(f => TableTag().Matches(File.ReadAllText(f)).Select(m => Path.GetFileName(f) + ": " + m.Value)).ToArray();
+        Assert.True(tables.Length > 10);
+        Assert.All(tables, t => Assert.Contains("ColumnHeaderStyle=\"{StaticResource ColumnHeader}\"", t));
+    }
+
     [Fact]
     public void The_apps_own_text_goes_before_the_services()
     {
@@ -54,6 +63,9 @@ public sealed partial class TextsTests
         Assert.Contains("203.0.113.7", T.Of(ServiceMessage.Of("Done_Unbanned", "203.0.113.7")));
         Assert.Equal(["45 seconds", "1 minute", "1 hour", "24 hours", "2 days"], new[] { 45, 60, 3600, 86400, 172800 }.Select(s => T.Length(TimeSpan.FromSeconds(s))));
     }
+
+    [GeneratedRegex("<DataGrid [^>]*>")]
+    private static partial Regex TableTag();
 
     [GeneratedRegex(@"\{l:Text (\w+)\}")]
     private static partial Regex XamlKey();

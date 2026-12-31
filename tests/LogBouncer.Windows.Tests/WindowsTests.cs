@@ -103,6 +103,9 @@ public sealed class WindowsTests : IDisposable
         await Assert.ThrowsAnyAsync<Exception>(() => new DnsLookup().LookupAsync("does-not-exist.invalid", default));
     }
 
+    [Fact]
+    public Task The_dns_cache_of_windows_can_be_cleared() => new DnsLookup().ForgetAsync(default);
+
     // --- folder
 
     [Fact]

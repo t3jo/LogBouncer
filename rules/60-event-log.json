@@ -26,6 +26,19 @@
       "trigger": { "count": 30, "window": "10m" }
     },
     {
+      // For guessing that is too slow for logon-guess, also when the user name exists and logon-names-slow finds nothing.
+      "id": "logon-guess-slow",
+      "group": "login",
+      "description": "100 failed Windows logons over the network or by Remote Desktop within a day",
+      "source": "windows-logon",
+      "match": { "all": [
+        { "field": "logonType", "in": [ 3, 10 ] },
+        { "field": "reason", "in": [ "unknown-user", "wrong-password", "bad-credentials", "locked" ] }
+      ] },
+      // A device with an old password that tries every 15 minutes stays below. One that tries more often looks like an attacker.
+      "trigger": { "count": 100, "window": "24h" }
+    },
+    {
       "id": "logon-names",
       "group": "login",
       "description": "Failed Windows logons with 10 different unknown user names",
@@ -35,6 +48,15 @@
         { "field": "reason", "in": [ "unknown-user", "bad-credentials" ] }
       ] },
       "trigger": { "count": 10, "window": "1h", "distinct": "account" }
+    },
+    {
+      // For guessing that is too slow for logon-names. Without "bad-credentials", which can be a wrong password too.
+      "id": "logon-names-slow",
+      "group": "login",
+      "description": "Failed Windows logons with 20 different unknown user names within a day",
+      "source": "windows-logon",
+      "match": { "all": [ { "field": "logonType", "in": [ 3, 10 ] }, { "field": "reason", "equals": "unknown-user" } ] },
+      "trigger": { "count": 20, "window": "24h", "distinct": "account" }
     },
     {
       "id": "smb-guess",
@@ -62,6 +84,15 @@
       "trigger": { "count": 10, "window": "1h", "distinct": "account" }
     },
     {
+      // SQL Server gives no reason, so a program with 20 logins and a stopped database counts too. Look at what it finds before it bans.
+      "id": "sql-names-slow",
+      "group": "login",
+      "description": "Failed SQL Server logins with 20 different names within a day",
+      "source": "sql",
+      "match": { "field": "event", "equals": 18456 },
+      "trigger": { "count": 20, "window": "24h", "distinct": "account" }
+    },
+    {
       "id": "ssh-guess",
       "group": "login",
       "description": "Many failed SSH sign-ins",
@@ -76,6 +107,14 @@
       "source": "ssh",
       "match": { "field": "reason", "equals": "unknown-user" },
       "trigger": { "count": 10, "window": "1h", "distinct": "account" }
+    },
+    {
+      "id": "ssh-names-slow",
+      "group": "login",
+      "description": "Failed SSH sign-ins with 20 different unknown user names within a day",
+      "source": "ssh",
+      "match": { "field": "reason", "equals": "unknown-user" },
+      "trigger": { "count": 20, "window": "24h", "distinct": "account" }
     }
   ]
 }

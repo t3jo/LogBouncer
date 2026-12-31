@@ -33,7 +33,7 @@
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
                     <WrapPanel>
-                        <Grid Width="400" Margin="0,0,8,0">
+                        <Grid Width="400" Margin="0,0,8,4">
                             <TextBox x:Name="NewEntryBox" Text="{Binding NewEntry, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="{l:Text NeverBan_New}">
                                 <TextBox.InputBindings>
                                     <KeyBinding Key="Enter" Command="{Binding AddCommand}" />
@@ -41,29 +41,35 @@
                             </TextBox>
                             <TextBlock Text="{l:Text NeverBan_New}" Style="{StaticResource Placeholder}" Visibility="{Binding Text, ElementName=NewEntryBox, Converter={StaticResource Collapsed}}" />
                         </Grid>
-                        <Button Command="{Binding AddCommand}" AutomationProperties.Name="{l:Text NeverBan_Add}" Margin="0,0,8,0">
+                        <Button Command="{Binding AddCommand}" AutomationProperties.Name="{l:Text NeverBan_Add}" Margin="0,0,8,4">
                             <StackPanel Style="{StaticResource ButtonContent}">
                                 <ctl:VectorIcon Data="{StaticResource Icon16.Add}" Style="{StaticResource ToolbarIcon}" />
                                 <TextBlock Text="{l:Text NeverBan_Add}" />
                             </StackPanel>
                         </Button>
-                        <Button Command="{Binding RemoveCommand}" AutomationProperties.Name="{l:Text NeverBan_Remove}">
+                        <Button Command="{Binding RemoveCommand}" AutomationProperties.Name="{l:Text NeverBan_Remove}" Margin="0,0,8,4">
                             <StackPanel Style="{StaticResource ButtonContent}">
                                 <ctl:VectorIcon Data="{StaticResource Icon16.Remove}" Style="{StaticResource ToolbarIcon}" />
                                 <TextBlock Text="{l:Text NeverBan_Remove}" />
                             </StackPanel>
                         </Button>
+                        <Button Command="{Binding LookUpCommand}" AutomationProperties.Name="{l:Text NeverBan_LookUp}" Margin="0,0,0,4" ToolTip="{l:Text NeverBan_LookUpHint}" ToolTipService.ShowOnDisabled="True">
+                            <StackPanel Style="{StaticResource ButtonContent}">
+                                <ctl:VectorIcon Data="{StaticResource Icon16.Refresh}" Style="{StaticResource ToolbarIcon}" />
+                                <TextBlock Text="{l:Text NeverBan_LookUp}" />
+                            </StackPanel>
+                        </Button>
                     </WrapPanel>
-                    <TextBlock Text="{Binding NewHint}" Style="{StaticResource Caption}" Margin="0,4,0,0" Visibility="{Binding NewHint, Converter={StaticResource Visible}}" />
+                    <TextBlock Text="{Binding NewHint}" Style="{StaticResource Caption}" Visibility="{Binding NewHint, Converter={StaticResource Visible}}" />
                 </StackPanel>
                 <StackPanel DockPanel.Dock="Bottom" Margin="0,8,0,0" Visibility="{Binding HasData, Converter={StaticResource Visible}}">
                     <TextBlock Text="{l:Text NeverBan_Always}" Style="{StaticResource Secondary}" />
                     <TextBox Text="{Binding AlwaysText, Mode=OneWay}" Style="{StaticResource SelectableText}" FontFamily="{StaticResource MonoFont}" FontSize="12" MaxHeight="70" VerticalScrollBarVisibility="Auto"
                              AutomationProperties.Name="{l:Text NeverBan_Always}" />
                 </StackPanel>
-                <Border Style="{StaticResource Card}" Padding="4" Margin="0,8,0,0">
+                <Border Style="{StaticResource Card}" Padding="4" Margin="0,4,0,0">
                     <Grid>
-                        <DataGrid ItemsSource="{Binding Items}" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" HeadersVisibility="Column" GridLinesVisibility="None" CanUserReorderColumns="False" CanUserResizeRows="False" EnableRowVirtualization="True" x:Name="EntryList" SelectedItem="{Binding Selected}" AutomationProperties.Name="{l:Text NeverBan_Tab}">
+                        <DataGrid ColumnHeaderStyle="{StaticResource ColumnHeader}" ItemsSource="{Binding Items}" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" HeadersVisibility="Column" GridLinesVisibility="None" CanUserReorderColumns="False" CanUserResizeRows="False" EnableRowVirtualization="True" x:Name="EntryList" SelectedItem="{Binding Selected}" AutomationProperties.Name="{l:Text NeverBan_Tab}">
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="{l:Text Column_Entry}" Binding="{Binding Entry}" Width="230" ElementStyle="{StaticResource MonoCell}" MinWidth="230" />
                                 <DataGridTextColumn Header="{l:Text Column_Kind}" Binding="{Binding Kind}" Width="110" ElementStyle="{StaticResource Cell}" MinWidth="110" />
@@ -83,7 +89,7 @@
                 </StackPanel>
                 <v:CallerButtons DockPanel.Dock="Bottom" Margin="0,8,0,0" />
                 <Border Style="{StaticResource Card}" Padding="4">
-                    <DataGrid ItemsSource="{Binding Items}" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" HeadersVisibility="Column" GridLinesVisibility="None" CanUserReorderColumns="False" CanUserResizeRows="False" EnableRowVirtualization="True" x:Name="CallerList" SelectedItem="{Binding Selected}" MouseDoubleClick="OnCallerDoubleClick" AutomationProperties.Name="{l:Text Callers_Tab}">
+                    <DataGrid ColumnHeaderStyle="{StaticResource ColumnHeader}" ItemsSource="{Binding Items}" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" HeadersVisibility="Column" GridLinesVisibility="None" CanUserReorderColumns="False" CanUserResizeRows="False" EnableRowVirtualization="True" x:Name="CallerList" SelectedItem="{Binding Selected}" MouseDoubleClick="OnCallerDoubleClick" AutomationProperties.Name="{l:Text Callers_Tab}">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="{l:Text Column_Ip}" Binding="{Binding Ip}" Width="165" ElementStyle="{StaticResource MonoCell}" MinWidth="165" />
                             <DataGridTextColumn Header="{l:Text Column_Requests}" Binding="{Binding Requests, Converter={StaticResource Number}}" Width="90" ElementStyle="{StaticResource NumberCell}" MinWidth="90" />

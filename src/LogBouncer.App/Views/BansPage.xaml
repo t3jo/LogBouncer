@@ -47,7 +47,7 @@
         </WrapPanel>
         <Border Grid.Row="2" Style="{StaticResource Card}" Padding="4">
             <Grid>
-                <DataGrid ItemsSource="{Binding Items}" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" HeadersVisibility="Column" GridLinesVisibility="None" CanUserReorderColumns="False" CanUserResizeRows="False" EnableRowVirtualization="True" x:Name="BanList" SelectedItem="{Binding Selected}" LoadingRow="OnLoadingRow" AutomationProperties.Name="{Binding Title}">
+                <DataGrid ColumnHeaderStyle="{StaticResource ColumnHeader}" ItemsSource="{Binding Items}" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" HeadersVisibility="Column" GridLinesVisibility="None" CanUserReorderColumns="False" CanUserResizeRows="False" EnableRowVirtualization="True" x:Name="BanList" SelectedItem="{Binding Selected}" LoadingRow="OnLoadingRow" AutomationProperties.Name="{Binding Title}">
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="{l:Text Column_Ip}" Binding="{Binding Ip}" Width="165" ElementStyle="{StaticResource MonoCell}" MinWidth="165" />
                         <DataGridTemplateColumn Header="{l:Text Column_From}" Width="155" MinWidth="155" SortMemberPath="FromUtc">

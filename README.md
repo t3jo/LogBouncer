@@ -1,5 +1,7 @@
 # LogBouncer
 
+**[logbouncer.com](https://logbouncer.com/)** shows it on one page.
+
 Finds attackers in IIS logs and the Windows Event Log, and bans them in Windows Firewall: like fail2ban, for Windows Server. It stops scanners, exploit probes and brute force against Remote Desktop (RDP), SQL Server, file sharing and OpenSSH. Inspired by [EvlWatcher](https://github.com/devnulli/EvlWatcher); no code is taken from it.
 
 - **`logbouncer.exe`** looks through log files and changes nothing.
@@ -8,7 +10,7 @@ Finds attackers in IIS logs and the Windows Event Log, and bans them in Windows 
 
 It can't replace patching. A log entry exists only after the request ran, so an attack that needs one request, such as NemesIIS (CVE-2026-142748), is over before any log tool can react.
 
-**It is a beta,** tried on Windows Server 2022. Before rules ban on a server with real visitors, read [Going live](docs/GOING-LIVE.md). What changed: [CHANGELOG.md](CHANGELOG.md). Security problems: [SECURITY.md](SECURITY.md).
+**It is a beta,** tried on Windows Server 2019, 2022 and 2025. Before rules ban on a server with real visitors, read [Going live](docs/GOING-LIVE.md). What changed: [CHANGELOG.md](CHANGELOG.md). Security problems: [SECURITY.md](SECURITY.md).
 
 ## What it looks like
 ![The Overview page: all is well, how many addresses are banned, and the latest bans with the rule and the request that led to each](docs/images/overview.png)
@@ -43,7 +45,7 @@ The same from the command line:
 | `logbouncer bans` | Who is banned |
 | `logbouncer ban <ip> --for 24h` | Ban an address yourself, up to 365 days. Protected addresses are refused |
 | `logbouncer unban <ip>` | Lift a ban and reset the IP's counters |
-| `logbouncer events` | Failed sign-ins in the event logs and what the rules make of them. Numbers only, no addresses or names |
+| `logbouncer events` | Failed sign-ins in the event logs and what the rules make of them, and what happened to the server itself: installed software, new services and administrators, malware found by Microsoft Defender. Numbers only, no addresses or names |
 | `logbouncer pause`, `logbouncer resume` | Stop and restart new bans |
 
 **Settings** are in `C:\ProgramData\LogBouncer\settings.json`. The app changes them there and keeps your comments. Changes by hand are picked up within 10 seconds:
@@ -53,7 +55,7 @@ The same from the command line:
   "enforce": [ "nemesiis-strong" ]
 }
 ```
-- `neverBan` also takes DNS names, such as `"office.example.com"`, for addresses that change. They are looked up every 5 minutes, and the last known addresses stay protected when that fails. Whoever controls the name decides who is never banned, so use only names you or a trusted partner manage.
+- `neverBan` also takes DNS names, such as `"office.example.com"`, for addresses that change. They are looked up every 5 minutes, and the last known addresses stay protected when that fails. A name that moves is noticed after the lifetime (TTL) of its DNS entry plus up to 5 minutes, or sooner with "Look up names again" in the app. Whoever controls the name decides who is never banned, so use only names you or a trusted partner manage.
 - `enforce` lists the rules that ban. Add them one group at a time, after `logbouncer bans --observed` showed nobody you know.
 - `"otherFirewall": true` if another security product applies the rules of Windows Firewall. Test it first with `Test-OpenConnection.ps1` and a **new** connection.
 - Optional: `logFolders` (instead of the folders in the IIS configuration), `brake` (`bans`, `exploitBans`, `minutes`), `evidenceDays`. Your own rule files go in the `rules` folder beside it; a rule with a built-in id replaces that one.
@@ -68,6 +70,7 @@ The same from the command line:
 - If Remote Desktop, file sharing or SQL Server can be reached from the whole internet, closing that helps more than any rule. Another port only keeps simple scanners away.
 - A ban stops new connections and closes open ones. Windows can close IPv4 connections only, so an open IPv6 connection can go on until it ends.
 - Bans don't end while the service is stopped.
+- LogBouncer writes problems, the emergency brake and its own start and stop to the Windows Event Log, with fixed numbers for scheduled tasks and other programs: section 8 of [Going live](docs/GOING-LIVE.md).
 - More than 50 new bans in 10 minutes trigger an emergency brake: then only exploit and injection rules ban until `logbouncer resume`.
 
 ## Scan your logs

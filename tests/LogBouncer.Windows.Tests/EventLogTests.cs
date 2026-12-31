@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.Globalization;
 using LogBouncer.Core.Following;
 using LogBouncer.Core.Logs;
+using LogBouncer.Core.Watching;
 
 namespace LogBouncer.Windows.Tests;
 
@@ -39,6 +40,20 @@ public sealed class EventLogTests : IDisposable
         Assert.Null(_logs.TimeOf("Application", info.Newest + 100_000));
         var ids = Enumerable.Range((int)from, 200).Select(r => (long)r).Where(r => r % 7 == 0).ToArray();
         Assert.All(ids, id => Assert.True(_logs.TimeOf("Application", id) is not null));
+    }
+
+    /// <summary>The source is registered the way Install.ps1 does it. Task Scheduler and others look for the number.</summary>
+    [Fact]
+    public void Entries_of_the_service_can_be_read_by_their_number()
+    {
+        if (!Enabled) return;
+        EventLog.CreateEventSource(new EventSourceCreationData(Log, Log));
+        new ServiceEventLog(Log).Write(ServiceEvent.Brake, ServiceEventLevel.Error, "100% %1 text");
+        using var reader = new System.Diagnostics.Eventing.Reader.EventLogReader(new System.Diagnostics.Eventing.Reader.EventLogQuery(Log, System.Diagnostics.Eventing.Reader.PathType.LogName, "*[System[(EventID=2100) and (Level=2)]]"));
+        using var entry = reader.ReadEvent();
+        Assert.NotNull(entry);
+        Assert.Equal("100% %1 text", entry.Properties[0].Value);
+        Assert.Null(reader.ReadEvent());
     }
 
     /// <summary>The follower asks for "Application" and "MSSQLSERVER". Here it gets the log of this test.</summary>

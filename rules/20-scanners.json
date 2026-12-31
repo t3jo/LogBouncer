@@ -15,10 +15,25 @@
       "ban": { "startAt": "24h" }
     },
     {
+      "id": "scan-secrets-tools",
+      "group": "scanner",
+      "description": "Looks for keys of AI tools, cloud tools and containers",
+      "match": { "all": [
+        // Clients of the Model Context Protocol may ask for /.well-known/mcp.json.
+        { "not": { "field": "uri", "startsWith": "/.well-known/" } },
+        { "any": [
+          { "all": [ { "field": "uri", "contains": "/." }, { "field": "uri", "regex": "/\\.(?:cursor|claude|windsurf|codeium|amazonq|junie|mcp|kube|docker|azure|gcloud|terraform|netrc|git-credentials|pgpass|pypirc|bash_history)(?:[/._-]|$)" } ] },
+          { "all": [ { "field": "extension", "equals": ".json" }, { "field": "uri", "regex": "/(?:mcp|mcp_config|credentials|client_secrets?|service-?account)\\.json$" } ] },
+          { "all": [ { "field": "extension", "in": [ ".tfstate", ".backup", ".tfvars", ".yml", ".yaml", ".toml" ] }, { "field": "uri", "regex": "/(?:terraform\\.tfstate(?:\\.backup)?|terraform\\.tfvars|docker-compose(?:\\.\\w+)?\\.ya?ml|parameters\\.yml|netlify\\.toml)$" } ] }
+        ] }
+      ] },
+      "trigger": { "count": 2, "window": "10m" }
+    },
+    {
       // Not lower: old links make normal visitors ask for 3 or 4 of these.
       "id": "scan-php",
       "group": "scanner",
-      "description": "Asks for PHP, WordPress or phpMyAdmin. Turn this off if one of your sites uses PHP",
+      "description": "Asks for PHP, WordPress or phpMyAdmin. Not for sites that use PHP, such as the Plesk panel",
       "match": { "any": [
         { "field": "extension", "in": [ ".php", ".php5", ".php7", ".phtml", ".phar" ] },
         { "field": "uri", "contains": [ ".php/", "/wp-admin", "/wp-content", "/wp-includes", "/wp-json", "phpmyadmin" ] }
@@ -54,6 +69,31 @@
       ] },
       "trigger": { "count": 1, "window": "10m" },
       "ban": { "startAt": "24h" }
+    },
+    {
+      // ffuf calls itself "Fuzz Faster U Fool", which scan-tools doesn't find. Research scanners, search engines, curl and
+      // python-requests aren't here on purpose: partners and monitoring use the last two.
+      "id": "scan-tools-new",
+      "group": "scanner",
+      "description": "Names itself as an attack tool in the user agent (more names)",
+      "match": { "field": "userAgent", "contains": [
+        "fuzz faster", "libredtail", "wfuzz", "xsstrike", "sqlninja", "ghauri", "dotdotpwn", "joomscan", "droopescan", "graphql-cop", "graphw00f",
+        "nettacker", "arachni", "sstimap", "tplmap", "skipfish"
+      ] },
+      "trigger": { "count": 1, "window": "10m" },
+      "ban": { "startAt": "24h" }
+    },
+    {
+      // Only what is missing counts, so real API documents, GraphQL and AI services are safe. An app that asks for one missing address
+      // again and again counts as one.
+      "id": "scan-api",
+      "group": "scanner",
+      "description": "6 different missing addresses of API documents, GraphQL or AI services within 10 minutes",
+      "match": { "all": [
+        { "field": "status", "in": [ 404, 405 ] },
+        { "field": "uri", "regex": "/(?:swagger|openapi|api-docs)(?:/v\\d+)?(?:\\.json|\\.ya?ml)?$|/swagger(?:-ui)?/index\\.html$|/swagger-ui(?:/|\\.html|$)|/(?:graphql|graphiql)/?$|/(?:mcp|sse|mcp_message)/?$|/v1/(?:models|messages|chat/completions)$|/api/(?:tags|version|generate|chat|mcp)$" }
+      ] },
+      "trigger": { "count": 6, "window": "10m", "distinct": "uri" }
     },
     {
       "id": "scan-404",

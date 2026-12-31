@@ -66,6 +66,8 @@ Protected without an entry: private networks, the server's own addresses, its ga
 1. Page "Never-ban list", tab "Busy callers": search the logs of a normal week. "Who is this?" shows what an address does
 2. Add offices, payment providers (their callbacks above all), partners, kiosks, monitoring, and everybody who administers the server. Ask payment providers for their list of addresses: they have several, and some are used only when another one fails
 3. If an address changes, add a DNS name. Whoever controls the name decides who is never banned
+   - **After a move, the old address stays protected and the new one isn't,** for the lifetime (TTL) of the DNS entry plus up to 5 minutes. So give the entry a short one, such as 5 minutes
+   - "Look up names again" on the same page doesn't wait: it clears the DNS cache of Windows. If the old address still comes back, your DNS server hasn't heard of the move yet
 4. Keep this list with your server documentation, not in a public place
 
 ### Does a ban work?
@@ -123,10 +125,10 @@ For failed sign-ins the web log says nothing. There, one address that fails all 
 
 | | Group | Rules | "What it found" must show | Observed at least | Wait before the next |
 |---|---|---|---|---|---|
-| 1 | Exploits | `nemesiis-strong`, `nemesiis-weak`, `iis-path-bypass`, `iis2bleed`, `toolshell`, `session-marker` | Strangers only | 1 week | 2 days |
-| 2 | Sign-ins in the Event Log | `logon-guess`, `logon-names`, `rdp-guess`, `smb-guess`, `sql-guess`, `sql-names`, `ssh-guess`, `ssh-names` | No office, no program with an old password. Your own address is on the never-ban list | 3 days without another program that bans | 3 days, one of them a Monday |
-| 3 | Injection | `inject-sql`, `inject-traversal`, `inject-command`, `inject-script` | No search or form of your own sites, no editor who writes HTML | 1 week | 3 days |
-| 4 | Scanners | `scan-webshells`, `scan-tools`, `scan-secrets`, `scan-devices`, `scan-php`, `scan-404`, `scan-404-paths` | No page of yours that asks for missing files, no monitoring | 1 week | 3 days |
+| 1 | Exploits | `nemesiis-strong`, `nemesiis-weak`, `iis-path-bypass`, `iis2bleed`, `toolshell`, `product-exploit`, `session-marker` | Strangers only | 1 week | 2 days |
+| 2 | Sign-ins in the Event Log | `logon-guess`, `logon-names`, `rdp-guess`, `smb-guess`, `sql-guess`, `sql-names`, `ssh-guess`, `ssh-names`, and against slow guessing `logon-guess-slow`, `logon-names-slow`, `sql-names-slow`, `ssh-names-slow` | No office, no program with an old password. Your own address is on the never-ban list | 3 days without another program that bans | 3 days, one of them a Monday |
+| 3 | Injection | `inject-sql`, `inject-traversal`, `inject-command`, `inject-hidden`, `inject-metadata`, `inject-script` | No search or form of your own sites, no editor who writes HTML | 1 week | 3 days |
+| 4 | Scanners | `scan-webshells`, `scan-tools`, `scan-tools-new`, `scan-secrets`, `scan-secrets-tools`, `scan-devices`, `scan-api`, `scan-php`, `scan-404`, `scan-404-paths` | No page of yours that asks for missing files, no monitoring | 1 week | 3 days |
 | 5 | Sign-ins on web pages | `login-401`, `login-403`, `login-post`, `login-reset` | No office where many people share an address, no app that tries again by itself | 1 week, with a rush | 1 week |
 | 6 | Floods | `flood-burst`, `flood-sustained` | No kiosk, partner, or shared address | 2 weeks, with a rush | |
 
@@ -139,7 +141,11 @@ Group 2 comes early, because nothing else bans password guessing. If you keep an
 | Rule | Why |
 |---|---|
 | `session-marker` | It finds something only after the change in section 7. The status 431 can have other causes, such as an application that refuses large cookies, and an old link can hold a marker |
-| `scan-php` | Turn it off if one of your sites uses PHP. Old links can make normal visitors ask for a few of these pages |
+| `scan-php` | Not for sites that use PHP. The Plesk panel on Windows is one: whoever works in it would be banned. Limit the rule to your other sites with `"sites"`, or leave it off. Old links can make normal visitors ask for a few of these pages |
+| `login-401` | An ASP.NET Core API can answer 401 when a session is over, and an open page that goes on asking then looks like guessing. Watch it for a week if you have such an API |
+| `logon-guess-slow` | A forgotten device or program with an old password can reach 100 failures a day too, if it tries more often than every 15 minutes. An office behind one address adds up all its mistakes |
+| `sql-names-slow` | SQL Server doesn't say why a login failed. A program with 20 logins counts too when its database is stopped |
+| `inject-metadata`, `scan-tools-new` | Somebody you hired to test your security sets them off. Put that address on the never-ban list for the time of the test |
 | `login-post` | IIS doesn't log whether a sign-in worked, so it counts tries. An office behind one address, or an app that tries again by itself, can send many |
 | `flood-burst`, `flood-sustained` | Partners, kiosks and monitoring can reach the limits. Put them on the never-ban list first |
 | `ssh-guess`, `ssh-names` | Tried on a server without real users of OpenSSH |
@@ -213,14 +219,36 @@ curl.exe -s -o NUL -w '%{http_code}' 'https://www.example.com/(X(1))/'
 
 **What it leaves open:** markers that IIS doesn't recognise, such as `/(x(1))/` with a small letter, and attacks without a marker. It was measured on Windows Server 2022 only.
 
+## 8. Optional: let other programs react
+LogBouncer writes to the Windows Event Log, "Application", source "LogBouncer". This works without internet. The numbers never change their meaning:
+
+| Number | Meaning | Level |
+|---|---|---|
+| 1000, 1001 | Started, stopped | Information |
+| 1002 | The service can't run | Error |
+| 2000, 2001 | A problem that has lasted 5 minutes, and its end | Warning, Information |
+| 2100 | The emergency brake is on | Error |
+| 2101, 2102 | New bans are paused, and on again | Warning, Information |
+| 2900 | Too many problems within an hour, the next ones are left out | Warning |
+
+Entries with the number 0 come from Windows' and .NET's own parts, or from older versions. Bans aren't written there.
+
+**A scheduled task** that starts a script of yours when the brake goes on:
+```powershell
+schtasks /Create /TN 'LogBouncer brake' /TR 'powershell -File C:\Scripts\brake.ps1' /RU SYSTEM /SC ONEVENT /EC Application /MO "*[System[Provider[@Name='LogBouncer'] and EventID=2100]]"
+```
+Such a script runs with all rights, so only administrators may be able to change it. Windows Event Forwarding and programs that collect event logs can look for the same numbers. **Watch for silence as well:** a service that somebody stopped, or a server that is off, reports nothing.
+
 ## Known limits
 - A search engine isn't recognised and could be banned like anybody else. Known ones can go on the never-ban list
 - **It reacts, it doesn't prevent.** A ban comes 1 to 2 minutes after a web request, and seconds after a failed sign-in
 - **IIS doesn't log everything.** With ASP.NET installed, it can leave a session marker such as `/(X(...))/` out of the path in its log. What stands inside is then invisible to every rule, and `iis-path-bypass` and `nemesiis-weak` can miss an attack that uses it. Windows updates protect against these attacks, a log tool can't. Section 7 shows how IIS can refuse most of these markers
 - An open IPv6 connection of a banned address can go on until it ends. New ones are blocked
 - Bans don't end while the service is stopped
-- **File sharing (SMB):** tested mostly with made-up events
+- **Only what IIS logs is seen on the web side.** Products with a web server of their own write no IIS log, such as PRTG and CrushFTP. A ban still protects them, because it covers all ports. Don't open their consoles to the internet
+- **Visitors can be banned through a foreign page.** Such a page can make their browsers send your server a request that looks like an attack, and the log can't tell. No case is known. Whoever must never be locked out belongs on the never-ban list
+- **Guessing over very many addresses** with a few tries each stays below every limit. Account lockout and long passwords help against it
+- **File sharing (SMB):** only a few real failed sign-ins were tried, the other tests use made-up events
 - **`rdp-guess` may never find anything.** It needs event 140 of Remote Desktop, which Windows doesn't always write. `logon-guess` finds the same attempts in the Security log
 - An event log that is overwritten quickly loses events while the service is stopped. A larger log helps
-- The warning that IIS writes no logs, because "HTTP Logging" isn't installed, was never seen on a real server without it
-- Made for Windows Server 2019 to 2025, and tried on 2022 only. `logbouncer scan` also runs on Server 2012 R2, the service was never tried there
+- Made for Windows Server 2019 to 2025, and tried on 2019, 2022 and 2025. On 2019 and 2025 that was without real visitors and without SQL Server. `logbouncer scan` also runs on Server 2012 R2, but it isn't a supported system

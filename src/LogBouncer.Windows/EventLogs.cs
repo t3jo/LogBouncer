@@ -40,7 +40,7 @@ public sealed class EventLogs : IEventLogs
         while (reader.ReadEvent() is { } e)
         {
             RawEvent raw;
-            using (e) raw = new RawEvent(e.RecordId ?? 0, TimeOf(e), e.Id, e.ProviderName ?? "", ValuesOf(e));
+            using (e) raw = new RawEvent(e.RecordId ?? 0, TimeOf(e), e.Id, e.ProviderName ?? "", ValuesOf(e)) { UserSid = e.UserId?.Value };
             yield return raw;
         }
     }

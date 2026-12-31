@@ -40,7 +40,7 @@
             <TextBox Text="{Binding Methods, Mode=OneWay}" Style="{StaticResource SelectableText}" AutomationProperties.Name="{l:Text Caller_Methods}" />
         </StackPanel>
         <Grid Grid.Row="1"><Border Style="{StaticResource Card}" Padding="4">
-        <DataGrid ItemsSource="{Binding Paths}" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" HeadersVisibility="Column" GridLinesVisibility="None" CanUserReorderColumns="False" CanUserResizeRows="False" EnableRowVirtualization="True" AutomationProperties.Name="{l:Text Caller_Paths}">
+        <DataGrid ColumnHeaderStyle="{StaticResource ColumnHeader}" ItemsSource="{Binding Paths}" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" HeadersVisibility="Column" GridLinesVisibility="None" CanUserReorderColumns="False" CanUserResizeRows="False" EnableRowVirtualization="True" AutomationProperties.Name="{l:Text Caller_Paths}">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="{l:Text Column_Requests}" Binding="{Binding Requests, Converter={StaticResource Number}}" Width="90" ElementStyle="{StaticResource NumberCell}" MinWidth="90" />
                 <DataGridTextColumn Header="{l:Text Caller_Paths}" Binding="{Binding Text}" Width="*" ElementStyle="{StaticResource MonoCell}" MinWidth="180" />
@@ -48,7 +48,7 @@
         </DataGrid>
     </Border></Grid>
         <Grid Grid.Row="2" Margin="0,8,0,0"><Border Style="{StaticResource Card}" Padding="4">
-        <DataGrid ItemsSource="{Binding Agents}" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" HeadersVisibility="Column" GridLinesVisibility="None" CanUserReorderColumns="False" CanUserResizeRows="False" EnableRowVirtualization="True" AutomationProperties.Name="{l:Text Column_Agent}">
+        <DataGrid ColumnHeaderStyle="{StaticResource ColumnHeader}" ItemsSource="{Binding Agents}" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" HeadersVisibility="Column" GridLinesVisibility="None" CanUserReorderColumns="False" CanUserResizeRows="False" EnableRowVirtualization="True" AutomationProperties.Name="{l:Text Column_Agent}">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="{l:Text Column_Requests}" Binding="{Binding Requests, Converter={StaticResource Number}}" Width="90" ElementStyle="{StaticResource NumberCell}" MinWidth="90" />
                 <DataGridTextColumn Header="{l:Text Column_Agent}" Binding="{Binding Text}" Width="*" ElementStyle="{StaticResource MonoCell}" MinWidth="180" />

@@ -31,6 +31,6 @@ public sealed partial class TextsTests
         Assert.Equal("Plain text {0}", Control.ServiceMessage.Plain("Plain text {0}").ToString());
     }
 
-    [GeneratedRegex("\"((?:Problem|Settings|RuleFile|Iis|Skip|Pause|Done|Error|Service|Scan|Evidence)_\\w*)\"")]
+    [GeneratedRegex("\"((?:Problem|Settings|RuleFile|Iis|Skip|Pause|Done|Error|Service|Scan|Evidence|Event)_\\w*)\"")]
     private static partial Regex Code();
 }

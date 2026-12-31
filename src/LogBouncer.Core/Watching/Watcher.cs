@@ -51,6 +51,7 @@ public sealed class Watcher : IDisposable
     private readonly TimeProvider _time;
     private readonly ILoggerFactory _loggers;
     private readonly ILogger<Watcher> _logger;
+    private readonly ServiceEvents? _report;
     private readonly Store _store;
     private readonly SettingsSource _settings;
     private readonly FirewallBans _firewall;
@@ -72,13 +73,19 @@ public sealed class Watcher : IDisposable
     private DateOnly _cleaned;
     private string _lastServerIp = "";
     private long _requests;
+
+    /// <summary>What <see cref="_events"/> read up to the last complete step, and by source, what those before it read.</summary>
+    private IReadOnlyList<EventProgress> _eventsRead = [];
+    private readonly Dictionary<string, (long Events, long NoAddress)> _eventsReadBefore = [];
     private DateTime? _newest;
     private bool _more;
     private string? _error, _connectionError;
     private IReadOnlyList<ServiceMessage> _problems = [];
 
-    public Watcher(WatcherOptions options, MachineServices machine, TimeProvider time, ILoggerFactory loggers)
+    /// <param name="report">Entries in the Windows Event Log. A run in a console and the demo have none.</param>
+    public Watcher(WatcherOptions options, MachineServices machine, TimeProvider time, ILoggerFactory loggers, ServiceEvents? report = null)
     {
+        _report = report;
         (_options, _machine, _time, _loggers, _logger) = (options, machine, time, loggers, loggers.CreateLogger<Watcher>());
         _startedUtc = Now;
         _store = new Store(Path.Combine(options.DataFolder, DatabaseName));
@@ -156,7 +163,7 @@ public sealed class Watcher : IDisposable
         if (IsDue(ref _settingsRead, SettingsEvery)) RefreshSettings();
         if (IsDue(ref _sitesRead, SitesEvery)) ReadSites();
 
-        if (_names.Refresh()) _bans.SetNames(_names.Addresses, _names.IsPending);
+        RefreshNames();
 
         // Requests, events, bans and positions are saved together: a crash can't lose or repeat a request.
         _store.InTransaction(() =>
@@ -168,14 +175,17 @@ public sealed class Watcher : IDisposable
             _bans.Tick();
             if (IsDue(ref _sharedSaved, SharedEvery)) _store.SetState(SharedKey, _shared.Save(Now, Now.AddDays(-_settings.Current.Settings.EvidenceDays)));
         });
+        _eventsRead = _events.Progress();
         _firewall.Sync(_bans.Banned);
         CloseConnections();
 
         if (DateOnly.FromDateTime(Now) is var today && today != _cleaned)
         {
             _bans.Clean();
+            _store.DeleteLimitsBefore(Now - 2 * RuleLoader.MaxWindow);
             _cleaned = today;
         }
+        _report?.Bans(_bans.Brake, _bans.PausedSince is not null);
         if (IsDue(ref _healthRead, HealthEvery)) CheckHealth();
         return _more;
     }
@@ -218,12 +228,16 @@ public sealed class Watcher : IDisposable
     {
         var ip = IpKey.From(e.ClientIp);
         if (_bans.IsForgotten(ip, e.TimeUtc)) return false;
-        _engine.Process(e, ip, _hits);
+        _engine.Process(e, ip, _hits, replay);
         if (replay) return false;
 
         _bans.Saw(ip, e.TimeUtc);
         foreach (var (rule, triggered) in _hits)
-            if (triggered) _bans.Handle(e, ip, rule);
+        {
+            if (!triggered) continue;
+            if (RuleEngine.MustRemember(rule)) _store.Save(new LimitMark(rule.Id, rule.Fingerprint, ip, e.TimeUtc));
+            _bans.Handle(e, ip, rule);
+        }
         return true;
     }
 
@@ -242,7 +256,9 @@ public sealed class Watcher : IDisposable
         var events = new EventFollower(_machine.EventLogs, Longest(ofIis: false), _time, _store.EventCheckpoints());
         events.Follow(EventSources.All.Where(s => rules.Any(r => r.Source == s.Name)));
         _shared.UseRules(rules);
-        return (bans, new RuleEngine(rules), follower, events);
+        var engine = new RuleEngine(rules);
+        engine.Resume(_store.Limits());
+        return (bans, engine, follower, events);
     }
 
     /// <summary>Only the marks are saved. The counters of the last day begin empty.</summary>
@@ -263,7 +279,15 @@ public sealed class Watcher : IDisposable
         _follower.Dispose();
         (_bans, _engine, _follower, _events) = Load();
         _lastServerIp = "";
+        foreach (var read in _eventsRead)
+        {
+            var before = ReadBefore(read);
+            _eventsReadBefore[read.Source.Name] = (before.Events + read.Events, before.NoAddress + read.NoAddress);
+        }
+        _eventsRead = [];
     }
+
+    private (long Events, long NoAddress) ReadBefore(EventProgress source) => _eventsReadBefore.GetValueOrDefault(source.Source.Name);
 
     /// <summary>After a failed step, memory may be ahead of the database.</summary>
     private void Recover()
@@ -277,6 +301,11 @@ public sealed class Watcher : IDisposable
         {
             _logger.LogError(ex, "Reading the database failed");
         }
+    }
+
+    private void RefreshNames()
+    {
+        if (_names.Refresh()) _bans.SetNames(_names.Addresses, _names.IsPending);
     }
 
     private void RefreshSettings()
@@ -349,6 +378,7 @@ public sealed class Watcher : IDisposable
         foreach (var problem in problems.Except(_problems)) _logger.LogWarning("{Problem}", problem);
         foreach (var solved in _problems.Except(problems)) _logger.LogInformation("Solved: {Problem}", solved);
         _problems = problems;
+        _report?.Problems(problems);
     }
 
     private List<ServiceMessage> FindProblems()
@@ -443,6 +473,10 @@ public sealed class Watcher : IDisposable
                 return Change(() => { _bans.Resume(); return ServiceMessage.Of("Done_Resumed"); });
             case ControlCommand.Ban: return Ban(request);
             case ControlCommand.GetSettings: return new ControlResponse { Settings = _settings.View(_bans.AlwaysProtected) };
+            case ControlCommand.LookUpNames:
+                if (!_names.LookAgain()) return new ControlResponse { Message = ServiceMessage.Of("Done_NothingChanged") };
+                RefreshNames(); // starts it; the loop takes the answers over
+                return new ControlResponse { Message = ServiceMessage.Of("Done_LookingUp") };
             case ControlCommand.SaveSettings when request.Settings is { } settings:
                 return ChangeFiles(_settings.Save(settings, request.Revision), "Done_Saved");
             case ControlCommand.GetRules: return new ControlResponse { Rules = Rules() };
@@ -541,7 +575,7 @@ public sealed class Watcher : IDisposable
             PauseReason = _bans.PauseReason is not { } reason ? null : reason.StartsWith("Pause_", StringComparison.Ordinal) ? ServiceMessage.Of(reason) : ServiceMessage.Plain(reason),
             Brake = _bans.Brake.ToString(),
             Sites = [.. _follower.Progress().Select(p => new SiteStatus(p.Site, p.Path, p.LastEventUtc))],
-            EventSources = [.. _events.Progress().Select(p => new EventSourceStatus(p.Source.Name, p.Source.Log, p.State, p.LastEventUtc, p.Events, p.NoAddress, p.Error))],
+            EventSources = [.. _events.Progress().Select(p => new EventSourceStatus(p.Source.Name, p.Source.Log, p.State, p.LastEventUtc, ReadBefore(p).Events + p.Events, ReadBefore(p).NoAddress + p.NoAddress, p.Error))],
             Requests = _requests,
             EnforcedRules = enforced,
             ObservedRules = rules.Count - enforced.Length,

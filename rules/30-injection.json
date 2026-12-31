@@ -40,6 +40,32 @@
       "ban": { "startAt": "24h" }
     },
     {
+      // inject-command finds these words when they are written openly. parseInt(java.lang.String) is a normal search, so "T(" must stand alone.
+      "id": "inject-hidden",
+      "group": "injection",
+      "description": "Command or template injection that hides its words",
+      "match": { "any": [
+        { "field": "url", "contains": [ "${IFS}", "/$(pwd)/" ] },
+        { "field": "uri", "startsWith": "/@fs/" },
+        { "all": [ { "field": "url", "contains": [ "${", "$(", "T(java" ] }, { "field": "url", "regex": "\\$\\{[^}]{0,20}\\$\\{[^}]{0,40}:|(?:^|[^A-Za-z0-9_])T\\(java\\.lang\\.|\\$\\((?:wget|curl|whoami|nslookup)\\b" } ] },
+        { "all": [ { "field": "userAgent", "contains": "${" }, { "field": "userAgent", "regex": "\\$\\{[^}]{0,20}\\$\\{[^}]{0,40}:" } ] }
+      ] },
+      "trigger": { "count": 1, "window": "10m" },
+      "ban": { "startAt": "24h" }
+    },
+    {
+      // The address has to be the target of a request, with a path behind it. A search for the address alone is normal.
+      "id": "inject-metadata",
+      "group": "injection",
+      "description": "Wants the server to fetch the passwords of its cloud (metadata address in the URL)",
+      "match": { "all": [
+        { "field": "url", "contains": [ "169.254.", "100.100.100.200", "metadata.google", "a9fe", "fd00:ec2", "2852039166" ] }, // quick, for the many others
+        { "field": "url", "regex": "[/=@]\\[?(?:169\\.254\\.169\\.254|169\\.254\\.170\\.2|100\\.100\\.100\\.200|metadata\\.google\\.internal|[0:]*:ffff:a9fe:a9fe|fd00:ec2::254|2852039166|0xa9fea9fe)\\]?(?::\\d+)?/[a-z]" }
+      ] },
+      "trigger": { "count": 1, "window": "10m" },
+      "ban": { "startAt": "24h" }
+    },
+    {
       "id": "inject-script",
       "group": "injection",
       "description": "Cross-site scripting",

@@ -56,7 +56,7 @@ internal static partial class CommandLine
               --since <date|time>          Only requests since then (UTC)
               --rules <path>               Your own rule file or folder instead of the built-in rules
 
-        logbouncer events [options]        Failed sign-ins in the Windows Event Log (needs "Run as administrator")
+        logbouncer events [options]        Failed sign-ins, installations and more in the Windows Event Log (needs "Run as administrator")
             What the event rules find. Only numbers: no addresses and no user names, so it can be shared.
               --since <date|time>          Only events since then (UTC). Default: 1d
               --rules <path>               Your own rule file or folder instead of the built-in rules

@@ -40,6 +40,34 @@ public sealed class EventWatcherTests
         Assert.EndsWith("-guess", ban.Rule);
     }
 
+    /// <summary>The status says "since the service started". A changed rule file makes a new follower, which begins at zero.</summary>
+    [Fact]
+    public void The_numbers_read_go_on_when_rules_change()
+    {
+        using var h = new WatcherHarness();
+        (long, long) Read() => h.Status().EventSources.Where(e => e.Source == "ssh").Select(e => (e.Events, e.NoAddress)).Single();
+        void Save(string name)
+        {
+            const string rule = """{ "version": 1, "rules": [ { "id": "NAME", "source": "ssh", "match": { "field": "event", "equals": 4 }, "trigger": { "count": 90, "window": "5m" } } ] }""";
+            Assert.Null(h.Watcher.Answer(new ControlRequest { Command = ControlCommand.SaveRuleFile, FileName = name + ".json", FileText = rule.Replace("NAME", name) }).Error);
+            h.Run();
+        }
+        Fail(h, "ssh", 3);
+        h.Run();
+        Assert.Equal((3, 0), Read());
+        Save("one");
+        Assert.Equal((3, 0), Read()); // read again for the counters, but not counted again
+        Fail(h, "ssh", 2);
+        h.Run();
+        Assert.Equal((5, 0), Read());
+        Save("two");
+        Save("three");
+        Assert.Equal((5, 0), Read());
+        h.Restart();
+        h.Run();
+        Assert.Equal((0, 0), Read());
+    }
+
     [Theory]
     [MemberData(nameof(Sources))]
     public void An_enforced_rule_bans_at_its_limit_and_not_before(string source)
@@ -487,8 +515,61 @@ public sealed class EventWatcherTests
 
         var scan = new LogScanner(RuleLoader.LoadDefaults().Rules, new ScanOptions { Top = 1000 }).Scan(h.Folder.Path("W3SVC1"));
         Assert.Equal(scan.WouldBan.Select(b => (b.Ip, b.Bans, b.FirstUtc)).OrderBy(b => b.Ip, StringComparer.Ordinal), live);
-        Assert.Contains(scan.Warnings, w => w.EndsWith("not IIS logs: 8", StringComparison.Ordinal));
+        Assert.Contains(scan.Warnings, w => w.EndsWith("not IIS logs: 12", StringComparison.Ordinal));
         Assert.DoesNotContain(scan.Rules, r => r.Id == "ssh-guess");
+    }
+
+    /// <summary>
+    /// The ban lasts an hour and the window a day, so the old names are still in the window when the ban ends. After a restart
+    /// they are read again and must not lead to a second ban together with a few new ones. The first names have left the window by
+    /// then: with all 20, the count would reach the limit again while reading, and nobody would notice the mistake.
+    /// </summary>
+    [Theory]
+    [InlineData("203.0.113.7", false)]
+    [InlineData("203.0.113.7", true)]
+    [InlineData("2001:db8::7", true)]
+    public void Names_that_led_to_a_ban_do_not_count_for_the_next_one(string ip, bool restart)
+    {
+        using var h = new WatcherHarness();
+        var name = 0;
+        void Guess(int count, int minutesApart)
+        {
+            for (var i = 0; i < count; i++)
+            {
+                h.Events.Add("ssh", h.Time.GetUtcNow().UtcDateTime, TestEvents.SshFailed(ip, $"name{name++}"));
+                h.Run(TimeSpan.FromMinutes(minutesApart));
+            }
+        }
+        BanEntry[] Slow() => [.. h.Bans(observed: true, all: true).Where(b => b.Rule == "ssh-names-slow")];
+
+        Guess(20, 20);
+        Assert.Single(Slow());
+        h.Run(TimeSpan.FromHours(19));
+        if (restart) h.Restart();
+        Guess(19, 7);
+        Assert.Single(Slow());
+        if (restart) h.Restart();
+        Guess(1, 7); // these are 20 new ones
+        Assert.Equal(2, Slow().Length);
+    }
+
+    [Fact]
+    public void Remembered_limits_are_deleted_in_time()
+    {
+        using var h = new WatcherHarness();
+        for (var i = 0; i < 20; i++) h.Events.Add("ssh", h.Time.GetUtcNow().UtcDateTime.AddSeconds(i), TestEvents.SshFailed(user: $"name{i}"));
+        h.Run(TimeSpan.FromMinutes(1));
+        int Count()
+        {
+            h.Restart();
+            using var store = new LogBouncer.Core.Storage.Store(Path.Combine(h.Data, Watcher.DatabaseName));
+            return store.Limits().Count;
+        }
+        Assert.Equal(1, Count()); // the rules of an hour need none
+        h.Run(TimeSpan.FromDays(1));
+        Assert.Equal(1, Count());
+        h.Run(TimeSpan.FromDays(2));
+        Assert.Equal(0, Count());
     }
 
     // --- logbouncer events

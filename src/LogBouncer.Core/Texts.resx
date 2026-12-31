@@ -7,6 +7,7 @@
   <data name="Done_Banned" xml:space="preserve"><value>{0} is banned for {1}.</value></data>
   <data name="Done_Banned64" xml:space="preserve"><value>{0} is banned for {1}: all addresses in this range, because one IPv6 customer can use any of them.</value></data>
   <data name="Done_Enforced" xml:space="preserve"><value>{0} bans from now on.</value></data>
+  <data name="Done_LookingUp" xml:space="preserve"><value>The DNS cache of Windows is being cleared and the names are looked up again. That takes a few seconds.</value></data>
   <data name="Done_NotBanned" xml:space="preserve"><value>{0} was not banned. Its counters were reset.</value></data>
   <data name="Done_NothingChanged" xml:space="preserve"><value>Nothing had to be changed.</value></data>
   <data name="Done_Observed" xml:space="preserve"><value>{0} only observes now. Bans it already made stay until they are over.</value></data>
@@ -57,6 +58,12 @@
   <data name="Example_AgentText" xml:space="preserve"><value>Names itself as an attack tool</value></data>
   <data name="Example_Login" xml:space="preserve"><value>Many logins from one address</value></data>
   <data name="Example_LoginText" xml:space="preserve"><value>Many POSTs to the login page. Set it for your own login URL</value></data>
+  <data name="Event_Failed" xml:space="preserve"><value>The service can't run: {0}</value></data>
+  <data name="Event_LeftOut" xml:space="preserve"><value>{0} problems within an hour. The next ones are not written here. See "logbouncer status".</value></data>
+  <data name="Event_Resumed" xml:space="preserve"><value>New bans are on again.</value></data>
+  <data name="Event_Solved" xml:space="preserve"><value>Solved: {0}</value></data>
+  <data name="Event_Started" xml:space="preserve"><value>LogBouncer {0} started.</value></data>
+  <data name="Event_Stopped" xml:space="preserve"><value>LogBouncer stopped. Bans that run stay in Windows Firewall.</value></data>
   <data name="Example_Logons" xml:space="preserve"><value>Failed Windows logons, many user names</value></data>
   <data name="Example_LogonsText" xml:space="preserve"><value>Failed Windows logons with 10 different unknown user names</value></data>
   <data name="Example_NotFound" xml:space="preserve"><value>Many missing pages</value></data>
@@ -122,6 +129,7 @@
   <data name="Problem_FirewallState" xml:space="preserve"><value>The firewall's state can't be read: {0}</value></data>
   <data name="Problem_GroupPolicy" xml:space="preserve"><value>Group Policy controls the firewall and may ignore local rules, so bans may have no effect.</value></data>
   <data name="Problem_IisConfiguration" xml:space="preserve"><value>The IIS configuration can't be read: {0}</value></data>
+  <data name="Problem_DnsCache" xml:space="preserve"><value>The DNS cache of Windows can't be cleared, so names in "neverBan" may still have old addresses. The log says why.</value></data>
   <data name="Problem_LastGood" xml:space="preserve"><value>Because of that, the last good settings are active.</value></data>
   <data name="Problem_Leaks" xml:space="preserve"><value>Banned IPs still get requests through. An IPv6 connection that was open before the ban can go on until it closes. If this lasts, the bans may not work: test with Test-OpenConnection.ps1.</value></data>
   <data name="Problem_LogFolderMissing" xml:space="preserve"><value>The log folder {0} doesn't exist.</value></data>

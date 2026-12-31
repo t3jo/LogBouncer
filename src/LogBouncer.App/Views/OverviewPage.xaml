@@ -77,7 +77,7 @@
             </Grid>
             <Border Style="{StaticResource Card}" Padding="8" Margin="0,0,0,16">
                 <Grid>
-                    <DataGrid ItemsSource="{Binding LatestBans}" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" HeadersVisibility="Column" GridLinesVisibility="None" CanUserReorderColumns="False" CanUserResizeRows="False" EnableRowVirtualization="True" x:Name="LatestList" AutomationProperties.Name="{l:Text Overview_LatestBans}" PreviewMouseWheel="OnListWheel" Visibility="{Binding LatestBans.Count, Converter={StaticResource Visible}}">
+                    <DataGrid ColumnHeaderStyle="{StaticResource ColumnHeader}" ItemsSource="{Binding LatestBans}" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" HeadersVisibility="Column" GridLinesVisibility="None" CanUserReorderColumns="False" CanUserResizeRows="False" EnableRowVirtualization="True" x:Name="LatestList" AutomationProperties.Name="{l:Text Overview_LatestBans}" PreviewMouseWheel="OnListWheel" Visibility="{Binding LatestBans.Count, Converter={StaticResource Visible}}">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="{l:Text Column_Ip}" Binding="{Binding Ip}" Width="150" ElementStyle="{StaticResource MonoCell}" MinWidth="150" />
                             <DataGridTemplateColumn Header="{l:Text Column_From}" Width="155" MinWidth="155" SortMemberPath="FromUtc">
@@ -107,7 +107,7 @@
                 <TextBlock Text="{l:Text Overview_Skipped}" Style="{StaticResource SectionTitle}" />
                 <TextBlock Text="{l:Text Overview_SkippedHint}" Style="{StaticResource Secondary}" Margin="0,2,0,8" />
                 <Border Style="{StaticResource Card}" Padding="8" Margin="0,0,0,16">
-                    <DataGrid ItemsSource="{Binding Skipped}" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" HeadersVisibility="Column" GridLinesVisibility="None" CanUserReorderColumns="False" CanUserResizeRows="False" EnableRowVirtualization="True" AutomationProperties.Name="{l:Text Overview_Skipped}" PreviewMouseWheel="OnListWheel">
+                    <DataGrid ColumnHeaderStyle="{StaticResource ColumnHeader}" ItemsSource="{Binding Skipped}" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" HeadersVisibility="Column" GridLinesVisibility="None" CanUserReorderColumns="False" CanUserResizeRows="False" EnableRowVirtualization="True" AutomationProperties.Name="{l:Text Overview_Skipped}" PreviewMouseWheel="OnListWheel">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="{l:Text Column_Ip}" Binding="{Binding Ip}" Width="150" ElementStyle="{StaticResource MonoCell}" MinWidth="150" />
                             <DataGridTextColumn Header="{l:Text Column_Times}" Binding="{Binding Count, Converter={StaticResource Number}}" Width="70" ElementStyle="{StaticResource NumberCell}" MinWidth="70" />
@@ -127,7 +127,7 @@
     
             <TextBlock Text="{l:Text Overview_Sites}" Style="{StaticResource SectionTitle}" Margin="0,0,0,8" />
             <Border Style="{StaticResource Card}" Padding="8">
-                <DataGrid ItemsSource="{Binding Sites}" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" HeadersVisibility="Column" GridLinesVisibility="None" CanUserReorderColumns="False" CanUserResizeRows="False" EnableRowVirtualization="True" AutomationProperties.Name="{l:Text Overview_Sites}" PreviewMouseWheel="OnListWheel">
+                <DataGrid ColumnHeaderStyle="{StaticResource ColumnHeader}" ItemsSource="{Binding Sites}" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" HeadersVisibility="Column" GridLinesVisibility="None" CanUserReorderColumns="False" CanUserResizeRows="False" EnableRowVirtualization="True" AutomationProperties.Name="{l:Text Overview_Sites}" PreviewMouseWheel="OnListWheel">
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="{l:Text Column_Site}" Binding="{Binding Site}" Width="110" ElementStyle="{StaticResource Cell}" MinWidth="110" />
                         <DataGridTemplateColumn Header="{l:Text Column_LastRequest}" Width="160" MinWidth="160" SortMemberPath="LastRequestUtc">
@@ -146,7 +146,7 @@
                 <TextBlock Text="{l:Text Overview_EventLogs}" Style="{StaticResource SectionTitle}" />
                 <TextBlock Text="{l:Text Overview_EventLogsHint}" Style="{StaticResource Secondary}" TextWrapping="Wrap" Margin="0,2,0,8" />
                 <Border Style="{StaticResource Card}" Padding="8">
-                    <DataGrid ItemsSource="{Binding EventLogs}" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" HeadersVisibility="Column" GridLinesVisibility="None" CanUserReorderColumns="False" CanUserResizeRows="False" EnableRowVirtualization="True" x:Name="EventLogList" AutomationProperties.Name="{l:Text Overview_EventLogs}" PreviewMouseWheel="OnListWheel">
+                    <DataGrid ColumnHeaderStyle="{StaticResource ColumnHeader}" ItemsSource="{Binding EventLogs}" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" HeadersVisibility="Column" GridLinesVisibility="None" CanUserReorderColumns="False" CanUserResizeRows="False" EnableRowVirtualization="True" x:Name="EventLogList" AutomationProperties.Name="{l:Text Overview_EventLogs}" PreviewMouseWheel="OnListWheel">
                         <DataGrid.Columns>
                             <DataGridTemplateColumn Header="{l:Text Column_EventLog}" Width="140" MinWidth="140" SortMemberPath="Name">
                                 <DataGridTemplateColumn.CellTemplate>

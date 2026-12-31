@@ -27,6 +27,9 @@ internal sealed class DemoService : IServiceClient, IDisposable, IFirewall, ICon
     /// <summary>By the log's name. Made before the watcher starts and never changed.</summary>
     private readonly Dictionary<string, RawEvent[]> _events = [];
     private readonly string _state;
+
+    /// <summary>The kiosk's name points to another address once the DNS cache was cleared.</summary>
+    private volatile bool _moved;
     private Watcher _watcher = null!;
     private Task _run = Task.CompletedTask;
 
@@ -199,6 +202,11 @@ internal sealed class DemoService : IServiceClient, IDisposable, IFirewall, ICon
     SiteList ISiteSource.Read() => new([.. new[] { "W3SVC1", "W3SVC2", "W3SVC6" }.Select(s => new LogFolder(s, Logs(s)))], []);
     MachineAddresses IMachineAddresses.Read() => new([IPAddress.Parse("192.0.2.1")], [IPAddress.Parse("192.0.2.254")]);
     IReadOnlyCollection<IPAddress> IActiveAdmins.Read() => [IPAddress.Parse("192.0.2.99")];
-    Task<IReadOnlyList<IPAddress>> INameLookup.LookupAsync(string name, CancellationToken cancellationToken) => Task.FromResult<IReadOnlyList<IPAddress>>([IPAddress.Parse("198.51.100.30")]);
+    Task<IReadOnlyList<IPAddress>> INameLookup.LookupAsync(string name, CancellationToken cancellationToken) => Task.FromResult<IReadOnlyList<IPAddress>>([IPAddress.Parse(_moved ? "198.51.100.31" : "198.51.100.30")]);
+    Task INameLookup.ForgetAsync(CancellationToken cancellationToken)
+    {
+        _moved = true;
+        return Task.CompletedTask;
+    }
 }
 #endif
