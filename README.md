@@ -98,16 +98,24 @@ logbouncer rules export my-rules
 logbouncer rules check my-rules
 logbouncer scan C:\inetpub\logs\LogFiles --rules my-rules
 ```
+`my-rules` is a folder here. A single file works too, with its full name: `logbouncer rules check my-rules\my-login.json`.
+
+A rule file has a `version`, always 1, and a list of `rules`, also when there is only one:
 ```json
 {
-  "id": "login-post",
-  "group": "login",
-  "match": { "all": [
-    { "field": "method", "equals": "POST" },
-    { "field": "uri", "regex": "/login\\.aspx$" }
-  ] },
-  "trigger": { "count": 100, "window": "10m" },
-  "ban": { "startAt": "1h" }
+  "version": 1,
+  "rules": [
+    {
+      "id": "login-post",
+      "group": "login",
+      "match": { "all": [
+        { "field": "method", "equals": "POST" },
+        { "field": "uri", "regex": "/login\\.aspx$" }
+      ] },
+      "trigger": { "count": 100, "window": "10m" },
+      "ban": { "startAt": "1h" }
+    }
+  ]
 }
 ```
 - **Source:** `"source"` says which log the rule reads. Without it, IIS. For the Event Log: `rdp`, `windows-logon`, `smb`, `sql`, `ssh`; `rules/60-event-log.json` has examples. The Tester reads the event logs of the server it runs on; with another folder chosen, and in `logbouncer scan`, event rules are left out
