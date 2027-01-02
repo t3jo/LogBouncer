@@ -18,6 +18,35 @@ public sealed record SkippedItem(string Ip, string Rule, string Reason, DateTime
     public override string ToString() => $"{Ip}, {Rule}, {Reason}";
 }
 
+/// <summary>A web site whose log is read. Only texts, so that two rows can be compared.</summary>
+/// <param name="Bindings">The names of the site, each once. Empty when the service doesn't know them.</param>
+/// <param name="AllBindings">One for each line, with protocol and port. Null when there are none.</param>
+public sealed record SiteRow(string Site, string Path, DateTime? LastRequestUtc, string Bindings, string? AllBindings)
+{
+    /// <summary>More lines would not fit on a small screen.</summary>
+    private const int MostLines = 25;
+
+    public static SiteRow Of(SiteStatus s)
+    {
+        var lines = s.Bindings.Take(MostLines).Select(LineOf).ToList();
+        if (s.Bindings.Count > MostLines) lines.Add(T.Get("Binding_More", T.Number(s.Bindings.Count - MostLines)));
+        return new SiteRow(s.Site, s.Path, s.LastRequestUtc, string.Join(", ", s.Bindings.Select(NameOf).Distinct(StringComparer.OrdinalIgnoreCase)),
+            lines.Count == 0 ? null : string.Join(Environment.NewLine, lines));
+    }
+
+    /// <summary>As people type it: the port only when a browser needs it.</summary>
+    private static string NameOf(SiteBinding b)
+    {
+        var isUsual = b.Port == (b.Protocol == "https" ? 443 : 80);
+        if (b.Host is null) return isUsual ? T.Get("Binding_Any") : T.Get("Binding_AnyOnPort", b.Port);
+        return isUsual ? b.Host : $"{b.Host}:{b.Port}";
+    }
+
+    private static string LineOf(SiteBinding b) => b.Host is null ? T.Get("Binding_AnyLine", b.Protocol, b.Port) : $"{b.Protocol}://{b.Host}:{b.Port}";
+
+    public override string ToString() => Bindings.Length == 0 ? Site : $"{Site}, {Bindings}";
+}
+
 /// <summary>An event log that active rules read.</summary>
 /// <param name="Failures">Null when the log isn't read: a zero would look like an answer.</param>
 public sealed record EventLogItem(string Name, string Log, DateTime? LastUtc, long? Failures, long? NoAddress, string State)
@@ -63,7 +92,7 @@ public sealed partial class OverviewViewModel(AppServices services) : PageViewMo
     public BulkObservableCollection<ProblemItem> Problems { get; } = [];
     public BulkObservableCollection<BanRow> LatestBans { get; } = [];
     public BulkObservableCollection<SkippedItem> Skipped { get; } = [];
-    public BulkObservableCollection<SiteStatus> Sites { get; } = [];
+    public BulkObservableCollection<SiteRow> Sites { get; } = [];
 
     /// <summary>Empty when no active rule reads one.</summary>
     public BulkObservableCollection<EventLogItem> EventLogs { get; } = [];
@@ -77,7 +106,7 @@ public sealed partial class OverviewViewModel(AppServices services) : PageViewMo
         WaitingText = status.WaitingBans == 0 ? "" : T.Count("Overview_Waiting", status.WaitingBans);
         Refill(Problems, status.Problems.Select(ItemOf));
         Refill(Skipped, status.Skipped.Select(s => new SkippedItem(s.Ip, s.Rule, T.Of(s.Reason), s.LastUtc, s.Count)));
-        Refill(Sites, status.Sites);
+        Refill(Sites, status.Sites.Select(SiteRow.Of));
         Refill(EventLogs, status.EventSources.Select(EventLogItem.Of));
     }
 

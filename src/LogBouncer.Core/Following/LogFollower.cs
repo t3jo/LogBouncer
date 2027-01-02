@@ -4,7 +4,15 @@ namespace LogBouncer.Core.Following;
 
 /// <summary>The log folder of a site.</summary>
 /// <param name="Site">The name rules and reports use: W3SVC1.</param>
-public sealed record LogFolder(string Site, string Path);
+public sealed record LogFolder(string Site, string Path)
+{
+    /// <summary>Empty when nobody knows them: the folder is from settings.json, or holds one log for all sites.</summary>
+    public IReadOnlyList<SiteBinding> Bindings { get; init; } = [];
+}
+
+/// <summary>One way to reach a site, from the configuration of IIS.</summary>
+/// <param name="Host">The host name, or the address if only that is set. Null: any name.</param>
+public sealed record SiteBinding(string Protocol, string? Host, int Port);
 
 /// <param name="replay">The request was handled before a restart. It only fills the counters again.</param>
 public delegate void FollowedEvent(IisLogEvent e, bool replay);
@@ -15,7 +23,7 @@ public readonly record struct PollResult(int Events, bool More);
 
 /// <param name="Error">Why the folder or a file in it couldn't be read, or null.</param>
 /// <param name="Unusable">The newest log has no time, c-ip or cs-uri-stem column.</param>
-public sealed record SiteProgress(string Site, string Path, DateTime? LastEventUtc, long Malformed, IReadOnlySet<string> Columns, bool Unusable, string? Error);
+public sealed record SiteProgress(string Site, string Path, IReadOnlyList<SiteBinding> Bindings, DateTime? LastEventUtc, long Malformed, IReadOnlySet<string> Columns, bool Unusable, string? Error);
 
 /// <summary>
 /// Reads new requests from the logs of all sites, in time order, as IIS writes them. Together with the saved checkpoints, a
@@ -95,7 +103,7 @@ public sealed class LogFollower(DateTime sinceUtc, TimeSpan warmUp, TimeProvider
         {
             var files = _files.Values.Where(f => IsIn(f, folder.Path)).ToArray();
             var newest = _newest.GetValueOrDefault(folder.Path);
-            return new SiteProgress(folder.Site, folder.Path, files.Max(f => f.LastEventUtc), files.Sum(f => f.Malformed + f.TooLong),
+            return new SiteProgress(folder.Site, folder.Path, folder.Bindings, files.Max(f => f.LastEventUtc), files.Sum(f => f.Malformed + f.TooLong),
                 newest?.Columns ?? new HashSet<string>(), newest?.Unusable ?? false, _errors.GetValueOrDefault(folder.Path));
         }),
     ];

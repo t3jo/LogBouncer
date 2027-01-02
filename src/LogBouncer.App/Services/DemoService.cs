@@ -199,7 +199,12 @@ internal sealed class DemoService : IServiceClient, IDisposable, IFirewall, ICon
     void IFirewall.Remove(string name) => _rules.Remove(name);
     IReadOnlyList<ServiceMessage> IFirewall.Problems(bool otherFirewall) => otherFirewall || _state == "empty" ? [] : [ServiceMessage.Of("Problem_FirewallOff", "Public")];
     CloseResult IConnections.Close(IReadOnlyCollection<IpKey> ips) => new(0, 0, null);
-    SiteList ISiteSource.Read() => new([.. new[] { "W3SVC1", "W3SVC2", "W3SVC6" }.Select(s => new LogFolder(s, Logs(s)))], []);
+    SiteList ISiteSource.Read() => new(
+    [
+        new LogFolder("W3SVC1", Logs("W3SVC1")) { Bindings = [new("http", "www.example.com", 80), new("https", "www.example.com", 443), new("https", "shop.example.com", 443)] },
+        new LogFolder("W3SVC2", Logs("W3SVC2")) { Bindings = [new("https", "api.example.com", 8443)] },
+        new LogFolder("W3SVC6", Logs("W3SVC6")) { Bindings = [new("http", null, 80)] },
+    ], []);
     MachineAddresses IMachineAddresses.Read() => new([IPAddress.Parse("192.0.2.1")], [IPAddress.Parse("192.0.2.254")]);
     IReadOnlyCollection<IPAddress> IActiveAdmins.Read() => [IPAddress.Parse("192.0.2.99")];
     Task<IReadOnlyList<IPAddress>> INameLookup.LookupAsync(string name, CancellationToken cancellationToken) => Task.FromResult<IReadOnlyList<IPAddress>>([IPAddress.Parse(_moved ? "198.51.100.31" : "198.51.100.30")]);

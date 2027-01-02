@@ -60,6 +60,25 @@
       "ban": { "startAt": "24h" }
     },
     {
+      // Only names that no page of a site is likely to have, and the command that attackers try first. The name of the page can be
+      // random. A search for "whoami" has another parameter. A shell can answer 404 and work all the same.
+      "id": "scan-webshells-new",
+      "group": "scanner",
+      "description": "Asks for a web shell by a name from the attacks on IIS in December 2026, or sends one the command whoami",
+      "match": { "any": [
+        { "all": [
+          { "field": "uri", "contains": [ "/w", "/_vti_", "/vnrr0x", "/inject_memshell", "/default_jsbg", ".q7x" ] },
+          { "field": "uri", "regex": "/(?:(?:w[0-9a-f]{8}|_vti_[0-9a-f]{6}|win_upd|vnrr0x|inject_memshell)\\.aspx|default_jsbg\\.ashx|[^/]+\\.q7x)$" }
+        ] },
+        { "all": [
+          { "field": "query", "contains": "=whoami" },
+          { "field": "query", "regex": "(?:^|&)(?:c|cmd|command|exec|run)=whoami(?:[ /&]|$)" }
+        ] }
+      ] },
+      "trigger": { "count": 1, "window": "10m" },
+      "ban": { "startAt": "24h" }
+    },
+    {
       "id": "scan-tools",
       "group": "scanner",
       "description": "Names itself as an attack tool in the user agent",

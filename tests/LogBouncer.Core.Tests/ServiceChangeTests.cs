@@ -502,8 +502,10 @@ public sealed class ServiceChangeTests
             return await ControlProtocol.ReadResponseAsync(back, default);
         }
 
+        h.Machine.Sites = h.Machine.Sites with { Folders = [h.Machine.Sites.Folders[0] with { Bindings = [new("https", "www.example.com", 443), new("http", null, 8080)] }] };
         h.Append(PhpScan(1));
         h.Run();
+        Assert.Equal([new("https", "www.example.com", 443), new("http", null, 8080)], (await Send(new ControlRequest { Command = ControlCommand.Status })).Status!.Sites[0].Bindings);
         Assert.Equal(["203.0.113.8", "24h"], (await Send(new ControlRequest { Command = ControlCommand.Ban, Ip = "203.0.113.8", Seconds = 86400 })).Message!.Args);
         var view = (await Send(new ControlRequest { Command = ControlCommand.GetSettings })).Settings!;
         Assert.Contains("10.0.0.5", view.AlwaysProtected);
@@ -519,7 +521,7 @@ public sealed class ServiceChangeTests
         var events = (await Send(new ControlRequest { Command = ControlCommand.Status })).Status!.EventSources;
         Assert.Equal(("rdp", FakeEventLogs.RdpLog, Following.EventLogState.Ready, 1L, 0L), (events[0].Source, events[0].Log, events[0].State, events[0].Events, events[0].NoAddress));
         Assert.Equal(("ssh", Following.EventLogState.Missing, null), (events[4].Source, events[4].State, events[4].LastEventUtc));
-        Assert.Equal((OwnRule.Replace("\"enforce\"", "\"observe\""), 42), (rules.Files[0].Text, rules.Rules.Count));
+        Assert.Equal((OwnRule.Replace("\"enforce\"", "\"observe\""), 47), (rules.Files[0].Text, rules.Rules.Count));
         var inner = (await Send(new ControlRequest { Command = ControlCommand.SaveRuleFile, FileName = "bad.json", FileText = "{ }" })).Error!;
         Assert.Equal(("Error_RuleFileInvalid", "RuleFile_ProblemLine", "RuleFile_NoRules"), (inner.Code, inner.Inner!.Code, inner.Inner.Inner!.Code));
         Assert.Null((await Send(new ControlRequest { Command = ControlCommand.SetEnforced, Rule = "trap", Enforce = false })).Error);

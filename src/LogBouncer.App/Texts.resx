@@ -55,6 +55,10 @@ What led to it: {5}</value></data>
   <data name="Bans_NeverBan" xml:space="preserve"><value>Never ban this address</value></data>
   <data name="Bans_NoMatch" xml:space="preserve"><value>Nothing matches the filter.</value></data>
   <data name="Bans_Period" xml:space="preserve"><value>Period</value></data>
+  <data name="Binding_Any" xml:space="preserve"><value>Any name</value></data>
+  <data name="Binding_AnyLine" xml:space="preserve"><value>{0}, port {1}: any name</value></data>
+  <data name="Binding_AnyOnPort" xml:space="preserve"><value>Any name on port {0}</value></data>
+  <data name="Binding_More" xml:space="preserve"><value>and {0} more</value></data>
   <data name="Caller_Copied" xml:space="preserve"><value>The description was copied.</value></data>
   <data name="Caller_Copy" xml:space="preserve"><value>Copy</value></data>
   <data name="Caller_Count" xml:space="preserve"><value>{0}: {1}</value></data>
@@ -87,6 +91,7 @@ What led to it: {5}</value></data>
   <data name="Column_Addresses" xml:space="preserve"><value>Addresses</value></data>
   <data name="Column_Agent" xml:space="preserve"><value>User agent</value></data>
   <data name="Column_Answers" xml:space="preserve"><value>Answers or reasons</value></data>
+  <data name="Column_Bindings" xml:space="preserve"><value>Bindings</value></data>
   <data name="Column_Entries" xml:space="preserve"><value>Log entries</value></data>
   <data name="Column_Entry" xml:space="preserve"><value>Entry</value></data>
   <data name="Column_Errors" xml:space="preserve"><value>Errors</value></data>

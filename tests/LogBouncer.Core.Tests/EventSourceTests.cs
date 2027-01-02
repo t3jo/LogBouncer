@@ -216,6 +216,11 @@ public sealed class EventSourceTests
     [InlineData("scan-api", "DD13182EDEADBAB4")] // new in 0.5.3-beta
     [InlineData("inject-hidden", "BB70F659CDD14824")] // new in 0.5.3-beta
     [InlineData("inject-metadata", "078E78038D9F5A12")] // new in 0.5.3-beta
+    [InlineData("nemesiis-variants", "126CAC4B79D7A3D0")] // new in 0.5.4-beta
+    [InlineData("nemesiis-probe", "AE7970853E5850F6")] // new in 0.5.4-beta
+    [InlineData("iis2bleed-read", "7EA52565C035E79D")] // new in 0.5.4-beta
+    [InlineData("iis2bleed-files", "E9722B1EE09D7005")] // new in 0.5.4-beta
+    [InlineData("scan-webshells-new", "23DF85AD4EC59C1F")] // new in 0.5.4-beta
     public void Rules_for_IIS_keep_their_fingerprint(string id, string fingerprint) => Assert.Equal(fingerprint, RuleLoader.LoadDefaults().Rules.Single(r => r.Id == id).Fingerprint);
 
     /// <summary>A new rule needs its fingerprint above, or it could change unnoticed.</summary>

@@ -166,7 +166,9 @@ try {
         Assert-That 'The probe is seen, and protected as the server itself' (Wait-Until { (Invoke-Cli status).Text -match "nemesiis-strong\s+the server's own address" } 90)
         # How IIS logs these isn't documented, and a rule only sees what is logged. The addresses don't exist, so they do nothing.
         # Sent as they are: Invoke-WebRequest would tidy up the address first.
-        foreach ($probe in @('iis-path-bypass', '/logbouncer-test/(X(A))/x.ashx/..?\..\x'), @('iis2bleed', '/logbouncer-test/WEB~1.CON')) {
+        foreach ($probe in @('iis-path-bypass', '/logbouncer-test/(X(A))/x.ashx/..?\..\x'), @('iis2bleed', '/logbouncer-test/WEB~1.CON'),
+                @('iis2bleed-files', '/logbouncer-test/WEBCON~1.BAK'), @('nemesiis-probe', '/logbouncer-test/__nm_00000000_00000000.aspz'),
+                @('nemesiis-variants', '/logbouncer-test/%E2%80%9Cx%E2%80%A8y'), @('scan-webshells-new', '/logbouncer-test/w00000000.aspx')) {
             $client = New-Object Net.Sockets.TcpClient 'localhost', 80
             try {
                 $client.ReceiveTimeout = 20000

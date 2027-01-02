@@ -2,6 +2,15 @@
 
 Versions stay beta for now: everything works, but it ran on few servers so far.
 
+## 0.5.4-beta
+All new rules only observe. No rule of before finds anything else, so no "What it found" list starts again.
+
+- **Two new rules for NemesIIS:** `nemesiis-variants` finds attacks without the signs of `nemesiis-strong`: a typographic quotation mark and a line separator in the path, however long it is, or the number of the CVE as the browser. `nemesiis-probe` finds the check that some attackers send before
+- **Two new rules for IIS2Bleed:** `iis2bleed-read` finds partial answers with the Win32 status 998, the trace of memory being read. `iis2bleed-files` finds requests for backups and pages by their short name
+- **New rule `scan-webshells-new`:** names of web shells from the attacks on IIS in December 2026, and requests that send the command `whoami`
+- **The Overview shows the names of each web site:** the bindings from IIS, beside its number and log folder. `logbouncer status` leaves them out
+- **Fixed:** a pause of the bans that was over within 5 seconds left no entries 2101 and 2102 in the Windows Event Log
+
 ## 0.5.3-beta
 All new rules only observe. No rule of before finds anything else, so no "What it found" list starts again.
 

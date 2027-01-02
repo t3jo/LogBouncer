@@ -15,7 +15,7 @@ internal sealed class FakeService : IServiceClient
     public ServiceStatus Status = new()
     {
         Version = "0.3.0", StartedUtc = Start, Problems = [], PausedSinceUtc = null, PauseReason = null, Brake = "Off",
-        Sites = [new SiteStatus("W3SVC1", @"C:\none\W3SVC1", Start)], Requests = 5, EnforcedRules = [], ObservedRules = 2, ActiveBans = 0, BansToday = 0, ObservedToday = 0, WaitingBans = 0,
+        Sites = [new SiteStatus("W3SVC1", @"C:\none\W3SVC1", Start, [])], Requests = 5, EnforcedRules = [], ObservedRules = 2, ActiveBans = 0, BansToday = 0, ObservedToday = 0, WaitingBans = 0,
         ProtectedNames = [], Skipped = [], EventSources = [],
     };
     public List<BanEntry> Bans = [];

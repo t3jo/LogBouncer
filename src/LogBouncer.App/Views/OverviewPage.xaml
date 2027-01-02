@@ -138,6 +138,13 @@
                             </DataGridTemplateColumn.CellTemplate>
                         </DataGridTemplateColumn>
                         <DataGridTextColumn Header="{l:Text Column_Folder}" Binding="{Binding Path}" Width="*" ElementStyle="{StaticResource Cell}" MinWidth="180" />
+                        <DataGridTemplateColumn Header="{l:Text Column_Bindings}" Width="*" MinWidth="180" SortMemberPath="Bindings">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Bindings}" VerticalAlignment="Center" Margin="4,0" TextTrimming="CharacterEllipsis" ToolTip="{Binding AllBindings}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
                     </DataGrid.Columns>
                 </DataGrid>
             </Border>

@@ -141,6 +141,23 @@ public sealed class ServiceEventsTests
         Assert.Equal(["denied", "denied"], _failed);
     }
 
+    /// <summary>A scheduled task that waits for these numbers must not miss a pause because it was short.</summary>
+    [Fact]
+    public void A_pause_shorter_than_a_step_is_written_too()
+    {
+        using var h = new WatcherHarness();
+        h.Report = _ => new ServiceEvents(_log, h.Time);
+        h.Run();
+        h.Ask(ControlCommand.Pause);
+        Assert.Equal([2101], _log.Take());
+        h.Ask(ControlCommand.Pause);
+        Assert.Empty(_log.Entries); // it was paused already
+        h.Ask(ControlCommand.Resume);
+        Assert.Equal([2102], _log.Take());
+        h.Run();
+        Assert.Empty(_log.Entries); // nothing twice
+    }
+
     [Fact]
     public void The_service_writes_what_happens()
     {

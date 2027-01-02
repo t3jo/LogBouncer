@@ -125,10 +125,10 @@ For failed sign-ins the web log says nothing. There, one address that fails all 
 
 | | Group | Rules | "What it found" must show | Observed at least | Wait before the next |
 |---|---|---|---|---|---|
-| 1 | Exploits | `nemesiis-strong`, `nemesiis-weak`, `iis-path-bypass`, `iis2bleed`, `toolshell`, `product-exploit`, `session-marker` | Strangers only | 1 week | 2 days |
+| 1 | Exploits | `nemesiis-strong`, `nemesiis-weak`, `nemesiis-variants`, `nemesiis-probe`, `iis-path-bypass`, `iis2bleed`, `iis2bleed-read`, `iis2bleed-files`, `toolshell`, `product-exploit`, `session-marker` | Strangers only | 1 week | 2 days |
 | 2 | Sign-ins in the Event Log | `logon-guess`, `logon-names`, `rdp-guess`, `smb-guess`, `sql-guess`, `sql-names`, `ssh-guess`, `ssh-names`, and against slow guessing `logon-guess-slow`, `logon-names-slow`, `sql-names-slow`, `ssh-names-slow` | No office, no program with an old password. Your own address is on the never-ban list | 3 days without another program that bans | 3 days, one of them a Monday |
 | 3 | Injection | `inject-sql`, `inject-traversal`, `inject-command`, `inject-hidden`, `inject-metadata`, `inject-script` | No search or form of your own sites, no editor who writes HTML | 1 week | 3 days |
-| 4 | Scanners | `scan-webshells`, `scan-tools`, `scan-tools-new`, `scan-secrets`, `scan-secrets-tools`, `scan-devices`, `scan-api`, `scan-php`, `scan-404`, `scan-404-paths` | No page of yours that asks for missing files, no monitoring | 1 week | 3 days |
+| 4 | Scanners | `scan-webshells`, `scan-webshells-new`, `scan-tools`, `scan-tools-new`, `scan-secrets`, `scan-secrets-tools`, `scan-devices`, `scan-api`, `scan-php`, `scan-404`, `scan-404-paths` | No page of yours that asks for missing files, no monitoring | 1 week | 3 days |
 | 5 | Sign-ins on web pages | `login-401`, `login-403`, `login-post`, `login-reset` | No office where many people share an address, no app that tries again by itself | 1 week, with a rush | 1 week |
 | 6 | Floods | `flood-burst`, `flood-sustained` | No kiosk, partner, or shared address | 2 weeks, with a rush | |
 
@@ -136,11 +136,16 @@ Group 2 comes early, because nothing else bans password guessing. If you keep an
 
 **A rule that found nobody** can be switched on, but the empty list proves nothing. Treat it as new for the first two weeks.
 
+**Look at your server, not only at the address,** when one of these finds something, whether it bans or observes:
+- **`iis2bleed-read`:** the server may have given away parts of its memory, passwords and keys included. Is the Windows update of December 2026 installed, and was it at that time? If not, change the ASP.NET machine keys and the passwords in `web.config`
+- **`scan-webshells-new` or `scan-webshells`:** is there such a file in a folder of your sites? Look on the disk, because some web shells answer 404 and work all the same
+
 **Look twice at these before they ban**
 
 | Rule | Why |
 |---|---|
 | `session-marker` | It finds something only after the change in section 7. The status 431 can have other causes, such as an application that refuses large cookies, and an old link can hold a marker |
+| `iis2bleed-read` | It isn't known whether something harmless can cause the status 998 too. Look at what the address did before: an attack asks for a short name such as `WEB~1.CON` first |
 | `scan-php` | Not for sites that use PHP. The Plesk panel on Windows is one: whoever works in it would be banned. Limit the rule to your other sites with `"sites"`, or leave it off. Old links can make normal visitors ask for a few of these pages |
 | `login-401` | An ASP.NET Core API can answer 401 when a session is over, and an open page that goes on asking then looks like guessing. Watch it for a week if you have such an API |
 | `logon-guess-slow` | A forgotten device or program with an old password can reach 100 failures a day too, if it tries more often than every 15 minutes. An office behind one address adds up all its mistakes |

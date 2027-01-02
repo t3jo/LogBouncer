@@ -505,6 +505,7 @@ public sealed class Watcher : IDisposable
     private ControlResponse Applied(ServiceMessage message)
     {
         _firewall.Sync(_bans.Banned);
+        _report?.Bans(_bans.Brake, _bans.PausedSince is not null); // not only in the next step: a short pause would be over by then
         CheckHealth();
         return _firewall.Error is { } error ? Failed(ServiceMessage.Of("Error_FirewallLater", error)) : new ControlResponse { Message = message };
     }
@@ -574,7 +575,7 @@ public sealed class Watcher : IDisposable
             // Up to 0.2 this was a sentence, now it is the name of a text.
             PauseReason = _bans.PauseReason is not { } reason ? null : reason.StartsWith("Pause_", StringComparison.Ordinal) ? ServiceMessage.Of(reason) : ServiceMessage.Plain(reason),
             Brake = _bans.Brake.ToString(),
-            Sites = [.. _follower.Progress().Select(p => new SiteStatus(p.Site, p.Path, p.LastEventUtc))],
+            Sites = [.. _follower.Progress().Select(p => new SiteStatus(p.Site, p.Path, p.LastEventUtc, p.Bindings))],
             EventSources = [.. _events.Progress().Select(p => new EventSourceStatus(p.Source.Name, p.Source.Log, p.State, p.LastEventUtc, ReadBefore(p).Events + p.Events, ReadBefore(p).NoAddress + p.NoAddress, p.Error))],
             Requests = _requests,
             EnforcedRules = enforced,

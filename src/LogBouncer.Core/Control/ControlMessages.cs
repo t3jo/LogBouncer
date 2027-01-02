@@ -104,7 +104,8 @@ public sealed record ServiceStatus
     public required IReadOnlyList<SkippedBan> Skipped { get; init; }
 }
 
-public sealed record SiteStatus(string Site, string Path, DateTime? LastRequestUtc);
+/// <param name="Bindings">For the app only. The command line leaves them out, because its output gets passed on.</param>
+public sealed record SiteStatus(string Site, string Path, DateTime? LastRequestUtc, IReadOnlyList<SiteBinding> Bindings);
 
 /// <param name="Source">What rules write as "source": rdp.</param>
 /// <param name="Events">Failed sign-ins read since the service started.</param>
@@ -195,7 +196,7 @@ public sealed record BanList(long Total, IReadOnlyList<BanEntry> Bans)
 /// <summary>One request and one response per connection, each as a length (4 bytes, little endian) and UTF-8 JSON.</summary>
 public static class ControlProtocol
 {
-    public const int Version = 6;
+    public const int Version = 7;
     public const string PipeName = "LogBouncer";
     public const int MaxRequest = 1024 * 1024;
     public const int MaxResponse = 32 * 1024 * 1024;

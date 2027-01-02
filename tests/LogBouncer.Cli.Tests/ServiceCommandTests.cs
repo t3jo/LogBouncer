@@ -33,7 +33,7 @@ public sealed class ServiceCommandTests : IDisposable
         var status = new ServiceStatus
         {
             Version = "0.2.0", StartedUtc = Start, Problems = [ServiceMessage.Plain("Windows Firewall is off.")], PausedSinceUtc = null, PauseReason = null, Brake = "Off",
-            Sites = [new SiteStatus("W3SVC1", @"C:\logs\W3SVC1", Start)], Requests = 1234567, EnforcedRules = [], ObservedRules = 19, ActiveBans = 0, BansToday = 0,
+            Sites = [new SiteStatus("W3SVC1", @"C:\logs\W3SVC1", Start, [new SiteBinding("https", "shop.example.net", 443)])], Requests = 1234567, EnforcedRules = [], ObservedRules = 19, ActiveBans = 0, BansToday = 0,
             EventSources = [new EventSourceStatus("rdp", "Rdp/Operational", EventLogState.Ready, Start, 4321, 7, null), new EventSourceStatus("ssh", "OpenSSH/Operational", EventLogState.Missing, null, 0, 0, null),
                 new EventSourceStatus("sql", "Application", EventLogState.Ready, null, 0, 0, "denied")],
             ObservedToday = 12, WaitingBans = 0, ProtectedNames = [new ProtectedName("office.example.com", ["203.0.113.7"])], Skipped = [new SkippedBan("10.0.0.5", "flood-burst", Skip.OwnAddress, Start, 40)],
@@ -45,6 +45,7 @@ public sealed class ServiceCommandTests : IDisposable
         Assert.Contains("1,234,567", output);
         Assert.Contains("office.example.com (203.0.113.7)", output);
         Assert.Contains("the server's own address", output);
+        Assert.DoesNotContain("shop.example.net", output); // this output gets passed on
         Assert.Matches(@"rdp +2026-12-09 10:00:00 +4,321 +7 +Rdp/Operational", output);
         Assert.Contains("OpenSSH/Operational (not on this computer)", output);
         Assert.Contains("Application (can't be read)", output);

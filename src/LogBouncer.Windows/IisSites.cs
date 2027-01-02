@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Xml;
 using System.Xml.Linq;
 using LogBouncer.Core.Control;
@@ -55,8 +56,8 @@ public sealed class IisSites(string? configFolder = null) : ISiteSource
         var defaults = sites?.Element("siteDefaults")?.Element("logFile");
         foreach (var site in sites?.Elements("site") ?? [])
         {
-            var protocols = site.Element("bindings")?.Elements("binding").Select(b => (string?)b.Attribute("protocol")).ToArray() ?? [];
-            if (!protocols.Any(p => p is "http" or "https")) continue;
+            var web = site.Element("bindings")?.Elements("binding").Where(b => (string?)b.Attribute("protocol") is "http" or "https").ToArray() ?? [];
+            if (web.Length == 0) continue;
             if ((string?)site.Attribute("id") is not { } id) continue;
             var name = $"W3SVC{id}";
             var title = $"{(string?)site.Attribute("name")} ({name})";
@@ -69,9 +70,20 @@ public sealed class IisSites(string? configFolder = null) : ISiteSource
             else if (Setting("logTargetW3C") is { } target && !target.Contains("File", StringComparison.OrdinalIgnoreCase))
                 warnings.Add(ServiceMessage.Of("Iis_SiteEtwOnly", title));
             else
-                folders.Add(new LogFolder(name, Path.Combine(Environment.ExpandEnvironmentVariables(Setting("directory") ?? DefaultLogs), name)));
+                folders.Add(new LogFolder(name, Path.Combine(Environment.ExpandEnvironmentVariables(Setting("directory") ?? DefaultLogs), name)) { Bindings = [.. web.Select(BindingOf).OfType<SiteBinding>()] });
         }
         return new SiteList(folders, warnings);
+    }
+
+    /// <summary>Null when IIS wrote something unexpected. The names are only shown, so that is no reason for a warning.</summary>
+    private static SiteBinding? BindingOf(XElement binding)
+    {
+        // "address:port:name". An IPv6 address has colons of its own.
+        var parts = ((string?)binding.Attribute("bindingInformation") ?? "").Split(':');
+        if (parts.Length < 3 || !int.TryParse(parts[^2], NumberStyles.None, CultureInfo.InvariantCulture, out var port)) return null;
+        var address = string.Join(':', parts[..^2]);
+        var host = parts[^1].Length > 0 ? parts[^1] : address is "" or "*" or "0.0.0.0" or "[::]" ? null : address;
+        return new SiteBinding((string)binding.Attribute("protocol")!, host, port);
     }
 
     private bool IsRedirected()

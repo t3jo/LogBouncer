@@ -1,6 +1,7 @@
 using LogBouncer.App.Services;
 using LogBouncer.App.ViewModels;
 using LogBouncer.Core.Control;
+using LogBouncer.Core.Following;
 using LogBouncer.Core.Storage;
 using LogBouncer.Windows;
 
@@ -116,6 +117,29 @@ public sealed class PageTests
         Assert.Single(h.Service.Of(ControlCommand.Resume));
         page.Problems[1].Command!.Execute(null);
         Assert.Equal(PageId.Settings, h.Main.Current.Id);
+    });
+
+    [Fact]
+    public Task Sites_are_shown_with_their_names() => Run(async h =>
+    {
+        static SiteStatus Site(params SiteBinding[] bindings) => new("W3SVC1", @"C:\none\W3SVC1", FakeService.Start, bindings);
+        h.Service.Status = h.Service.Status with
+        {
+            Sites = [Site(new("http", "www.example.com", 80), new("https", "WWW.example.com", 443), new("https", "shop.example.com", 8443)), Site(new("http", null, 80), new("http", null, 8080)), Site(),
+                Site([.. Enumerable.Range(0, 30).Select(i => new SiteBinding("http", $"s{i}.example.com", 80))])],
+        };
+        var page = await h.OpenAsync<OverviewViewModel>(PageId.Overview);
+        Assert.Equal(["www.example.com, shop.example.com:8443", "Any name, Any name on port 8080", ""], page.Sites.Take(3).Select(s => s.Bindings));
+        Assert.Equal("http://www.example.com:80|https://WWW.example.com:443|https://shop.example.com:8443".Replace("|", Environment.NewLine), page.Sites[0].AllBindings);
+        Assert.Null(page.Sites[2].AllBindings);
+        Assert.EndsWith("and 5 more", page.Sites[3].AllBindings);
+
+        // The same answer again must not fill the list again: it would lose its selection and its place.
+        var changes = 0;
+        page.Sites.CollectionChanged += (_, _) => changes++;
+        h.Service.Status = h.Service.Status with { Sites = [.. h.Service.Status.Sites.Select(s => s with { Bindings = [.. s.Bindings] })] };
+        await h.Monitor.RefreshAsync();
+        Assert.Equal(0, changes);
     });
 
     // --- bans

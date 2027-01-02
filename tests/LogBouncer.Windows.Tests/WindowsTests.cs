@@ -5,6 +5,7 @@ using System.Security.Principal;
 using System.Text;
 using System.Xml.Linq;
 using LogBouncer.Core.Control;
+using LogBouncer.Core.Following;
 using LogBouncer.Core.Net;
 using Microsoft.Extensions.Logging.Abstractions;
 
@@ -35,6 +36,18 @@ public sealed class WindowsTests : IDisposable
         var drive = Environment.GetEnvironmentVariable("SystemDrive");
         Assert.Equal([$@"W3SVC1={drive}\weblogs\W3SVC1", @"W3SVC2=D:\logs\W3SVC2"], folders);
         Assert.Empty(warnings);
+    }
+
+    [Fact]
+    public void Finds_the_names_of_a_site()
+    {
+        static string Binding(string protocol, string information) => $"<binding protocol=\"{protocol}\" bindingInformation=\"{information}\" />";
+        var config = XDocument.Parse("<configuration><system.applicationHost><sites><site name=\"Shop\" id=\"1\"><bindings>" + Binding("http", "*:80:www.example.com")
+            + Binding("https", "192.0.2.5:443:www.example.com") + Binding("http", "*:8080:") + Binding("http", ":81:") + Binding("https", "192.0.2.5:443:") + Binding("http", "[2001:db8::5]:80:")
+            + Binding("ftp", "*:21:files.example.com") + Binding("net.tcp", "808:*") + Binding("http", "nonsense") + Binding("http", "*:x:www.example.com")
+            + "</bindings></site></sites></system.applicationHost></configuration>");
+        Assert.Equal([new("http", "www.example.com", 80), new("https", "www.example.com", 443), new("http", null, 8080), new("http", null, 81), new("https", "192.0.2.5", 443), new("http", "[2001:db8::5]", 80)],
+            Assert.Single(IisSites.Parse(config, []).Folders).Bindings);
     }
 
     [Fact]
